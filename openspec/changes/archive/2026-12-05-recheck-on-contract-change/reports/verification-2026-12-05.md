@@ -31,7 +31,7 @@ snapshot:
   assumptions_accepted: []
   open_known_questions: []
   artifacts_mtime:
-    proposal.md: "2026-12-05T21:36:09"
+    proposal.md: "2026-12-05T22:27:09"
     design.md: "2026-12-05T21:38:32"
     tasks.md: "2026-12-05T21:37:20"
     debug.md: "2026-12-05T21:37:24"
@@ -39,7 +39,7 @@ snapshot:
     specs/kit-protocol-coherence/spec.md: "2026-12-05T21:10:49"
   last_challenge_at: "2026-12-05T21:26:00+09:00"
   artifact_hashes:
-    proposal.md: bb45dd3c14f28110fa9c7f5c5bdbb8b9aa0412ca46b6291fd88e570f9d0b27a1
+    proposal.md: 3e5bee6e6efa1c898d3fe43d6e654c4d6741b15fc1aaabf8c6f8860f42e06698
     design.md: 16bf7af4220c3368a39b769450eef5ce71d7ff64328126d8e113cf6526806c11
     design.md#axis: dc704655d94eb3c95f612860d297adb368cddd2f707f9a106c8640b4ab482af6
     tasks.md: ce046ce5002595f9cb306495cda7de55cf3e1411ca0932cd158ecc63a4202985

@@ -21,3 +21,4 @@
 | [ADR-0017](ADR-0017-create-command-only-beside-block.md) | Команда новой заявки из исследования только рядом с блоком | Load-Bearing | 2026-11-10 | kit / финал разбора |
 | [ADR-0018](ADR-0018-module-only-sign-not-own-decision.md) | Признак «только модуль» не берётся из решения того же хода | Load-Bearing | 2026-11-10 | kit / режим формы |
 | [ADR-0019](ADR-0019-one-line-change-mark-is-a-tail.md) | Одна оставшаяся строка помечается одним хвостом | Load-Bearing | 2026-11-10 | kit / пометка изменения |
+| [ADR-0020](ADR-0020-recheck-only-on-commitment-node-change.md) | Повторная проверка только при смене узла обязательства | Load-Bearing | 2026-12-05 | kit / проверка постановки |
