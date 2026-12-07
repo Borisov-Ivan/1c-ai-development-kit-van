@@ -25,3 +25,5 @@
 | [ADR-0021](ADR-0021-transfer-summary-from-map-at-handoff.md) | Сводка переноса собирается из карты и показывается только когда заявку переносят | Load-Bearing | 2026-12-07 | kit / сдача заявки |
 | [ADR-0022](ADR-0022-rerun-prints-the-same-handoff-card.md) | Повторный запуск приёмки показывает ту же карточку | Load-Bearing | 2026-12-07 | kit / сдача заявки |
 | [ADR-0023](ADR-0023-slice-plan-accepted-without-a-question.md) | При создании заявки нарезка принимается без вопроса | Load-Bearing | 2026-12-07 | kit / создание заявки |
+| [ADR-0024](ADR-0024-repair-same-result-is-a-depth-row.md) | Починка прежнего результата идёт строкой той же таблицы | Load-Bearing | 2026-12-07 | kit / проверка постановки |
+| [ADR-0025](ADR-0025-multi-slice-check-on-opus.md) | Проверка нескольких срезов идёт на старшей модели Opus 5 | Load-Bearing | 2026-12-07 | kit / выбор моделей субагентов |
