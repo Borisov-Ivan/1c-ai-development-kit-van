@@ -1,8 +1,8 @@
 # Срез S1 — Сильные шаги на Opus (2026-11-10)
 
-- **S1.1** · правило назначения · раздел «Таблица шагов архитектора» (modified) — бывшие сильные шаги вызывают старший Opus 5 и строку «Разбор постановки (Opus 5)». [`.cursor/rules/model-selection.mdc`](../../../../.cursor/rules/model-selection.mdc):175-200
+- **S1.1** · правило назначения · раздел «Таблица шагов архитектора» (modified) — бывшие сильные шаги вызывают старший Opus 5 и строку «Разбор постановки». [`.cursor/rules/model-selection.mdc`](../../../../.cursor/rules/model-selection.mdc):175-200
 - **S1.2** · профиль чата · роутер и шапка профиля Fable (modified) — профиль остаётся для чата на этой модели и не берётся в бриф роли. [`.cursor/rules/model-adaptation.mdc`](../../../../.cursor/rules/model-adaptation.mdc):8-55, [`.cursor/rules/model-fable5.mdc`](../../../../.cursor/rules/model-fable5.mdc):1-8
-- **S1.3** · бюджет реплик · исключение до карточки проверки (modified) — в списке остаётся «Разбор постановки (Opus 5)», строки про Fable нет. [`.cursor/rules/chat-output-budget.mdc`](../../../../.cursor/rules/chat-output-budget.mdc):22
+- **S1.3** · бюджет реплик · исключение до карточки проверки (modified) — в списке остаётся «Разбор постановки», строки про Fable нет. [`.cursor/rules/chat-output-budget.mdc`](../../../../.cursor/rules/chat-output-budget.mdc):22
 - **S1.4** · записи решений · ADR-0005 и ADR-0011 (modified) — одна строка про Opus 5, сверка на Opus, имя раздела «Таблица шагов архитектора». [`openspec/adrs/ADR-0005-noapi-visibility-canon-same-turn.md`](../../../adrs/ADR-0005-noapi-visibility-canon-same-turn.md):19, [`openspec/adrs/ADR-0011-architect-step-model-table.md`](../../../adrs/ADR-0011-architect-step-model-table.md):15-17
 - **S1.5** · сверка нетронутых сценариев (checked) — русский ход, канон в том же ходе, токен, фон, бриф Opus и GPT и неизвестная модель читаются как раньше.
 

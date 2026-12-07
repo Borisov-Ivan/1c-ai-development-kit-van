@@ -79,7 +79,7 @@ D1 корректно согласуется с «Целостность цеп�
 
 ### 5. SHOULD — где строка в чат разрешена вне проверки постановки
 
-Единственная точка запуска `precedent-coherence-audit` в рантайме — `verified-cause-gate.mdc:54` (HALT 4 Precedent Awareness). Она срабатывает в потоках фикса и ревью, **не** только в `/opsx:verify` (алгоритм Layer 2.4 в `precedent-regression-gate.mdc:64` механический и субагента не зовёт). При этом все тексты, разрешающие строку «Разбор постановки (Fable)» / «Разбор постановки (Opus 5)» до финальной карточки, привязаны к сценарию проверки: `chat-output-budget.mdc:22`, `chat-output-budget-full.mdc:26` и `:165`, `verify-user-communication.mdc:17`, шаблоны verify, а в specs — `session-api-mode/spec.md:83` и `chat-surface-clarity/spec.md:119`.
+Единственная точка запуска `precedent-coherence-audit` в рантайме — `verified-cause-gate.mdc:54` (HALT 4 Precedent Awareness). Она срабатывает в потоках фикса и ревью, **не** только в `/opsx:verify` (алгоритм Layer 2.4 в `precedent-regression-gate.mdc:64` механический и субагента не зовёт). При этом все тексты, разрешающие строку «Разбор постановки (Fable)» / «Разбор постановки» до финальной карточки, привязаны к сценарию проверки: `chat-output-budget.mdc:22`, `chat-output-budget-full.mdc:26` и `:165`, `verify-user-communication.mdc:17`, шаблоны verify, а в specs — `session-api-mode/spec.md:83` и `chat-surface-clarity/spec.md:119`.
 
 Нужна одна фраза в D2 или D4: строка идёт как обычная одиночная строка хода вне сценария проверки, файлы бюджета чата не меняются. Иначе реализация либо погасит строку (нарушив D2), либо добавит четвёртый файл сверх scope.
 

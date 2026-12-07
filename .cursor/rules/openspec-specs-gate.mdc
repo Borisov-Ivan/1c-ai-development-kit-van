@@ -55,7 +55,7 @@ Glob по `openspec/changes/<name>/specs/**/*.md`. Если 0 файлов и а
 - `возвращает структуру`, `вставляет ключ`, `добавляет экспортную`
 - `shall определять` + имя процедуры/функции в backticks как единственный результат
 
-**Алерт:** `scenario-implementation-leak` — **WARNING** (verify Layer 3; не блокирует archive). На этапе **ff/new Slice Generation Gate** — **WARNING с обязательной remediation** (блокирует «Принять» предложенные срезы до исправления spec или явного override пользователя).
+**Алерт:** `scenario-implementation-leak` — **WARNING** (verify Layer 3; не блокирует archive). На этапе **ff/new Slice Generation Gate** — **WARNING с обязательной remediation**. Кнопки принять нарезку нет: если нарезка так и не годится, работа останавливается сообщением. Правило нарезки живёт в шаге создания заявки и здесь не копируется.
 
 **Requirement только с implementation-leak:** если все Scenario Requirement описывают контракт API/кода (implementation-leak), **не создавать отдельный Requirement** в spec. Перенести детали в `design.md` → `## Behavior Contract`; в spec оставить UX-Requirement с наблюдаемыми Scenario. Implementation Scenario покрываются verification-задачей `S<N>.<M>` или буллетом primary `S<N>.accept`, **не** отдельным срезом с gate.
 

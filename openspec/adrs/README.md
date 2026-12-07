@@ -22,3 +22,6 @@
 | [ADR-0018](ADR-0018-module-only-sign-not-own-decision.md) | Признак «только модуль» не берётся из решения того же хода | Load-Bearing | 2026-11-10 | kit / режим формы |
 | [ADR-0019](ADR-0019-one-line-change-mark-is-a-tail.md) | Одна оставшаяся строка помечается одним хвостом | Load-Bearing | 2026-11-10 | kit / пометка изменения |
 | [ADR-0020](ADR-0020-recheck-only-on-commitment-node-change.md) | Повторная проверка только при смене узла обязательства | Load-Bearing | 2026-12-05 | kit / проверка постановки |
+| [ADR-0021](ADR-0021-transfer-summary-from-map-at-handoff.md) | Сводка переноса собирается из карты и показывается только когда заявку переносят | Load-Bearing | 2026-12-07 | kit / сдача заявки |
+| [ADR-0022](ADR-0022-rerun-prints-the-same-handoff-card.md) | Повторный запуск приёмки показывает ту же карточку | Load-Bearing | 2026-12-07 | kit / сдача заявки |
+| [ADR-0023](ADR-0023-slice-plan-accepted-without-a-question.md) | При создании заявки нарезка принимается без вопроса | Load-Bearing | 2026-12-07 | kit / создание заявки |
