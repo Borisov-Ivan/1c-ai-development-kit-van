@@ -20,7 +20,7 @@ Implement tasks from an OpenSpec change.
    If a name is provided, use it. Otherwise:
    - Infer from conversation context if the user mentioned a change
    - Auto-select if only one active change exists
-   - If ambiguous, run `openspec list --json` to get available changes and use the **AskQuestion tool** to let the user select
+   - If ambiguous, run `openspec list --json` to get available changes and use the **AskQuestion tool** to let the user select. Prompt: «Ответ выбирает, какую заявку реализуем. Остальные не меняются.» Повтор «точно эту?» не ставится (`.cursor/docs/templates/decision-block.md` § «Вопрос-список»).
 
    Имя change — в первом русском снимке статуса (не отдельным английским ping). Override: `/opsx:apply <other>`.
 
@@ -216,7 +216,7 @@ Implement tasks from an OpenSpec change.
 
    **Legacy mode (no slices in tasks.md):**
    - Warn: "ЗНИ без срезов. Перестройка: `/opsx:extend <name>` (architect slice decomposition) или ручная правка по vertical-slices.mdc."
-   - AskQuestion: `[Продолжить без срезов] / [Мигрировать на срезы (verify)] / [Стоп]`.
+   - AskQuestion. Prompt: «В заявке нет срезов. Продолжить — реализация идёт по файлам, без пауз приёмки среза. Перестроить — реализация останавливается, срезы собираются отдельно. Стоп — реализация не начинается.» Варианты: `[Продолжить без срезов] / [Мигрировать на срезы (verify)] / [Стоп]`.
    - `Продолжить` → fall back to file-only parallelization (tasks touching different files = independent; same file = sequential). Нет slice-gate пауз.
    - `Мигрировать` → STOP apply, предложить `/opsx:extend <name>` или ручную правку tasks.md.
    - `Стоп` → завершить apply.

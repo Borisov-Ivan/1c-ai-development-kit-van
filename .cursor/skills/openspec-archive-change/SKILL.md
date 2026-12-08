@@ -24,9 +24,9 @@ Archive a completed change in the experimental workflow.
    If a name is provided, use it. Otherwise:
    - Infer from conversation context if the user mentioned a change
    - Auto-select if only one active change exists
-   - If multiple active changes: run `openspec list --json`, show only active changes (not archived), include schema, and use **AskQuestion** to let user select
+   - If multiple active changes: run `openspec list --json`, show only active changes (not archived), include schema, and use **AskQuestion** to let user select. Prompt: «Ответ выбирает, какую заявку архивируем. Остальные не меняются.» Повтор «точно эту?» не ставится (`.cursor/docs/templates/decision-block.md` § «Вопрос-список»).
 
-   Имя change **не** дублировать отдельной строкой в чате до итога — оно входит в финальное T-CONFIRM (non-event). При AskQuestion на шаге 1 — только варианты выбора.
+   Имя change **не** дублировать отдельной строкой в чате до итога — оно входит в финальное T-CONFIRM (non-event). При AskQuestion на шаге 1 — эта фраза и варианты выбора, без второго подтверждения.
 
 2. **Check artifact completion status**
 
