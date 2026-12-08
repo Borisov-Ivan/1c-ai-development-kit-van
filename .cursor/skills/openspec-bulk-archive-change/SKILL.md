@@ -30,9 +30,11 @@ This skill allows you to batch-archive changes, handling spec conflicts intellig
 2. **Prompt for change selection**
 
    Use **AskQuestion tool** with multi-select to let user choose changes:
+   - Prompt: «Ответ выбирает, какие заявки архивируем. Невыбранные не меняются.»
    - Show each change with its schema
    - Include an option for "All changes"
    - Allow any number of selections (1+ works, 2+ is the typical use case)
+   - Повтор «точно эти?» не ставится (`.cursor/docs/templates/decision-block.md` § «Вопрос-список»).
 
    **IMPORTANT**: Do NOT auto-select. Always let the user choose.
 
@@ -107,10 +109,10 @@ This skill allows you to batch-archive changes, handling spec conflicts intellig
 
 7. **Confirm batch operation**
 
-   Use **AskQuestion tool** with a single confirmation:
+   Use **AskQuestion tool** with a single confirmation only after the status table of this turn is already in the message. A form without that table is not a question.
 
-   - "Archive N changes?" with options based on status
-   - Options might include:
+   - Prompt: «В архив уйдут заявки из списка выше (N). Отмена ничего не архивирует.»
+   - Options based on status:
      - "Archive all N changes"
      - "Cancel"
 
