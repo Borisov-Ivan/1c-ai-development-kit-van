@@ -1,0 +1,22 @@
+# Срез S1 — Сверка на приёмке (2026-12-10)
+
+Код учётной системы, формы, макеты и объекты метаданных не менялись. В сводку переноса эти строки не входят.
+
+- **S1.1** · инструкция сдачи · блок чтения разбора (modified) — на ответе приёмки уже записанный разбор открывают всегда. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.2** · стиль ответа · состав сдачи (modified) — 2–4 предложения разбора стоят до карты и до сводки переноса. [`.cursor/docs/opsx-output-style.md`](../../../../.cursor/docs/opsx-output-style.md)
+- **S1.3** · инструкция сдачи · сборка карточки (modified) — те же предложения стоят после «что вошло» и до карты. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.4** · правило среза · шаг передачи (modified) — карточка собирается с теми же предложениями до карты. [`.cursor/rules/vertical-slices.mdc`](../../../../.cursor/rules/vertical-slices.mdc)
+- **S1.5** · бюджет чата · потолок сдачи (modified) — 2–4 предложения сверки вне потолка короткой сдачи. [`.cursor/rules/chat-output-budget-full.mdc`](../../../../.cursor/rules/chat-output-budget-full.mdc)
+- **S1.6** · стиль ответа · потолок сдачи (modified) — потолок 4–8 строк не съедает сверку и не сжимает тесты, карту и сводку. [`.cursor/docs/opsx-output-style.md`](../../../../.cursor/docs/opsx-output-style.md)
+- **S1.7** · инструкция сдачи · ветка замечания (modified) — сверка любого предмета стоит раньше задач на заплатку. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.8** · инструкция сдачи · дописка заявки (modified) — предложение дописать заявку стоит после сверки. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.9** · инструкция сдачи · «почему так» и «чинить нечего» (modified) — обе реплики на открытой сдаче начинают со сверки. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.10** · инструкция сдачи · предыдущий срез и срез исправления (modified) — задачи пишутся только после сверки. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.11** · правило среза · размещение заплатки (modified) — сверка сказана раньше вставки задач, правила размещения прежние. [`.cursor/rules/vertical-slices.mdc`](../../../../.cursor/rules/vertical-slices.mdc)
+- **S1.12** · правило среза · разбор ответа сдачи (modified) — «не этот срез» и «это не меняем» не закрывают замечание до сверки. [`.cursor/rules/vertical-slices.mdc`](../../../../.cursor/rules/vertical-slices.mdc)
+- **S1.13** · правило среза · конечная карточка пакета (modified) — те же 2–4 предложения стоят до карты или до сводки. [`.cursor/rules/vertical-slices.mdc`](../../../../.cursor/rules/vertical-slices.mdc)
+- **S1.14** · бюджет чата · граница на сдаче (modified) — «что не меняется» стоит только вместе со сверкой. [`.cursor/rules/chat-output-budget-full.mdc`](../../../../.cursor/rules/chat-output-budget-full.mdc)
+- **S1.15** · стиль ответа · самопроверка (modified) — на сдаче граница требует сверку рядом. [`.cursor/docs/opsx-output-style.md`](../../../../.cursor/docs/opsx-output-style.md)
+- **S1.16** · вход исследования · слот «Дальше» (modified) — на реплике про открытую сдачу сверка раньше дописки, «штатно» и «чинить нечего». [`.cursor/skills/openspec-explore/SKILL.md`](../../../../.cursor/skills/openspec-explore/SKILL.md)
+- **S1.17** · инструкция сдачи · повтор сдачи (modified) — повтор без нового текста печатает ту же карточку, содержательный текст начинает со сверки. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
+- **S1.18** · инструкция сдачи · приглашение разбора кода (modified) — реплика про эту сдачу не уходит в разбор кода раньше сверки. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md)
