@@ -105,8 +105,11 @@ status: in_progress
 1. Прочитать `.cursor/rules/knowledge-format.mdc`.
 2. Прочитать `openspec/knowledge/_taxonomy.yaml`.
    - Если файла нет → `Blocked — taxonomy missing`, предложить `/opsx:knowledge-init`, ничего не писать.
-3. Прочитать `openspec/knowledge/_index.yaml`.
-   - Если файл отсутствует или corrupt → предложить `/opsx:knowledge-audit --reindex`, ничего не писать.
+3. Прочитать `openspec/knowledge/_index.yaml`. Файлы фактов — те же, что собирает пересборка: `.md` в `openspec/knowledge/`, кроме `_archive/`.
+   - Файла нет и файлов фактов нет — это пустой список. Проверка дублей смотрит пустой список и эти файлы фактов. Отказ до записи снят.
+   - Файла нет, а файлы фактов есть — это не пустой список. Ничего не писать, предложить `/opsx:knowledge-audit --reindex`. Проверка дублей не подменяет файлы фактов пустым списком.
+   - Файл есть, но не читается — предложить `/opsx:knowledge-audit --reindex` и ничего не писать. Файл отсутствующим не считать и перезаписью не затирать.
+   - Файл есть и читается, в том числе пустой список — идти дальше. Пустой читаемый список отказом не является.
 4. Проверить, что каждый путь из input существует и читается.
    - Отсутствующие пути перечислить в ошибке, ничего не писать.
 5. Выполнить structure check корня `openspec/knowledge/` по whitelist из `knowledge-format.mdc`.
@@ -197,7 +200,7 @@ status: in_progress
 
 ### Dedup
 
-Проверить `_index.yaml` и файлы KB (включая `_archive/`):
+Проверить `_index.yaml` и файлы KB (включая `_archive/`). Если файла списка нет и файлов фактов нет, сторона списка в этой проверке — пустой список, а файлы фактов вне `_archive/` пусты. Если файлы фактов есть, а файла списка нет, эту проверку не выполнять так, будто список пуст: запись уже остановлена в Preflight.
 
 - точное совпадение `anchor.path + name/value/signature`;
 - близкий `title`;
@@ -359,7 +362,7 @@ status: in_progress
 3. Перед созданием bundle проверить, что директория `openspec/knowledge/_sources/` отсутствует или соответствует whitelist из `knowledge-format.mdc`; при нарушении — rollback, warning, без записи KB.
 4. Создать bundle, если нужен.
 5. Создать `openspec/knowledge/<domain>/KB-NNNN-slug.md` для каждого сохраняемого кандидата, прошедшего Reuse Value Test; deferred-кандидаты не писать.
-6. Пересобрать `openspec/knowledge/_index.yaml` из фактических KB-файлов на диске.
+6. Пересобрать `openspec/knowledge/_index.yaml` из фактических KB-файлов на диске. Сначала уже записан файл факта, затем эта перезапись. Когда файлов фактов не было, в том числе когда файла списка не было, перезапись создаёт список и включает уже записанный файл. Отдельной команды пустого списка нет. Пересборка пустого каталога эту запись не заменяет. Если файлы фактов есть, а списка нет, или список не читается, до этого шага запись не доходит и перезапись их не затирает.
 7. Создать `knowledge-add-report.md` в bundle (если bundle был создан) со списком:
    - сохранённых KB;
    - skipped/blocked/deferred candidates;
@@ -395,6 +398,7 @@ status: in_progress
 - `Saved 0 — Blocked: core facts unsaveable`
 - `Blocked — taxonomy missing`
 - `Blocked — --no-bundle requires stable sources`
+- `Rebuild — reindex` — файлы фактов есть без списка, либо список не читается: ничего не писать, предложить `/opsx:knowledge-audit --reindex`
 
 В summary показать:
 
@@ -422,6 +426,7 @@ status: in_progress
 - Не создавать и не изменять ЗНИ.
 - Не писать в `src/`.
 - Не создавать новые domain/subdomain в taxonomy.
+- Создание словаря (`/opsx:knowledge-init`) остаётся записью только файла словаря. Факт и пустой список вместо факта оно не пишет.
 - Не извлекать KB напрямую из BSL/XML/trace; сначала нужен аналитический report.
 - Session Context Fallback не запускает Glob/Grep по `temp/reports/` и не сканирует файловую систему; кандидаты — только пути, уже видимые в текущей командной сессии. Save по-прежнему требует подтверждения через AskQuestion.
 - Не создавать bundle и KB при `Saved 0` или `Declined by user`.
