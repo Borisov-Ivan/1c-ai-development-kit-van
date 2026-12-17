@@ -18,3 +18,18 @@ decision_round: 0
 verify_depth: full
 assumptions_accepted: []
 ```
+## Slice Gate Decisions
+
+### Slice S1 — Текст сдачи, под ним номера (2026-12-17)
+Срез: S1 — Текст сдачи, под ним номера
+Решение: awaiting-acceptance
+Обоснование: все рабочие задачи реализованы; приёмочная задача передана на ручной прогон Primary.
+Изменения tasks: нет (S1.accept остаётся [ ])
+Связанный отчёт: reports/handoff-acceptance-S1-2026-12-17.md
+
+### Slice S1 — Текст сдачи, под ним номера (2026-12-17)
+Срез: S1 — Текст сдачи, под ним номера
+Решение: принят
+Обоснование: без замечаний
+Изменения tasks: S1.accept = [x]
+Связанный отчёт: reports/slice-acceptance-S1-2026-12-17.md
