@@ -61,10 +61,14 @@ Archive a completed change in the experimental workflow.
 
    Определить изменённые файлы: `git diff --name-only <merge-base>...HEAD` (точка ответвления change-ветки от main).
 
-   Найти KB-факты, чьи anchor-paths пересекают этот diff:
-   Read `openspec/knowledge/_index.yaml`, фильтр по `anchor-paths` ∈ `diff.files`.
+   Файлы фактов — те же, что собирает пересборка списка (`/opsx:knowledge-audit --reindex`): `.md` в `openspec/knowledge/`, кроме `_archive/`. Карточки только в `_archive/` в этот набор не входят.
 
-   Verify каждый (алгоритм §3 из knowledge-format.mdc). **Только если** drift > 0: для каждого drift добавить в warnings accumulator краткую строку: `KB-NNNN: <drift type> — <title>`. Если drift = 0 — **silent** (не выводить «verified N, drift 0»). Не блокировать archive.
+   Чтение списка `openspec/knowledge/_index.yaml` (это не файл словаря `openspec/knowledge/_taxonomy.yaml`):
+
+   - Файла списка нет и файлов фактов нет — фактов ноль, предупреждения о расхождении нет, закрытие идёт дальше к отбору фактов. Строка «нет таксономии» из этого отсутствия не печатается.
+   - Файла списка нет, а файлы фактов есть — рассинхронизация, не пустой список. Новый факт не пишется. Строка «нет таксономии» не печатается. Закрытие заявки из-за этого не останавливается. Предложение пересборки в предупреждения не кладётся: в итоге шага 7 одна строка предлагает уже описанную пересборку `/opsx:knowledge-audit --reindex`. Состояние для шагов 5.5, 5.5.b и 7: `Rebuild — reindex`.
+   - Файл списка есть, но не читается — отсутствующим он не считается и перезаписью не затирается. Факт не пишется. Строка «нет таксономии» не печатается. Закрытие заявки из-за этого не останавливается. Новая команда не заводится. В итоге шага 7 одна строка предлагает ту же пересборку. Состояние: `Rebuild — reindex`.
+   - Файл списка есть и читается, в том числе пустой список — найти KB-факты, чьи `anchor-paths` пересекают diff, и проверить их (алгоритм §3 из knowledge-format.mdc). **Только если** drift > 0: для каждого drift добавить в warnings accumulator краткую строку: `KB-NNNN: <drift type> — <title>`. Если drift = 0 — **silent** (не выводить «verified N, drift 0»). Не блокировать archive.
 
 3. **Check task completion status**
 
@@ -257,11 +261,12 @@ Archive a completed change in the experimental workflow.
    - Planned stable source для `source.report`: `openspec/changes/archive/YYYY-MM-DD-<change-name>/reports/<report>.md` (тот же путь, куда report попадёт после шага 6).
    - Source bundle **не создаётся**: архивный report сам является стабильным source.
    - Если reports не найдены → state = `Skipped — no analytical reports`.
-   - Если taxonomy отсутствует → state = `Blocked — taxonomy missing`; в **чат** в итоге T-CONFIRM одна actionable строка: «База знаний: заблокирована — нет таксономии. Дальше: `/opsx:knowledge-init` или `/init-project`.» (см. шаг 7).
+   - Если нет файла `openspec/knowledge/_taxonomy.yaml` → state = `Blocked — taxonomy missing`; в **чат** в итоге T-CONFIRM одна actionable строка: «База знаний: заблокирована — нет таксономии. Дальше: `/opsx:knowledge-init` или `/init-project`.» (см. шаг 7). Живой файл это состояние не включает: строка в чат не печатается, создание словаря по этому поводу не предлагается. Отсутствующий список фактов этим условием не закрывается.
+   - Если шаг 2b дал `Rebuild — reindex` → факт не писать, список не обновлять, вопрос сохранения не задавать. state остаётся `Rebuild — reindex`. Строка «нет таксономии» не печатается. Закрытие продолжается.
    - Если кандидатов нет после фильтров → state = `No candidates after filters`; archive продолжается; **silent** в чат.
    - Если кандидаты отброшены Reuse Value Test → state = `Deferred N — reuse value not justified`; **не** добавлять в warnings и **не** выводить в чат (non-event).
-   - Если кандидаты есть → показать per-candidate карточки из `openspec-knowledge-add` и один AskQuestion: «Сохранить N извлечённых KB-фактов? [yes | no]».
-   - `yes` → сгенерировать `KB-NNNN-slug.md` + атомарно обновить `_index.yaml` → state = `Saved N (KB-NNNN, ...)`.
+   - Если кандидаты есть и сохранение не остановлено состоянием `Blocked — taxonomy missing` или `Rebuild — reindex` → показать per-candidate карточки из `openspec-knowledge-add` и один AskQuestion: «Сохранить N извлечённых KB-фактов? [yes | no]».
+   - `yes` → сначала записать файл факта, затем перезаписать `openspec/knowledge/_index.yaml` из каталога → state = `Saved N (KB-NNNN, ...)`. Когда файлов фактов не было, файла списка могло не быть: та же перезапись его создаёт и включает уже записанный файл факта. Отдельной команды пустого списка нет. Пересборка пустого каталога эту первую запись не заменяет. Нечитаемый список этой записью не затирается. Файлы фактов без списка этой записью не затираются: до сохранения запись уже остановлена состоянием `Rebuild — reindex`.
    - `no` → ничего не писать → state = `Declined by user`.
 
    **Mapping состояний (резюме):**
@@ -273,7 +278,8 @@ Archive a completed change in the experimental workflow.
    | Reports есть, кандидатов нет после фильтров | `No candidates after filters` |
    | Кандидаты есть, но все/часть отложены Reuse Value Test | `Deferred N — reuse value not justified` (silent в чат) |
    | Reports не найдены вовсе | `Skipped — no analytical reports` |
-   | Reports есть, taxonomy отсутствует | `Blocked — taxonomy missing` |
+   | Reports есть, файла `openspec/knowledge/_taxonomy.yaml` нет | `Blocked — taxonomy missing` |
+   | Файлы фактов есть, списка нет, или список не читается | `Rebuild — reindex` |
 
 5.5.b **Invariant extraction (optional, поведенческие ЗНИ)**
 
@@ -283,7 +289,7 @@ Archive a completed change in the experimental workflow.
 
    **Делегирование:** вызвать `onec-code-architect` с `mode=invariant-extraction`. Архитектор классифицирует каждый кандидат: **Load-bearing ADR** (создать/обновить `openspec/adrs/ADR-NNNN.md` по `.cursor/rules/adr-format.mdc` с `Load-bearing: yes` и `Protects-invariants:`), **invariant KB** (факт в `openspec/knowledge/` с `invariant: true`, якорями и `protected-by-changes:`), или **отклонить** (не несущий контракт). Применить **Reuse Value Test** из `openspec-knowledge-add` перед записью KB.
 
-   **Запись:** новые ADR — по формату adr-format; KB — атомарное обновление `_index.yaml` + файл факта. Если пользователь отклонил сохранение — **silent** в чат (non-event); archive не блокировать.
+   **Запись:** новые ADR — по формату adr-format. KB — только если состояние не `Rebuild — reindex`: сначала файл факта, затем атомарное обновление `_index.yaml`. При `Rebuild — reindex` инвариантный факт не пишется и список не обновляется; в итоге шага 7 та же строка пересборки. Строка «нет таксономии» не печатается. Если пользователь отклонил сохранение — **silent** в чат (non-event); archive не блокировать.
 
    **Порядок:** шаг 5.5.b выполнять **после** 5.5 (facts extraction), **до** шага 6 (perform the archive), чтобы пути Source указывали на планируемый архивный каталог.
 
@@ -316,10 +322,10 @@ Archive a completed change in the experimental workflow.
    **Опциональные строки (только если есть материальный результат):**
    - **Спека:** если на шаге 4 **фактически изменены** файлы `openspec/specs/**/spec.md` — `Спека обновлена: <path>[, <path>…]`. Если delta уже была в main / синхронизация не меняла файлов — **не** выводить.
    - **ADR:** если создан **новый** файл `openspec/adrs/ADR-NNNN*.md` — `ADR: ADR-NNNN[, ADR-MMMM]`. Если только **обновлён** существующий ADR — `ADR: ADR-NNNN (обновлён)`. Если ADR не создавались и не обновлялись — **не** выводить строку ADR.
-   - **База знаний:** только если шаг 5.5 дал `Saved N (KB-…)` — `База знаний: KB-NNNN[, …]`. Если state = `Blocked — taxonomy missing` — actionable строка с `/opsx:knowledge-init` (см. шаг 5.5). Иные состояния Knowledge — **silent**.
+   - **База знаний:** только если шаг 5.5 дал `Saved N (KB-…)` — `База знаний: KB-NNNN[, …]`. Если state = `Blocked — taxonomy missing` — actionable строка с `/opsx:knowledge-init` (см. шаг 5.5). Если state = `Rebuild — reindex` — одна строка: «База знаний: список фактов не собран из файлов. Дальше: `/opsx:knowledge-audit --reindex`.» В предупреждения эту строку не класть. Иные состояния Knowledge — **silent**.
    - **Приёмка / force-legacy:** только если был вариант **A** при архивации — коротко: «Приёмочные тесты отмечены при архивации.»; если **`--force-legacy`** или **D** — одна строка: «Архив с принудительным продолжением: непринятые тесты остались в `tasks.md`.»
 
-   **`### Warnings`** — выводить **только** если после фильтра §3a в accumulator остались пункты (например **только** KB-drift из шага 2b). Если пусто — **не** выводить секцию Warnings. Не включать: незакрытые задачи, пустой дифф маркеров, отсутствие KB-отчётов, Deferred/Declined Knowledge, незапуск invariant-extraction.
+   **`### Warnings`** — выводить **только** если после фильтра §3a в accumulator остались пункты (например **только** KB-drift из шага 2b). Если пусто — **не** выводить секцию Warnings. Не включать: незакрытые задачи, пустой дифф маркеров, отсутствие KB-отчётов, Deferred/Declined Knowledge, незапуск invariant-extraction, предложение пересобрать список.
 
 **Output On Success**
 
@@ -329,7 +335,7 @@ Archive a completed change in the experimental workflow.
 ЗНИ в архиве: openspec/changes/archive/YYYY-MM-DD-<name>/
 [Спека обновлена: <paths>]  ← только если были правки main spec
 [ADR: ADR-NNNN …]           ← только если созданы/обновлены
-[База знаний: KB-NNNN …]     ← только Saved; или строка про taxonomy blocked
+[База знаний: KB-NNNN …]     ← только Saved; или строка про отсутствие словаря; или одна строка пересборки списка
 [Приёмка / force-legacy — одна строка при необходимости]
 
 ### Warnings
@@ -345,3 +351,4 @@ Archive a completed change in the experimental workflow.
 - Preserve `.openspec.yaml` when moving to archive (it moves with the directory)
 - Use `openspec-sync-specs` approach (agent-driven) whenever sync runs
 - If delta specs exist, always run the sync assessment **без вывода сводки в чат** (шаг 4); при необходимости — файл в `reports/`.
+- Уже закрытые заявки, в том числе закрытые 16 и 17 декабря, этим шагом не переносятся и повторно не извлекаются.
