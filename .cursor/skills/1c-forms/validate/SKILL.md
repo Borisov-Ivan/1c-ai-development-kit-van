@@ -1,13 +1,13 @@
 ---
 name: 1c-form-validate
-description: "Validate structural correctness of an exported 1C managed form (Form.xml). Read-only: use after Configurator export to check structural errors."
+description: "Validate structural correctness of an exported 1C managed form (Form.xml). Read-only: use after Configurator export and after assisted form edit or compile."
 ---
 
 # 1C Form Validate — Form Structure Validator
 
-Checks exported `Form.xml` of a managed form for structural errors: ID uniqueness, companion element presence, DataPath and command reference correctness.
+Проверяет выгруженный `Form.xml` управляемой формы: уникальность идентификаторов и имён, сопутствующие элементы, пути данных, команды, типы, расширение и обработчики модуля.
 
-**Read-only.** This skill validates the dump and does not create, edit, or generate `Form.xml`. If errors are found, fix the form in Configurator/metadata and re-export, or adjust BSL runtime element creation when the UI is built from code.
+**Только чтение.** Навык не создаёт, не правит и не собирает `Form.xml`.
 
 ## Usage
 
@@ -17,8 +17,19 @@ Checks exported `Form.xml` of a managed form for structural errors: ID uniquenes
 
 | Parameter | Required | Default | Description |
 |-----------|:--------:|---------|-------------|
-| FormPath | yes | — | Path to Form.xml file |
-| MaxErrors | no | 30 | Stop after N errors |
+| FormPath | yes | — | Путь к форме. Алиас: `Path`. Каталог формы, `Form.xml`, путь без `Ext/` или дескриптор `Forms/<Имя>.xml` |
+| Detailed | no | off | Печатать каждую проверку, а не только проблемы |
+| MaxErrors | no | 30 | Остановиться после N ошибок |
+| ContextFormPath | no | — | Настоящий путь формы в выгрузке, если проверяется промежуточная копия `Form.xml` (якорь выгрузки, дескриптор владельца, путь модуля по умолчанию) |
+| ModulePath | no | `<form>/Form/Module.bsl` | Явный путь `Module.bsl`, если проверяется промежуточный модуль формы |
+
+### Разрешение пути
+
+1. Каталог формы → `Ext/Form.xml`.
+2. `Forms/<Имя>/Form.xml` без `Ext/` → `Forms/<Имя>/Ext/Form.xml`.
+3. Дескриптор `Forms/<Имя>.xml` → `Forms/<Имя>/Ext/Form.xml`.
+
+Проверка читает модуль формы (`Ext/Form/Module.bsl`, если не задан `ModulePath`) и соседние XML выгрузки: дескриптор `Forms/<Имя>.xml` и связанные файлы владельца.
 
 ## Command
 
@@ -28,52 +39,63 @@ powershell.exe -NoProfile -File .cursor/skills/1c-forms/validate/scripts/form-va
 
 ## Checks Performed
 
+Структурные проверки (1–11) печатаются без номера; с 12 каждая строка `[ERROR]` / `[WARN]` начинается с номера проверки. Номера до 27 — эталона; 28 и 29 — локальные и идут после последнего номера эталона.
+
+Диапазон версий формы: `2.17`–`2.21`. Пустой `Action` команды и числовой `id` командной панели, отличный от `-1`, — предупреждение, не ошибка.
+
 | # | Check | Severity |
 |---|-------|----------|
-| 1 | Root element `<Form>`, version in known set (2.17, 2.20) | ERROR / WARN |
-| 2 | `<AutoCommandBar>` present, id="-1" | ERROR |
-| 3 | Element ID uniqueness (separate pool) | ERROR |
-| 4 | Attribute ID uniqueness (separate pool) | ERROR |
-| 5 | Command ID uniqueness (separate pool) | ERROR |
-| 6 | Companion elements (ContextMenu, ExtendedTooltip, etc.) | ERROR |
-| 7 | DataPath → references existing attribute | ERROR |
-| 8 | Button CommandName → references existing command | ERROR |
-| 9 | Events have non-empty handler names | ERROR |
-| 10 | Commands have Action (handler) | ERROR |
-| 11 | No more than one MainAttribute | ERROR |
+| — | Корневой элемент `<Form>`; `version` корректна и внутри диапазона 2.17–2.21 | ERROR / WARN |
+| — | `<AutoCommandBar>` есть; числовой `id`, отличный от `-1`, — предупреждение | ERROR / WARN |
+| — | Уникальность id и имён элементов / реквизитов / колонок / команд / параметров (раздельные пулы); реквизит DynamicList без `MainTable` и `QueryText` | ERROR |
+| — | Сопутствующие элементы (ContextMenu, ExtendedTooltip, …) | ERROR |
+| — | `DataPath` и другие привязки ведут к существующему реквизиту (`Items.<Table>.CurrentData.*`; пути базовой формы заимствованной формы) | ERROR / WARN |
+| — | `CommandName` кнопки ссылается на существующую команду | ERROR |
+| — | У событий непустые имена обработчиков | ERROR |
+| — | Команда без `Action` (в типовых формах обработчик назначают при выполнении) | WARN |
+| — | Не больше одного `MainAttribute`; многоязычный `Title` | ERROR |
+| — | Форма расширения: версия `BaseForm`, допустимый `callType`, идентификаторы расширения ≥ 1000000 | ERROR / WARN |
+| 12 | Значения типов — известные пространства имён и префиксы `cfg:`; `cfg:Catalogs.X` (имя папки выгрузки) и типы `External*` в конфигурации — ошибки | ERROR / WARN |
+| 13 | Префиксы пространств имён в типах и `xsi:type` объявлены в файле | ERROR |
+| 14 | Версия формата совпадает с дескриптором `Forms/<Имя>.xml` (и со штампом `<BaseForm version>` заимствованной формы); отличие от остальной выгрузки — только предупреждение | ERROR / WARN |
+| 15 | Значения перечислений в написании платформы (неверный регистр, `TextPicture` у кнопки / `PictureAndText` у команды — ошибки; старые имена — предупреждения) | ERROR / WARN |
+| 16 | Порядок свойств элемента, как пишет платформа | WARN |
+| 17 | `Field` / `CalculatedField` / `Parameter` динамического списка при режиме совместимости ниже 8.3.19 | WARN |
+| 18 | Тег элемента известен для версии формата | ERROR / WARN |
+| 19 | Сопутствующие элементы соответствуют типу элемента | ERROR |
+| 20 | Свойства принадлежат типу элемента | ERROR / WARN |
+| 21 | Элемент допустим в своём контейнере | WARN |
+| 22 | `Ext/Form/Module.bsl`: каждый привязанный обработчик и действие команды существуют (нет — ошибка); объявлены один раз (повтор — ошибка); директива компиляции есть и совпадает с событием, обязательных параметров не больше, чем передаёт платформа (предупреждения); процедуры ни к чему не привязаны и нигде не вызываются (предупреждение) | ERROR / WARN |
+| 23 | `AdditionSource` дополнений поиска / статуса просмотра / управления поиском указывает на нужный элемент | ERROR / WARN |
+| 24 | Переменная модуля с тем же именем, что реквизит формы | ERROR |
+| 25 | Поля условного оформления существуют | WARN |
+| 26 | Значения времени разработки `Enum.X.EnumValue.Y` (платформа их не сопоставляет) | ERROR |
+| 27 | Цвета `web:` / `win:` из палитры платформы | ERROR |
+| 28 | У основной, вспомогательной, групповой формы или формы записи справочника, документа, плана, плана обмена, бизнес-процесса, задачи или регистра сведений главный реквизит имеет собственный тип владельца; нет привязки `Description` / `Code`, если длина у владельца 0 | ERROR |
+| 29 | `РеквизитФормыВЗначение` / `ЗначениеВРеквизитФормы` только в `&НаСервере` (процедура без директивы считается серверной) | ERROR |
+
+Неверный тип элемента сообщается как ошибка (проверка 12). Повтор имени элемента, реквизита, колонки, команды или параметра — ошибка.
 
 ## Output
 
+По умолчанию кратко — только проблемы и вердикт. На корректной форме без предупреждений одна строка успеха:
+
 ```
-=== Validation: DocumentForm ===
-
-[OK]    Root element: Form version=2.20
-[OK]    AutoCommandBar: name='FormCommandBar', id=-1
-[OK]    Unique element IDs: 96 elements
-[OK]    Unique attribute IDs: 38 entries
-[OK]    Unique command IDs: 5 entries
-[OK]    Companion elements: 86 elements checked
-[OK]    DataPath references: 53 paths checked
-[OK]    Command references: 2 buttons checked
-[OK]    Event handlers: 41 events checked
-[OK]    Command actions: 5 commands checked
-[OK]    MainAttribute: 1 main attribute
-
----
-Total: 96 elements, 38 attributes, 5 commands
-All checks passed.
+=== Validation OK: Form.ФормаДокумента (29 checks) ===
 ```
 
-Return code: 0 = all checks passed, 1 = errors found.
+Подробный перечень успешных проверок (`[OK]    14. Format version: 2.20, matches the descriptor and the dump`, …) и строка итогов — только с `-Detailed`.
 
-## When to Use
+Код выхода: `0` — ошибок нет (предупреждения допустимы), `1` — найдены ошибки.
 
-- **After Configurator export** to `src/`: verify `Form.xml` from the dump
-- **When debugging** structural issues: IDs, companions, DataPath
+## Когда вызывать
 
-## Workflow
+- После выгрузки из Конфигуратора в `src/`.
+- После `1c-forms/edit` или `1c-forms/compile` при автоматической поставке — после записи модуля формы той же задачи.
 
-1. Change form in **Configurator** (or adjust BSL that builds elements at runtime — no `Form.xml` diff from that path)
-2. `1c-form-validate` — run validation on shipped `Form.xml`
-3. Fix issues in Configurator / metadata, re-export
-4. `1c-form-info` — verify structure visually
+## При ошибках
+
+- Ручная поставка: человек исправляет форму в Конфигураторе и выгружает заново.
+- Автоматическая поставка: исправление навыком `1c-forms/edit` в том же ходе. Подсказки скрипта про DSL относятся к этому пути.
+
+Перед правкой снимается опорный прогон проверки. Правка отвечает только за новые ошибки. Старые ошибки один раз называются человеку как сведения, молча не чинятся и приёмку среза не блокируют. То же после выгрузки при ручной поставке.

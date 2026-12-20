@@ -1,19 +1,20 @@
 ---
 name: 1c-forms-compile
-description: "Compile Form.xml from JSON DSL. Only when proposal form_mode (or legacy artifact_mode) for this form is assisted. No -FromObject, no form-add/ChildObjects."
+description: "Compile Form.xml from JSON DSL. Only when form_mode for this form is assisted. No -FromObject, no form-add/ChildObjects. Do not compile over a live form for a spot edit."
 ---
 
 # 1c-forms/compile
 
-Сборка **существующего** пути `Form.xml` из JSON DSL. Только при `form_mode: assisted` для этой формы (или legacy `artifact_mode: assisted`).
+Сборка `Form.xml` из JSON. Только при `form_mode: assisted` этой формы.
 
-## Hard rules (kit-van v1)
+## Hard rules
 
-- **Разрешено:** `-JsonPath` + `-OutputPath` → запись `.../Forms/<Имя>/Ext/Form.xml` для **уже существующей** формы в метаданных.
-- **Запрещено:** `-FromObject`, borrow, form-add, правка `ChildObjects` объекта, создание нового объекта метаданных.
-- Сырой Write Form.xml оркестратором **вне** этого скрипта — запрещён.
-- После compile → `1c-forms/validate`.
-- PowerShell **5.1** only (Windows встроенный).
+- Разрешено: `-JsonPath` и `-OutputPath` для уже существующей формы.
+- Запрещено: `-FromObject`, form-add, ChildObjects, заимствование, создание объекта метаданных.
+- Сборка поверх живой формы для точечной правки не применяется — для неё `1c-forms/edit`.
+- Сырой записи `Form.xml` оркестратором нет.
+- После сборки — `1c-forms/validate`.
+- PowerShell 5.1.
 
 ## Command
 
@@ -21,11 +22,14 @@ description: "Compile Form.xml from JSON DSL. Only when proposal form_mode (or l
 powershell.exe -NoProfile -File .cursor/skills/1c-forms/compile/scripts/form-compile.ps1 -JsonPath "<dsl>.json" -OutputPath "<path>/Ext/Form.xml"
 ```
 
-Опционально: `-Preset erp-standard` (см. `presets/`).
+| Parameter | Required | Description |
+|-----------|:--------:|-------------|
+| JsonPath | для JSON | Путь к определению формы |
+| OutputPath | yes | Путь к `Form.xml` |
+| Preset | no | Имя пресета, по умолчанию `erp-standard` (`presets/erp-standard.json`) |
 
-## Workflow
+Ключ `-FromObject` в скрипте эталона есть. В kit его не вызывать.
 
-1. Проверить Mode Gate = `assisted`.
-2. Убедиться, что форма уже есть в объекте (Конфигуратор) — иначе HALT → manual / человек.
-3. Write JSON DSL → run compile → validate.
-4. Не вызывать `-FromObject`.
+После записи `Form.xml` скрипт дописывает в модуль формы пустые процедуры для новых обработчиков. Существующую процедуру не меняет. Эти заготовки входят в шаг модуля под ревью.
+
+Пресет по умолчанию — `erp-standard`. Локальные отличия копии v1.244 — в шапке скрипта и в `NOTICE.md`.

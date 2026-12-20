@@ -41,7 +41,7 @@ alwaysApply: false
 
 ## Узкое исключение (не создание объекта)
 
-Правка **уже существующего** в выгрузке `Form.xml` / `Template.xml` допускается **только** при `form_mode: assisted` (или map `forms:`; legacy fallback — lone `artifact_mode: assisted`) и через skill (`1c-forms/compile|edit`, `1c-mxl/compile`) — см. `forms-mxl-mode-gate.mdc` и `1c-xml-write-guard.mdc`. Это **не** разрешение создавать объекты, регистрировать форму в ChildObjects, form-add или заимствовать в расширение. Для макета — ещё записанное разрешение apply (Mode Gate: default manual).
+Правка **уже существующего** в выгрузке `Form.xml` допускается **только** при `form_mode: assisted` (или map `forms:`; legacy fallback — lone `artifact_mode: assisted`) и через skill (`1c-forms/compile|edit`) — см. `forms-mxl-mode-gate.mdc` и `1c-xml-write-guard.mdc`. Правка существующего табличного `Template.xml` — только через навыки `1c-mxl` при записанном разрешении выполнения, в том числе по явной просьбе пользователя, независимо от `form_mode`. Правка существующей схемы компоновки — `1c-skd/edit` при записанном разрешении, в том числе по явной просьбе. Это **не** разрешение создавать объекты, регистрировать форму в ChildObjects, form-add, remove-form или заимствовать в расширение. Просьба «напрямую» не вызывает заготовку и удаление формы у объекта и не открывает правку синонима, реквизита и состава объекта. Для макета default — manual.
 
 ## Заимствование — всегда блокер
 

@@ -233,6 +233,7 @@ Grep `tasks.md` на `^- \[[ ]\]` — если найдено хотя бы од
 | `form_mode`/`forms:`/`artifact_mode: assisted` + Form.xml при отсутствии skill `1c-forms/compile`\|`edit` | Info: ожидаем HALT→manual на apply | `assisted-form-without-skill` (info) |
 | Отсутствие Mode Gate макета / поля `layout_mode` в proposal при задачах Template/MXL | **Не** дефект этой политики; макет — manual default + permission on apply | `layout-mode-gate-absent` (info, non-blocking) |
 | Legacy lone `artifact_mode` при отсутствии `form_mode`/`forms:` | Info: readers трактуют как гомогенный `form_mode` на form-scope | `legacy-artifact-mode-fallback` (info) |
+| Пометка «Смена режима … сменил пользователь» в `## Forms mode` | Info: режим формы сменил пользователь; не блокирует и в авторемонт не отправляет | `form-mode-user-switch` (info) |
 
 **Если правок не было** — записать `layer_1_hygiene: PASS`. Если были — `AUTOFIXED` + список в `### Авто-исправлено (Layer 1)` отчёта в техническом формате (файл, строка, что изменено); каркас таблицы — `.cursor/skills/openspec-verify-change/templates/layer-1-hygiene-table.md`.
 
@@ -289,6 +290,8 @@ QC оценивает критерии 1–6, 8, **8b**, 9–11 из `vertical-s
 Тяжесть — раздел SEVERITY в `.cursor/rules/code-truth-gate.mdc`. Проверка до разработки не понижает имя на закрытой задаче до предупреждения. Своей шкалы здесь нет.
 
 **2.3. Spec ↔ Tasks ↔ Design coverage** — каждый `#### Scenario:` из `specs/**/spec.md` должен быть назван в `## Slices` design (строка «Scenarios из spec»). Иначе — `scenario-orphan-design`. Отдельный буллет приёмки на каждый сценарий не требуется: сценарий, закрытый задачей среза, не сирота приёмки (правило покрытия в `.cursor/rules/vertical-slices.mdc`).
+
+**Исключение согласованности режима формы.** Пометка «Смена режима … сменил пользователь» в `## Forms mode` объясняет слово «Конфигуратор» в задаче и решении этой формы. Такое расхождение не дефект и в авторемонт не отправляется.
 
 **2.4. Cross-Archive Regression Audit (precedent regression)** — защита от молчаливой отмены ранее принятого контракта. **SSOT (триггеры, алгоритм, матрица severity, бюджет ≤10 архивов):** `.cursor/rules/precedent-regression-gate.mdc`, секция «АЛГОРИТМ VERIFY LAYER 2.4» — Read и выполнить, здесь не дублируется. Выполняется в `pre-apply`; в `post-apply` для непринятых задач/срезов; пропускается, когда все задачи `[x]` (постфактум приёмка не пересматривает регрессию дельты). CRITICAL `precedent-regression` / `invariant-drift` / `load-bearing-adr-bypass` → класс **decision** в Repair Loop.
 
