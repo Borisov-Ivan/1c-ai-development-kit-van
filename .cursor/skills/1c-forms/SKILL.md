@@ -27,13 +27,16 @@ Mode Gate: `.cursor/rules/forms-mxl-mode-gate.mdc`.
 
 | Подскилл | Назначение | Статус |
 |----------|------------|--------|
-| **`1c-forms/info`** | Сводка по существующему `Form.xml` | Есть |
+| **`1c-forms/info`** | Сводка по существующему `Form.xml`, только чтение | Есть |
 | **`1c-forms/validate`** | Структурная проверка `Form.xml` | Есть |
 | **`1c-forms/patterns`** | Архетипы и соглашения UI (без генерации XML) | Есть |
 | **`1c-forms/compile`** | Сборка Form.xml из DSL при `assisted` | Есть (только `-JsonPath`; без `-FromObject` / form-add) |
-| **`1c-forms/edit`** | Правка существующего Form.xml при `assisted` | Есть |
+| **`1c-forms/edit`** | Точечная правка существующего Form.xml при `assisted` | Есть |
+| **`1c-forms/decompile`** | Черновой JSON из Form.xml, только чтение | Есть |
 
-Команды: `compile/SKILL.md`, `edit/SKILL.md`, `info/SKILL.md`, `validate/SKILL.md`.
+Заготовка и удаление формы в этот обзор не входят.
+
+Команды: `compile/SKILL.md`, `edit/SKILL.md`, `info/SKILL.md`, `validate/SKILL.md`, `decompile/SKILL.md`.
 
 **Запрещено в skills:** form-add, template-add, мутация ChildObjects объекта, `-FromObject`, borrow.
 

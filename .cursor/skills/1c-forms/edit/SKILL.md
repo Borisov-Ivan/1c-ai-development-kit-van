@@ -1,17 +1,13 @@
 ---
 name: 1c-forms-edit
-description: "Edit existing Form.xml via JSON patch. Only when form_mode (or legacy artifact_mode) for this form is assisted. No form-add/ChildObjects."
+description: "Edit an existing Form.xml via JSON patch. Only when form_mode for this form is assisted. No form-add/ChildObjects. What the tool cannot do is named to the person in the same reply."
 ---
 
 # 1c-forms/edit
 
-Точечная правка **существующего** `Form.xml` по JSON. Только при `form_mode: assisted` для этой формы (или legacy `artifact_mode: assisted`).
+Точечная правка существующего `Form.xml` списком JSON. Всё, что не названо в JSON, остаётся. Перемещённые и изменённые элементы сохраняют `id`.
 
-## Hard rules
-
-- Цель — существующий файл формы; не создавать форму/объект; не трогать ChildObjects метаданных объекта.
-- После edit → `1c-forms/validate`.
-- PowerShell 5.1 only.
+Правка только при `form_mode: assisted` этой формы. Полная сборка `1c-forms/compile` поверх живой формы для точечной правки не применяется. Создание формы, form-add и ChildObjects запрещены.
 
 ## Command
 
@@ -19,7 +15,61 @@ description: "Edit existing Form.xml via JSON patch. Only when form_mode (or leg
 powershell.exe -NoProfile -File .cursor/skills/1c-forms/edit/scripts/form-edit.ps1 -FormPath "<path>/Ext/Form.xml" -JsonPath "<patch>.json"
 ```
 
-## Workflow
+| Parameter | Required | Description |
+|-----------|:--------:|-------------|
+| FormPath | yes | Путь к существующему Form.xml. Алиас: `Path` |
+| JsonPath | yes | JSON правок (UTF-8 или UTF-16 с меткой; cp1251 отклоняется) |
 
-1. Mode Gate = `assisted`.
-2. info (опционально) → Write patch JSON → edit → validate.
+Помощник `../../_common/DevEnv.ps1` подключается только если файл есть. Эмиттер элементов встроен в скрипт.
+
+## What can be edited
+
+| Key | Edit |
+|-----|------|
+| `elements` | Операции над элементами по порядку |
+| `attributes` | Добавить; `set` — изменить; `rename` + `to` — переименовать; `remove` — удалить. Колонка — путь `Table.Column` |
+| `commands` | Добавить, `set`, `rename`, `remove` |
+| `parameters` | Параметры формы: добавить, `set`, `rename`, `remove` |
+| `title` | Заголовок формы; `null` снимает |
+| `properties` | Свойства формы; `null` снимает одно |
+| `events` | Обработчики формы; `null` — имя по соглашению |
+| `excludedCommands` | Исключить типовые команды; вернуть `{ "remove": ["Copy"] }` |
+| `conditionalAppearance` | Правила условного оформления |
+| `commandInterface` | Команды интерфейса формы |
+
+### Element operations
+
+| Key | Operation |
+|-----|-----------|
+| тип элемента (`input`, `group`, `table`, …) | Добавить элемент |
+| `move` | Переместить имя или список, позиция обязательна |
+| `set` | Сменить свойства. Имя, тип, путь данных и команда кнопки через `set` не меняются |
+| `remove` | Удалить имя или список вместе с содержимым группы, страницы или таблицы |
+| `autoCmdBar` | Свойства командной панели формы |
+
+Позиция: `after` / `before` — рядом; `into` — в конец контейнера; `into` + `first: true` — в начало. Без позиции новый элемент идёт в конец формы.
+
+Снятие элемента или команды, на которые ссылается модуль формы, отклоняется: «на элемент … ссылается модуль формы — сначала убери обращения из кода». Такой отказ возвращает работу в шаг модуля и человеку как неумеемая часть не передаётся.
+
+`renameInModule` в инструменте правки не используется: переименование в модуле идёт через написание кода. Заготовки процедур, которые инструмент всё же дописал в модуль, входят в шаг модуля под ревью.
+
+Реквизит DynamicList без `settings.mainTable` или `settings.query` отклоняется до записи.
+
+## Output
+
+```
+=== form-edit: ФормаДокумента ===
+
+Added elements:
+  + [CheckBoxField] Пометка -> Пометка {OnChange} → ГруппаНомерДата, после Номер
+```
+
+## Порядок в ходе
+
+1. Режим этой формы — `assisted`.
+2. Шаг модуля до правки формы: убрать обращения к снимаемому и создать обработчики новых событий.
+3. Опорный прогон `1c-forms/validate`. Старые ошибки называются один раз и приёмку не блокируют.
+4. Правка, затем проверка. Итоговая проверка — после шага модуля и после правки.
+5. Операция, которой навык не умеет, и отказ защиты поддержки передаются человеку в том же ответе. Режим не откатывается. Дописка заявки не предлагается.
+
+Защита поддержки смотрит `Ext/ParentConfigurations.bin`. Отказ — для объекта типовой конфигурации на замке или когда файл состояния есть, но не читается. Текст отказа: «Редактирование отклонено: это объект типовой конфигурации на поддержке поставщика» либо «Файл состояния поддержки … существует, но не читается». В kit навыков `support-edit`, `cfe-borrow` и `cfe-patch-method` нет: снятие замка и заимствование делает человек.

@@ -31,3 +31,6 @@
 | [ADR-0027](ADR-0027-compared-method-end-carries-no-tail.md) | Строка конца сравниваемого метода не несёт хвост | Load-Bearing | 2026-12-17 | kit / пометка изменения |
 | [ADR-0028](ADR-0028-bare-intercept-does-not-raise-effort.md) | Голый перехват не включает старшее усилие | Load-Bearing | 2026-12-17 | kit / выбор моделей субагентов |
 | [ADR-0029](ADR-0029-recorded-equality-is-not-judged-twice.md) | Записанное равенство сравниваемого текста не судится второй раз | Load-Bearing | 2026-12-17 | kit / сверка расширения |
+| [ADR-0030](ADR-0030-user-words-change-recorded-delivery.md) | Записанную поставку формы меняют только слова пользователя на выполнении | Load-Bearing | 2026-12-20 | kit / режим формы |
+| [ADR-0031](ADR-0031-live-ui-file-edited-no-wider-than-request.md) | Живой файл формы, макета и схемы компоновки правится не шире просьбы | Load-Bearing | 2026-12-20 | kit / режим формы |
+| [ADR-0032](ADR-0032-layout-steps-on-chat-close-checks-medium.md) | Раскладка срезов и задач идёт на модели чата, проверки дописки и закрытия — на среднем усилии | Load-Bearing | 2026-12-20 | kit / выбор моделей субагентов |

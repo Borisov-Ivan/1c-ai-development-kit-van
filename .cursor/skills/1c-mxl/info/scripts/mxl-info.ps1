@@ -1,4 +1,9 @@
-﻿param(
+﻿# mxl-info v1.7 — Analyze 1C spreadsheet structure
+# Source: https://github.com/Nikolay-Shirokov/cc-1c-skills
+[CmdletBinding(PositionalBinding=$false)]
+param(
+	[Parameter(Position=0)]
+	[Alias('Path')]
 	[string]$TemplatePath,
 	[string]$ProcessorName,
 	[string]$TemplateName,
@@ -29,11 +34,66 @@ if (-not (Test-Path $TemplatePath)) {
 	exit 1
 }
 
+# Ошибка разбора XML — блок строк вместо трассы: место, сообщение парсера и выдержка строки файла
+# с указателем. Номера и выдержка в портах совпадают, текст сообщения — нет: у lxml он свой,
+# у .NET ещё и зависит от языка ОС.
+function Format-XmlParseError {
+	param([string]$path, $exception)
+	$ex = $exception
+	while ($ex -and -not ($ex -is [System.Xml.XmlException])) { $ex = $ex.InnerException }
+	# Не XmlException — файл не прочитан (заблокирован, нет прав): это не синтаксис, и звать это
+	# «not well-formed» значит отправить искать ошибку, которой нет.
+	if (-not $ex) {
+		# Обёртку «Exception calling "Load"…» снимаем: причина — во внутреннем исключении.
+		$inner = $exception
+		while ($inner.InnerException) { $inner = $inner.InnerException }
+		return @("[ERROR] Cannot read XML: $($inner.Message)")
+	}
+	$lineNo = $ex.LineNumber
+	$pos = $ex.LinePosition
+	# Хвост «Line N, position M.» («строка N, позиция M.») повторяет заголовок; срезаем его по самим
+	# номерам, чтобы не зависеть от языка сообщения.
+	$msg = $ex.Message -replace ",?\s*\S+\s+$lineNo,\s*\S+\s+$pos\.?\s*$", ''
+	# Пустой файл .NET относит к строке 0, позиции 0, а lxml — к 1:1; приводим к общему виду.
+	if ($lineNo -lt 1) { $lineNo = 1; $pos = 1 }
+	$out = @("[ERROR] Not well-formed XML (line $lineNo, position $pos):", "        $msg")
+	$fileLines = [System.IO.File]::ReadAllText($path) -split "`n"
+	if ($lineNo -gt $fileLines.Count) { return $out }
+	$raw = $fileLines[$lineNo - 1].TrimEnd("`r").Replace("`t", ' ')
+	# Только пробел (табы уже заменены): TrimStart() и str.lstrip() считают пробелами разные
+	# символы, и на управляющем символе в начале строки указатель в портах разъезжался.
+	$text = $raw.TrimStart(' ')
+	# Пустая строка (обрыв файла) ничего не показывает — без выдержки.
+	if ($text -eq '') { return $out }
+	$col = [Math]::Max(0, $pos - 1 - ($raw.Length - $text.Length))
+	# Длинную строку (base64 картинки) режем до окна вокруг позиции — иначе в вывод уйдут килобайты.
+	$prefix = ''
+	$suffix = ''
+	if ($text.Length -gt 120) {
+		$start = [Math]::Max(0, [Math]::Min($col - 60, $text.Length - 120))
+		if ($start -gt 0) { $prefix = '...' }
+		if ($start + 120 -lt $text.Length) { $suffix = '...' }
+		$text = $text.Substring($start, 120)
+		$col -= $start
+	}
+	$col = [Math]::Min($col, $text.Length)
+	$gutter = "        $lineNo | "
+	$out += $gutter + $prefix + $text + $suffix
+	$out += (' ' * ($gutter.Length + $prefix.Length + $col)) + '^'
+	return $out
+}
+
 # --- Load XML ---
 
 $xmlDoc = New-Object System.Xml.XmlDocument
 $xmlDoc.PreserveWhitespace = $false
-$xmlDoc.Load((Resolve-Path $TemplatePath).Path)
+$resolvedPath = (Resolve-Path $TemplatePath).ProviderPath
+try {
+	$xmlDoc.Load($resolvedPath)
+} catch {
+	foreach ($l in (Format-XmlParseError $resolvedPath $_.Exception)) { Write-Host $l }
+	exit 1
+}
 
 $nsMgr = New-Object System.Xml.XmlNamespaceManager($xmlDoc.NameTable)
 $nsMgr.AddNamespace("d", "http://v8.1c.ru/8.2/data/spreadsheet")
@@ -318,11 +378,84 @@ if ($Format -eq "json") {
 	exit 0
 }
 
+function Test-ExternalObjectRoot([string]$xmlPath) {
+	if (-not (Test-Path $xmlPath)) { return $false }
+	try {
+		[xml]$mx = Get-Content -Path $xmlPath -Encoding UTF8
+		$el = $mx.DocumentElement.FirstChild
+		while ($el -and $el.NodeType -ne 'Element') { $el = $el.NextSibling }
+		if ($el) { return @('ExternalDataProcessor','ExternalReport') -contains $el.LocalName }
+	} catch {}
+	return $false
+}
+function Get-SupportStatusForPath([string]$targetPath) {
+	try {
+		$rp = (Resolve-Path $targetPath).ProviderPath
+		$elemUuid = $null
+		$binPath = $null
+		# Reads the uuid of the first metadata element in an .xml file (or $null).
+		function Get-RootUuid([string]$xmlPath) {
+			if (-not (Test-Path $xmlPath)) { return $null }
+			try {
+				[xml]$mx = Get-Content -Path $xmlPath -Encoding UTF8
+				$el = $mx.DocumentElement.FirstChild
+				while ($el -and $el.NodeType -ne 'Element') { $el = $el.NextSibling }
+				if ($el) { $u = $el.GetAttribute("uuid"); if ($u) { return $u } }
+			} catch {}
+			return $null
+		}
+		# The target file itself may be the element meta-xml (e.g. Subsystems/X.xml).
+		$elemUuid = Get-RootUuid $rp
+		if (Test-ExternalObjectRoot $rp) { return $null }
+		$d = [System.IO.Path]::GetDirectoryName($rp)
+		for ($i = 0; $i -lt 12 -and $d; $i++) {
+			if (Test-ExternalObjectRoot "$d.xml") { return $null }
+			if (-not $elemUuid) { $elemUuid = Get-RootUuid "$d.xml" }
+			if (-not $binPath) {
+				$cand = Join-Path (Join-Path $d "Ext") "ParentConfigurations.bin"
+				if ((Test-Path $cand) -or (Test-Path (Join-Path $d "Configuration.xml"))) { $binPath = $cand }
+			}
+			if ($elemUuid -and $binPath) { break }
+			$parent = [System.IO.Path]::GetDirectoryName($d)
+			if ($parent -eq $d) { break }
+			$d = $parent
+		}
+		if (-not $binPath -or -not (Test-Path $binPath)) { return "не на поддержке" }
+		$bytes = [System.IO.File]::ReadAllBytes($binPath)
+		if ($bytes.Length -le 32) { return "снято с поддержки (правки свободны)" }
+		$start = 0
+		if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) { $start = 3 }
+		$text = [System.Text.Encoding]::UTF8.GetString($bytes, $start, $bytes.Length - $start)
+		$h = [regex]::Match($text, '^\{6,(\d+),(\d+),')
+		if (-not $h.Success) { return "не на поддержке" }
+		$G = [int]$h.Groups[1].Value
+		$K = [int]$h.Groups[2].Value
+		if ($K -eq 0) { return "снято с поддержки (правки свободны)" }
+		if ($G -eq 1) { return "конфигурация read-only (возможность изменения выключена) — правки невозможны без включения" }
+		if (-not $elemUuid) { return "не на поддержке" }
+		$u = [regex]::Escape($elemUuid.ToLower())
+		$best = $null
+		foreach ($m in [regex]::Matches($text, "([0-2]),0,$u")) {
+			$f1 = [int]$m.Groups[1].Value
+			if ($null -eq $best -or $f1 -lt $best) { $best = $f1 }
+		}
+		if ($null -eq $best) { return "не на поддержке" }
+		switch ($best) {
+			0 { return "на замке — прямая правка сломает обновления; дорабатывай через cfe-* либо включи редактирование объекта" }
+			1 { return "редактируется с сохранением поддержки" }
+			2 { return "снято с поддержки (правки свободны)" }
+		}
+		return "не на поддержке"
+	} catch { return "не на поддержке" }
+}
+
 # --- Text format output ---
 
 $lines = @()
 
 $lines += "=== $templateName ==="
+$support = Get-SupportStatusForPath $TemplatePath
+if ($null -ne $support) { $lines += "Поддержка: $support" }
 $lines += "  Rows: $docHeight, Columns: $defaultColCount"
 
 if ($columnSets.Count -eq 0) {
