@@ -44,4 +44,4 @@
 
 - **Specs:** openspec/specs/contract-staleness/spec.md, openspec/specs/kit-protocol-coherence/spec.md
 - **Changes:** archive/2026-12-05-recheck-on-contract-change/, archive/2026-12-17-paid-fact-stays-paid/
-- **Связанные ADR:** ADR-0012, ADR-0013, ADR-0014, ADR-0015
+- **Связанные ADR:** ADR-0012, ADR-0013, ADR-0014, ADR-0015, ADR-0039 (исключение для прямой проверки заявки-узла)

@@ -71,7 +71,7 @@ Implement tasks from an OpenSpec change.
 
 4. **Read tasks + minimal context (lazy loading) + verify pre-flight**
 
-   **Mandatory read:** tasks.md (navigation, progress, dependencies) + `openspec/project.md` (project-level constraints: allowed directories, editing rules).
+   **Mandatory read:** tasks.md (navigation, progress, dependencies) + `openspec/project.md` (project-level constraints: allowed directories, editing rules). Реализация одной заявки читает артефакты этой заявки и паспорт проекта. Каталог серий `openspec/roadmaps/` не открывает и не меняет. Ссылка на карту в паспорте не означает чтение `openspec/roadmaps/`. Обязательное чтение паспорта на этом шаге сохранить.
    
    **Lazy reads (по необходимости):**
    - proposal.md — only on first run (for overview), skip on resume

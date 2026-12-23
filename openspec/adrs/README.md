@@ -34,3 +34,10 @@
 | [ADR-0030](ADR-0030-user-words-change-recorded-delivery.md) | Записанную поставку формы меняют только слова пользователя на выполнении | Load-Bearing | 2026-12-20 | kit / режим формы |
 | [ADR-0031](ADR-0031-live-ui-file-edited-no-wider-than-request.md) | Живой файл формы, макета и схемы компоновки правится не шире просьбы | Load-Bearing | 2026-12-20 | kit / режим формы |
 | [ADR-0032](ADR-0032-layout-steps-on-chat-close-checks-medium.md) | Раскладка срезов и задач идёт на модели чата, проверки дописки и закрытия — на среднем усилии | Load-Bearing | 2026-12-20 | kit / выбор моделей субагентов |
+| [ADR-0033](ADR-0033-series-map-lives-outside-changes.md) | Карта серии хранится отдельно от заявок и паспорта | Accepted | 2026-12-23 | kit / карта серии заявок |
+| [ADR-0034](ADR-0034-node-status-derived-from-folders.md) | Статус узла выводится из папок, а не из галочек карты | Accepted | 2026-12-23 | kit / карта серии заявок |
+| [ADR-0035](ADR-0035-dependencies-keep-node-number.md) | Зависимости серии держатся на номере узла, а не на имени папки | Accepted | 2026-12-23 | kit / карта серии заявок |
+| [ADR-0036](ADR-0036-next-step-reads-saved-brief.md) | Следующее исследование шага читает сохранённый бриф узла | Accepted | 2026-12-23 | kit / карта серии заявок |
+| [ADR-0037](ADR-0037-series-map-changes-only-after-confirm.md) | Карта серии меняется только после явного подтверждения | Accepted | 2026-12-23 | kit / карта серии заявок |
+| [ADR-0038](ADR-0038-series-node-check-blocks-early-start.md) | Проверка шага серии запрещает старт, пока шаг нельзя начинать | Accepted | 2026-12-23 | kit / проверка постановки, карта серии заявок |
+| [ADR-0039](ADR-0039-series-fingerprint-only-on-direct-check.md) | Смену серии видит только прямая проверка, карта не входит в обязательство заявки | Accepted | 2026-12-23 | kit / проверка постановки, карта серии заявок |
