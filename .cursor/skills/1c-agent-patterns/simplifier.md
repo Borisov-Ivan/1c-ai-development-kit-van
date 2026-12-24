@@ -10,7 +10,7 @@
 
 ```
 Task(
-  model="composer-2.5-fast",
+  model="<цель этого вызова из строки роли onec-code-simplifier в .cursor/rules/model-selection.mdc; целевой слаг не передан — параметр model не передавать>",
   description="Рефакторинг кода [scope]",
   prompt="## 1. ЗАДАЧА
          Выполни рефакторинг кода в файле [путь] для устранения 'запахов кода' и улучшения читаемости.
