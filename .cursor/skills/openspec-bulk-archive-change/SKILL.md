@@ -135,16 +135,18 @@ This skill allows you to batch-archive changes, handling spec conflicts intellig
       mv openspec/changes/<name> openspec/changes/archive/YYYY-MM-DD-<name>
       ```
 
-   d. **Facts extraction** (из archive SKILL): извлечение ADR/KB по `adr-format.mdc` / `knowledge-format.mdc` — per change, не пропускается из-за пакетного режима.
+   d. **Facts extraction** (из archive SKILL): извлечение ADR/KB по `adr-format.mdc` / `knowledge-format.mdc` — per change, не пропускается из-за пакетного режима. Правило фактов пакет наследует: бесспорные факты пишутся без вопроса, спорный и неподтверждённый факт не пишутся.
 
    e. **Track outcome** for each change:
       - Success: archived successfully (полный протокол пройден)
       - Failed: error during archive (record error)
       - Skipped: gate-блокер или user chose not to archive (причина в сводке)
 
+8f. **Очередь серии — после всех переносов.** При вызове из пакета шаг 6 одиночного закрытия очередь не пишет. После того как все выбранные заявки перенесены, пакет один раз обновляет очередь каждой серии, чьи заявки фактически перенесены. Состояние считается и записывается тем же правилом, что в шаге 6 одиночного закрытия: закрыт, в работе, можно начинать, ждёт. Ручные исключения не затираются. Брифы и общие решения не переписываются. Блок серии пакет не печатает. Если одно имя стоит в нескольких сериях, пакет очередь этих серий не пишет и говорит об этом одной строкой. Эта строка блоком серии не является.
+
 9. **Display summary**
 
-   Show final results:
+   Show final results. Блок серии не печатать. Если из-за повтора имени очередь серии не писалась, добавить одну строку об этом:
 
    ```
    ## Bulk Archive Complete
