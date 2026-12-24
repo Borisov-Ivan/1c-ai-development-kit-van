@@ -41,3 +41,5 @@
 | [ADR-0037](ADR-0037-series-map-changes-only-after-confirm.md) | Карта серии меняется только после явного подтверждения | Accepted | 2026-12-23 | kit / карта серии заявок |
 | [ADR-0038](ADR-0038-series-node-check-blocks-early-start.md) | Проверка шага серии запрещает старт, пока шаг нельзя начинать | Accepted | 2026-12-23 | kit / проверка постановки, карта серии заявок |
 | [ADR-0039](ADR-0039-series-fingerprint-only-on-direct-check.md) | Смену серии видит только прямая проверка, карта не входит в обязательство заявки | Accepted | 2026-12-23 | kit / проверка постановки, карта серии заявок |
+| [ADR-0040](ADR-0040-close-writes-folder-status-snapshot.md) | Закрытие записывает в очередь снимок состояния шагов по папкам | Load-Bearing | 2026-12-24 | kit / карта серии заявок |
+| [ADR-0041](ADR-0041-close-saves-undisputed-facts-without-question.md) | Закрытие сохраняет бесспорные факты без вопроса, спорные не пишет | Load-Bearing | 2026-12-24 | kit / база знаний |

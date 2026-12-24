@@ -101,7 +101,7 @@ description: Audit OpenSpec Knowledge Base facts, TTL, anchors, indexes, metrics
 
 ### 5. Алгоритм `--from-archive <name>` (ретро-пилот)
 
-Цель: легализованно применить протокол archive шаг 5.5 к **уже архивированной** ЗНИ. Повторно использует тот же extraction pipeline и единый AskQuestion с per-candidate карточками.
+Цель: легализованно повторно извлечь факты из **уже архивированной** ЗНИ. Отбор кандидатов тот же, что у archive шаг 5.5, но повтор **не** применяет шаг 5.5 дословно: закрытие пропускает спорные факты и не спрашивает согласия, а повторное извлечение показывает спорные факты в общем вопросе и ждёт согласия сохранить факт.
 
 1.  **Resolve archive path:**
     *   Если `<name>` уже содержит дату (`YYYY-MM-DD-<slug>`), искать `openspec/changes/archive/<name>/`.
@@ -109,12 +109,13 @@ description: Audit OpenSpec Knowledge Base facts, TTL, anchors, indexes, metrics
     *   Если не найден — вернуть ошибку: «Archive `<name>` не найден в `openspec/changes/archive/`».
 2.  **Preflight (taxonomy):** если `openspec/knowledge/_taxonomy.yaml` отсутствует — STOP, сообщить пользователю команду `/opsx:knowledge-init`. Это не auto-yes контекст, аудит подразумевает наличие таксономии.
 3.  **Inputs:** искать в `<archive-path>/reports/` файлы по маскам `exploration-*.md`, `trace-analysis-*.md`, `resolved-contract-*.md`. Если ни один не найден — вернуть отчёт `No analytical reports in archive <name>` и завершить.
-4.  **Apply archive шаг 5.5 Path C** дословно (см. `openspec-archive-change/SKILL.md`):
+4.  **Отбор кандидатов** тем же extraction pipeline, что archive шаг 5.5, без дословного наследования пропуска спорных и записи без вопроса (см. `openspec-archive-change/SKILL.md`):
     *   Подготовить ≤5 KB-кандидатов с полностью готовыми полями (domain, subdomain, anchors, tentative TTL).
     *   Для каждого: автоподбор domain/subdomain по `_taxonomy.yaml`, извлечение anchors, verify по текущему `src/`, dedup относительно `_index.yaml`, Reuse Value Test, `reuse-scenario`, `why-knowledge`, `source.report:lines`.
     *   `source.report` указывает на путь внутри архива (`openspec/changes/archive/<YYYY-MM-DD-name>/reports/...`).
+    *   Спорные факты из отбора не выкидывать: они входят в общий вопрос согласия.
 5.  **Если кандидатов нет** — вернуть отчёт с указанием причины (taxonomy mismatch / verify drift / dedup / deferred reuse value) для каждого отбракованного кандидата, без AskQuestion. State = `No candidates after filters` или `Deferred N — reuse value not justified`, если все кандидаты отброшены только Reuse Value Test.
-6.  **Если есть кандидаты** — вывести их per-candidate карточками (формат идентичен archive 5.5 Path C) и **один AskQuestion** на весь батч: «Сохранить N извлечённых KB-фактов из архива `<name>`? [yes | no]».
+6.  **Если есть кандидаты** — вывести их per-candidate карточками, включая спорные, и **один AskQuestion** на весь батч: «Сохранить N извлечённых KB-фактов из архива `<name>`? [yes | no]». Без согласия ничего не писать.
 7.  **Save:**
     *   `yes` → сгенерировать `KB-NNNN-slug.md` в соответствующих доменах + атомарно перезаписать `_index.yaml`. State = `Saved N`.
     *   `no` → ничего не пишется. State = `Declined by user`.
