@@ -1,6 +1,6 @@
 # Acceptance: isolated chat (регрессия UX)
 
-**Gate перед merge** правил Chat Surface Contract и verify Repair Loop.
+**Gate перед merge** правил Chat Surface Contract и цикла закрытия списка пунктов.
 
 ## Зачем изолированный чат
 

@@ -16,12 +16,13 @@ metadata:
 
 | Режим | Триггер | Бриф | Сообщение в чат |
 |-------|---------|------|-----------------|
-| **user-extend** | `/opsx:extend` от пользователя; `--from-verify` **после** decision 3a | T-BRIEF + «Подтвердить?» | Handoff на языке эффекта + следующий шаг по исходу таблицы §1c `.cursor/skills/openspec-verify-change/SKILL.md` |
+| **user-extend** | `/opsx:extend` от пользователя | T-BRIEF + «Подтвердить?» | Handoff на языке эффекта + следующий шаг по исходу таблицы §1c `.cursor/skills/openspec-verify-change/SKILL.md` |
+| **user-extend после ответа на развилку проверки** | `--from-verify` **после** decision 3a | **SKIP** — ответ уже дан | Ответ записывается, кит показывает, что записал + следующий шаг по исходу таблицы §1c |
 | **repair-from-verify** | internal из verify Repair Loop (`apply_repairs_from_report`) | **SKIP** | **нет** — вызывающий verify продолжает loop |
 
 **repair-from-verify:** без Entry Protocol, без lite-брифа, без «Подтвердить?»; сразу §6 Artifact update rules по remediation из отчёта verify; запись в `debug.md`; **0** строк в чат.
 
-**user-extend с `--from-verify` после decision:** бриф **B2** (delta extend) + «Подтвердить?» → после правок handoff на языке эффекта.
+**user-extend с `--from-verify` после decision:** бриф и «Подтвердить?» не требуются. Ответ записывается, кит показывает, что записал. Запись ответа человека автоматической допиской не считается. Глубина берётся из прежней строки таблицы для ответа заказчика. Обычный user-extend без ответа на развилку проверки свой бриф сохраняет.
 
 Chat Surface Contract — §2.6 `opsx-output-style.md`.
 
@@ -66,9 +67,9 @@ Chat Surface Contract — §2.6 `opsx-output-style.md`.
 4. Прочитать `openspec/project.md` и артефакты change из `contextFiles`: `proposal.md`, `design.md`, `tasks.md`, `specs/**` при наличии; для расширения scope также прочитать `debug.md` (если есть) — нужен для счётчика Scope Coherence Audit и записей `## Extend`.
 5. Прочитать только явно переданные source-файлы (`--from-*`, `@path`, пути в запросе). Трассы — через `/opsx:explore` (профиль bug). `--from-report` принимает (приоритет): `temp/reports/<тип>-YYYY-MM-DD-<slug>.md` (отчёт `Task` из Ultra-Lite explore **или** журнал `explain-*` из `/opsx:explain`), `openspec/changes/<name>/reports/` после переезда, `temp/explore-handoff-*.md` (handoff с блоком `## Постановка ЗНИ`); legacy-файлы — только через `--from-explore` по явной ссылке пользователя. **Если путь ещё в `temp/reports/…` или `temp/explore-handoff-*.md` — сначала перенести** в `openspec/changes/<name>/reports/` по `.cursor/rules/preserve-subagent-reports.mdc` § «Переезд в каталог ЗНИ», затем читать и ссылаться **только** на путь в каталоге ЗНИ; оригинал в `temp` не оставлять. Нет файла — тихий пропуск по правилу сохранения, не invent. Если указан `--code-sync`, source = артефакты change + `debug.md` + отчёты `reports/**` + результаты Code-Truth Gate; чтение BSL/XML до брифа всё равно запрещено.
 5a. **KB Discovery (internal):** прочитать `openspec/knowledge/_index.yaml` и при необходимости `_taxonomy.yaml` и выбранные KB `.md` — по алгоритму Entry Protocol шаг 1.6 (KB Discovery) `.cursor/skills/openspec-explore/SKILL.md` (anchor-paths из путей в уже прочитанных артефактах и source-файлах; бюджет Top-10). Результат — **не в чат**, только для промптов architect/explorer после «да».
-5b. **Brief Depth Classifier** — `.cursor/docs/opsx-output-style.md` §5.1 (B1 по умолчанию; B2 при drift/decision/`--code-sync`/`--from-review` >3 findings/`--from-verify` после decision; **никогда B3**).
-6. Сформировать и показать **бриф extend** (B1 или B2) по шаблону ниже.
-7. **END TURN.** До подтверждения пользователя запрещены: запись артефактов, вызовы writer/reviewer, вызовы architect/explorer, чтение BSL/XML для анализа логики.
+5b. **Brief Depth Classifier** — `.cursor/docs/opsx-output-style.md` §5.1 (B1 по умолчанию; B2 при drift/`--code-sync`/`--from-review` >3 findings; **никогда B3**). После ответа на развилку проверки классификатор бриф не назначает.
+6. Сформировать и показать **бриф extend** (B1 или B2) по шаблону ниже. После ответа на развилку проверки бриф не показывается: ответ записывается, кит показывает, что записал.
+7. **END TURN.** До подтверждения пользователя запрещены: запись артефактов, вызовы writer/reviewer, вызовы architect/explorer, чтение BSL/XML для анализа логики. После ответа на развилку проверки этот шаг не ждёт второго подтверждения.
 
 Разрешённые действия до брифа: чтение этого скилла, `openspec list --json`, `openspec instructions apply --json`, чтение `project.md`, чтение артефактов change, чтение явно переданных markdown/text/source-report файлов, чтение `openspec/knowledge/_index.yaml` / `_taxonomy.yaml` и выбранных KB `.md` (шаг 5a, internal).
 
@@ -111,7 +112,7 @@ SSOT: `.cursor/docs/templates/brief-card.md` (классификатор — `op
 
 Если extend вызван **internal repair-from-verify** — **B0**, бриф не показывается, правки сразу по §6.
 
-Если extend вызван **user-extend с `--from-verify` после decision** — **B2**: только delta extend («что допишем в постановку по вашему ответу»), **не** повтор verify-карточки. Если при этом живая ветвь одна и заявка с правилом уже названы, слот с номерами не показывается: пара «дописать или не делать» не ставится, подтверждение без номера принимает «да».
+Если extend вызван **user-extend с `--from-verify` после decision** — бриф и «Подтвердить?» не показываются. Ответ записывается, кит показывает, что записал. Это не повтор verify-карточки. Запись ответа человека автоматической допиской не считается. Глубина берётся из прежней строки таблицы для ответа заказчика.
 
 **Матрица входов → уровень брифа:**
 
@@ -119,7 +120,7 @@ SSOT: `.cursor/docs/templates/brief-card.md` (классификатор — `op
 |-------------|---------|
 | `--code-sync` | B2 (всегда) |
 | `--from-review` с >3 findings | B2 (сводка + приоритет в развилке A/B) |
-| `--from-verify` после decision | B2 |
+| `--from-verify` после decision | без брифа и без «Подтвердить?»; ответ записывается |
 | Конкретное уточнение, drift pass | B1 |
 | `drift-warning` / `scope-violation` | B2 |
 

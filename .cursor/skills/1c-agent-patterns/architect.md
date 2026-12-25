@@ -208,8 +208,9 @@ Task(
 
          ## Профильная дельта (не полный debug.md)
 
-         - trigger_reason: <first-axis | axis-hash-changed | external-contract-conflict | two-alternatives | security-resource-precedent | unknown-boundary>
-         - delta_design: <что изменилось в оси / 'full — cache miss'>
+         - trigger_reason: <first-axis | axis-hash-changed | auto-repair-rule-changed | external-contract-conflict | two-alternatives | security-resource-precedent | unknown-boundary>
+         - delta_design: <что изменилось в оси / 'full — cache miss' / изменённые узлы при auto-repair-rule-changed>
+         - changed_nodes: <изменённые узлы при auto-repair-rule-changed / 'none'>
          - affected_contract_ids: <EC-* or 'none'>
          - reused_evidence: <прошлый design-challenge path + что переиспользовать>
          - Не повторять детерминированные графы Scenario↔slice; не требовать полный debug.md.

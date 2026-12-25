@@ -46,3 +46,4 @@
 | [ADR-0042](ADR-0042-no-report-reminds-once-per-dialog.md) | Без отчёта проверку сами не запускают, а напоминают один раз за диалог | Load-Bearing | 2026-12-25 | kit / проверка постановки, старт разработки |
 | [ADR-0043](ADR-0043-archive-without-check-asks-and-records-refusal.md) | Закрытие без единой проверки спрашивает подтверждение и записывает отказ | Load-Bearing | 2026-12-25 | kit / закрытие заявки |
 | [ADR-0044](ADR-0044-same-topic-clarification-stays-short.md) | Уточнение названной темы при прежнем правиле проверяется коротко | Load-Bearing | 2026-12-25 | kit / проверка постановки |
+| [ADR-0045](ADR-0045-auto-repair-rechecks-changed-nodes.md) | Автоматическая дописка смотрит изменённые узлы | Load-Bearing | 2026-12-25 | kit / проверка постановки |
