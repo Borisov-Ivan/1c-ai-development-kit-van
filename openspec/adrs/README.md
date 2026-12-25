@@ -26,7 +26,7 @@
 | [ADR-0022](ADR-0022-rerun-prints-the-same-handoff-card.md) | Повторный запуск приёмки показывает ту же карточку | Load-Bearing | 2026-12-07 | kit / сдача заявки |
 | [ADR-0023](ADR-0023-slice-plan-accepted-without-a-question.md) | При создании заявки нарезка принимается без вопроса | Load-Bearing | 2026-12-07 | kit / создание заявки |
 | [ADR-0024](ADR-0024-repair-same-result-is-a-depth-row.md) | Починка прежнего результата идёт строкой той же таблицы | Load-Bearing | 2026-12-07 | kit / проверка постановки |
-| [ADR-0025](ADR-0025-multi-slice-check-on-opus.md) | Проверка нескольких срезов идёт на старшей модели Opus 5 | Load-Bearing | 2026-12-07 | kit / выбор моделей субагентов |
+| [ADR-0025](ADR-0025-multi-slice-check-on-opus.md) | Проверка нескольких срезов идёт средним хвостом Opus 5 | Load-Bearing | 2026-12-07 | kit / выбор моделей субагентов |
 | [ADR-0026](ADR-0026-handoff-holds-opening-analysis.md) | На приёмке ответ держит разбор со старта | Load-Bearing | 2026-12-10 | kit / сдача заявки |
 | [ADR-0027](ADR-0027-compared-method-end-carries-no-tail.md) | Строка конца сравниваемого метода не несёт хвост | Load-Bearing | 2026-12-17 | kit / пометка изменения |
 | [ADR-0028](ADR-0028-bare-intercept-does-not-raise-effort.md) | Голый перехват не включает старшее усилие | Load-Bearing | 2026-12-17 | kit / выбор моделей субагентов |

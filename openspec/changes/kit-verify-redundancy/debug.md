@@ -26,3 +26,21 @@ assumptions_accepted: []
   - `specs/contract-staleness/spec.md` — требование «Суммы узлов воспроизводимы»
 - Следующий шаг: повторная проверка плана
 
+## Extend — 2026-12-25
+
+- Источник: repair-from-verify по `reports/verification-2026-12-25-3.md`
+- Что изменено: взгляд после закрытия списка смотрит все накопленные смены правила одним разом; выход без старта назван командой; перед итоговым отчётом один раз считаются дешёвые сверки; итоговый отчёт первого запуска несёт полную глубину; правка контракта поведения человеком снова даёт полный разбор, кроме автоматической дописки.
+- Disposition: design-challenge G1, G2, G6, G9, G10, G12, G13, G14, G15 accepted; quality-control W1–W5 и G1–G5 accepted; task-readiness G8, G9 accepted.
+- Темы: G1, G2, G6, G9, G10, G12, G13, G14, G15; W1, W2, W3, W4, W5.
+- Architect Gate: не требовался
+- Изменившиеся узлы:
+  - `proposal.md` — What Changes, Scope, Decisions
+  - `design.md` — Goals, Design Rationale, Decisions D2–D7, Behavior Contract, Blast Radius, Slices, чеклист, Risks
+  - `tasks.md` — шапка S2, S1.1–S1.4, S1.6, S1.8, S1.9, S1.14, S1.17, S1.20, S1.22–S1.29, S1.accept, S2.1, S2.2, S2.9–S2.12, S2.accept
+  - `specs/verify-stop-repeat/spec.md` — требования «Ответ не перезапускает всё», «Стоп по теме», «Уточнение той же темы», «Закрытие списка пунктов» и сценарии предела взглядов, сомнения в подходе, незакрытого пункта
+  - `specs/value-efficient-verify/spec.md` — требование «Каскад проверки», сценарий «Смена правила смотрится один раз в конце»
+  - `specs/kit-protocol-coherence/spec.md` — требование «Старт разработки читает итог проверки»
+  - `specs/pipeline-light-route/spec.md` — требование «Починка с прежним результатом идёт на реализацию»
+  - `specs/contract-staleness/spec.md` — требование «Суммы узлов воспроизводимы», сценарий «Правка одного требования видна у него»
+- Следующий шаг: повторная проверка плана
+

@@ -70,6 +70,8 @@ form_mode: n/a
 - `.cursor/agents/onec-code-architect.md`
 - `.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1`
 - `openspec/adrs/ADR-0045-auto-repair-rechecks-changed-nodes.md`
+- `openspec/adrs/ADR-0044-same-topic-clarification-stays-short.md`
+- `openspec/adrs/ADR-0024-repair-same-result-is-a-depth-row.md`
 - `openspec/adrs/README.md`
 - `openspec/specs/verify-stop-repeat/spec.md`
 - `openspec/specs/contract-staleness/spec.md`
@@ -83,4 +85,4 @@ form_mode: n/a
 
 ## Decisions
 
-Новая заявка. Узлы обязательства и вопрос о правке, которую сделал не кит, сохраняются (`2026-12-05-recheck-on-contract-change`). Короткий проход при прежнем правиле сохраняется (`2026-12-25-kit-route-owner`). Смена правила после автоматической дописки больше не требует полного повторного разбора всего плана: один раз смотрится изменённое. Карта серии не меняется.
+Новая заявка. Узлы обязательства и вопрос о правке, которую сделал не кит, сохраняются (`2026-12-05-recheck-on-contract-change`). Короткий проход при прежнем правиле сохраняется (`2026-12-25-kit-route-owner`). Смена правила после автоматической дописки больше не требует полного повторного разбора всего плана: после закрытия списка все накопленные смены смотрит один взгляд на изменённое. Карта серии не меняется.
