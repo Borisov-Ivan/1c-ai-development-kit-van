@@ -286,7 +286,7 @@ metadata:
         Architect reads files independently and returns tasks.md content.
         Save the result to `outputPath`.
         После записи `tasks.md` вызвать **openspec-quality-controller** полным шаблоном `.cursor/skills/1c-agent-patterns/quality-controller.md`, без подмножества критериев. Вызов из создания не удалять. Критические замечания показать пользователю и спросить, пересобрать ли задачи.
-        If architect Task fails — двухшаговая цепочка `model-selection.mdc`; после исчерпания — СТОП + канон, не писать tasks.md текстом оркестратора.
+        If architect Task fails — двухшаговая цепочка `model-selection.mdc`; после исчерпания — СТОП + канон, не писать tasks.md текстом оркестратора. После сбоя вызова нарезки второго вызова нет: список задач ведущий не пишет, создание останавливается. Двухшаговая цепочка списка задач на сбой нарезки не переносится.
 
         **Post-tasks self-check (Primary + Acceptance Coverage):**
         После сохранения `tasks.md` — mechanical self-check:
@@ -382,14 +382,14 @@ metadata:
            Пропуск разбора решения — только явная пометка со следом в заявке: `/opsx:new <name> --skip-architect <причина>`.
            ```
          - Delegate to `onec-code-architect` with design review brief. Save report to `reports/architecture-new-YYYY-MM-DD.md`. If architect suggests design changes — apply them to design.md, show diff to user.
-         - **Error handling for architect:** Если агент упал (после 1 retry), оркестратор проводит self-review по шаблону архитектора (структура отчёта + пометка «self-review fallback, agent unavailable») и обязательно пишет файл `reports/architecture-new-selfreview-YYYY-MM-DD.md`.
+         - **Error handling for architect:** Если вызов разбора решения вернул сбой, действует двухшаговая цепочка. После двух сбоев создание останавливается: самодельный разбор решения не пишется, уже созданные артефакты сохраняются, человеку предлагают повторить создание. Файл `reports/architecture-new-selfreview-YYYY-MM-DD.md` как замена разбора не пишется.
          - **If `--skip-architect <причина>` was provided:** Создать файл `.gate-override.yaml` в корне change с содержимым:
            ```yaml
            gate: architect
            reason: "<причина>"
            timestamp: <текущая дата ISO>
            ```
-           Продолжить без вызова архитектора.
+           Продолжить без вызова архитектора. След в `.gate-override.yaml` остаётся только для этого разбора решения и первую проверку заявки не снимает. Для нарезки и списка задач флаг пропуска самодельную запись не открывает.
       6. **If triggers fired AND architecture report exists** → OK, continue
       7. **If no triggers fired** → continue without pause
       8. **Продуктовые развилки не закрывать авторским ответом.** Находка архитектора с классом «продуктовая развилка», пункт «Открытые решения» передачи и открытый вопрос описания о наблюдаемом поведении не вписываются в `## Decisions` как выбранный агентом вариант. Они остаются открытыми и передаются в шаг 5.e.2. Вопрос о способе реализации в этот класс не входит: его агент закрывает сам.
@@ -431,7 +431,7 @@ metadata:
          - Hint for task decomposition: mandatory Primary sub-bullet in `S<N>.accept`.
       7. **Guardrail:** do NOT invoke the tasks architect template until `design.md` contains the `## Slices` section (or Lite tier was explicitly chosen).
 
-      **Error handling:** if architect Task fails (error / timeout after retry), create a minimal single-slice draft yourself (1 container slice covering all tasks) and log a warning to the user. Для перестройки legacy tasks — `/opsx:extend <name>` с architect slice decomposition или ручная правка по `vertical-slices.mdc`.
+      **Error handling:** если вызов разбора нарезки вернул сбой, второй такой же вызов не запускается. Создание останавливается: самодельный раздел `## Slices` не пишется, уже созданные артефакты сохраняются, человеку предлагают повторить создание. Повторный `/opsx:new` продолжает с места остановки. Один контейнерный срез при оценке не больше пяти задач остаётся обычным правилом декомпозиции, не запасным ходом при сбое. Для перестройки legacy tasks — `/opsx:extend <name>` с architect slice decomposition или ручная правка по `vertical-slices.mdc`.
 
    e.2. **Пакет продуктовых развилок (после Design Gate и Slice Gate, до финальной сводки и до первой проверки):**
 

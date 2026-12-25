@@ -49,7 +49,7 @@ priority: 240
 | **new (Design Gate)** | Blocking: без заполненной секции `## Blast Radius` при активном триггере Design Gate не считается пройденным для области precedent (override только через явную документацию Blast Radius + пользователь). |
 | **extend** | Если бриф содержит «Отменяет архивный инвариант: yes» без Blast Radius в предлагаемых правках — `Drift-check: scope-violation` (`openspec-extend-change/SKILL.md`). |
 | **verify** | Layer 2, шаг 2.4 Cross-Archive Regression Audit; CRITICAL/INFO по матрице severity в скилле verify. |
-| **apply** | Pre-flight: если активный change имеет CRITICAL `precedent-regression` или `invariant-drift` не устранённые в артефактах — STOP до решения пользователя или `/opsx:extend`. |
+| **apply** | Pre-flight: вход разработки читает итог последней проверки (раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`). Своего стопа в обход хозяина старта нет. Если итог проверки назвал CRITICAL `precedent-regression` или `invariant-drift`, не устранённые в артефактах, шаг берётся из этого итога. |
 
 ## ЗАКРЫТИЕ GATE
 

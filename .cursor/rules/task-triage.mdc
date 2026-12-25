@@ -20,7 +20,7 @@ alwaysApply: false
 |---------|-------|------------|
 | **docs-fix** | Опечатка в docs/rules/skills, без BSL/XML `src/` | Правка напрямую; без ЗНИ |
 | **quick-fix** (Light Mode) | **1 файл** `.bsl`, очевидный фикс, нет архитектуры | Light Mode по `1c-halt-triggers.mdc`; без полного explore→new при явном согласии |
-| **full-cycle** | Новая фича, форма/макет, >2 модулей, неочевидный дефект | `/opsx:explore` → `/opsx:new` → verify → apply |
+| **full-cycle** | Новая фича, форма/макет, >2 модулей, неочевидный дефект | Полный цикл — `.cursor/rules/sdd-workflow.mdc` |
 
 ## Promotion-триггеры (quick → full)
 

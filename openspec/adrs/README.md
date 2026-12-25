@@ -43,3 +43,6 @@
 | [ADR-0039](ADR-0039-series-fingerprint-only-on-direct-check.md) | Смену серии видит только прямая проверка, карта не входит в обязательство заявки | Accepted | 2026-12-23 | kit / проверка постановки, карта серии заявок |
 | [ADR-0040](ADR-0040-close-writes-folder-status-snapshot.md) | Закрытие записывает в очередь снимок состояния шагов по папкам | Load-Bearing | 2026-12-24 | kit / карта серии заявок |
 | [ADR-0041](ADR-0041-close-saves-undisputed-facts-without-question.md) | Закрытие сохраняет бесспорные факты без вопроса, спорные не пишет | Load-Bearing | 2026-12-24 | kit / база знаний |
+| [ADR-0042](ADR-0042-no-report-reminds-once-per-dialog.md) | Без отчёта проверку сами не запускают, а напоминают один раз за диалог | Load-Bearing | 2026-12-25 | kit / проверка постановки, старт разработки |
+| [ADR-0043](ADR-0043-archive-without-check-asks-and-records-refusal.md) | Закрытие без единой проверки спрашивает подтверждение и записывает отказ | Load-Bearing | 2026-12-25 | kit / закрытие заявки |
+| [ADR-0044](ADR-0044-same-topic-clarification-stays-short.md) | Уточнение названной темы при прежнем правиле проверяется коротко | Load-Bearing | 2026-12-25 | kit / проверка постановки |

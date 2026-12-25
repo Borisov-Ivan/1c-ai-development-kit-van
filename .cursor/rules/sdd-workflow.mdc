@@ -11,10 +11,24 @@ alwaysApply: false
 explore → new → verify → apply (по срезам) → verify → archive
                  ↘ extend (user-path) ↗
 verify: internal Repair Loop (repair-класс) — без user-facing extend
-review/explore → extend (user) → verify → apply
+review/explore → extend (user) → шаг по таблице глубины → apply
 ```
 
-Замена утверждённого значения в уже проверенной ЗНИ (класс «замена значения», §1c `.cursor/skills/openspec-verify-change/SKILL.md` и дополнение `.cursor/skills/openspec-extend-change/SKILL.md`): дополнение → применение без проверки постановки. Остальная последовательность команд не меняется.
+Порядок цикла, список ворот и исключений остаются в этом правиле. Нужна ли проверка и какой глубины — таблица глубины `.cursor/skills/openspec-verify-change/SKILL.md` §1c. Можно ли начинать задачи — раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`. Падение вызова агента — целостность цепочки в `.cursor/rules/model-selection.mdc`. Чем закрывается разбор решения — `.cursor/rules/architect-gate.mdc`.
+
+После дополнения постановки шаг берётся по §1c навыка проверки, а не всегда `/opsx:verify`. Замена утверждённого значения в уже проверенной ЗНИ (класс «замена значения», §1c `.cursor/skills/openspec-verify-change/SKILL.md` и дополнение `.cursor/skills/openspec-extend-change/SKILL.md`) тоже читает этот указатель. Остальная последовательность команд не меняется.
+
+## Ворота и исключения
+
+| Вопрос | Хозяин |
+|--------|--------|
+| Порядок цикла, список ворот и исключений | это правило |
+| Нужна ли проверка и какой глубины | `.cursor/skills/openspec-verify-change/SKILL.md` §1c |
+| Можно ли начинать задачи | раздел старта `.cursor/skills/openspec-apply-change/SKILL.md` |
+| Падение вызова агента | целостность цепочки `.cursor/rules/model-selection.mdc` |
+| Чем закрывается разбор решения | `.cursor/rules/architect-gate.mdc` |
+
+Своей копии исхода «можно ли начинать задачи» и своей таблицы глубин в этом файле нет.
 
 **Chat Surface Contract** — §2.6 `.cursor/docs/opsx-output-style.md` (сквозной UX всех `/opsx:*`).
 
@@ -23,7 +37,7 @@ review/explore → extend (user) → verify → apply
 | **Исследование** | `/opsx:explore` | Карточный бриф B3 (`brief-card.md`) → ≤3 `Task` (trace + explorer) → превью + **Итог / Вердикт / Дальше** в чате → финал bug: блок `## Постановка ЗНИ` **в чате**. Полные отчёты — `temp/reports/`. Опциональный handoff — `temp/explore-handoff-*.md` по словесной просьбе. Профили bug/question. **Knowledge Discovery**. | onec-code-explorer, onec-trace-analyst, onec-code-architect |
 | **Создание / resume change** | `/opsx:new` | Порядок — шаг 5 скилла создания: постановка, решение без срезов, проверка решения, требования, срезы, задачи. Повторный вызов — дозавершение артефактов. | onec-code-architect (slice decomposition + slice-aware task decomposition) |
 | **Проверка** | `/opsx:verify` | Pre-flight + **internal Repair Loop** (max 2) для repair-класса без чата. Decision → один вопрос A/B, END TURN. Одна команда → **одно** финальное сообщение. `snapshot` без опоры на историю чата. | onec-code-architect, openspec-quality-controller |
-| **Расширение scope** | `/opsx:extend` | **user-extend:** бриф → правки → hint verify. **repair-from-verify:** internal из verify, **без** сообщений в чат. | onec-code-architect, onec-code-explorer |
+| **Расширение scope** | `/opsx:extend` | **user-extend:** бриф → правки → шаг по таблице глубины `.cursor/skills/openspec-verify-change/SKILL.md` §1c. **repair-from-verify:** internal из verify, **без** сообщений в чат. | onec-code-architect, onec-code-explorer |
 | **Реализация** | `/opsx:apply` | **Step-by-slice** (default): один срез — карточка приёмки — следующий срез. Опции: step-by-step / batch | onec-code-writer + onec-code-reviewer |
 | **Архивация** | `/opsx:archive` | При непринятых `S<N>.accept` — slice-gate-подтверждение в скилле: отметить `[x]` и продолжить (**вариант A**), стоп (**B/C**), **`--force-legacy`** (**D**) без контракта срезов; иначе sync specs → archive + **Facts extraction**. | — |
 | **Ревью кода** | `/review` | Ревью по контексту (файл, diff, change); light-review на тривиальном diff. Памятка: `.cursor/docs/review-guide.md` | onec-code-reviewer |
@@ -55,7 +69,7 @@ review/explore → extend (user) → verify → apply
 | Slice mode, дефект задевает **два** среза с неподписанной приёмкой | Новый срез по правилу размещения дефекта в `.cursor/rules/vertical-slices.mdc`, не задача внутри одного из них |
 | Slice mode, дефект в **принятом** срезе S<K> | Создать **fix-срез** `S<N+1>: Исправление дефекта S<K>` (зависит от S<K>) |
 | Slice mode, новая функциональность | Новый срез `S<N+1>` или расширение существующего непринятого |
-| Новое требование / отчёт ревью / архитектурное замечание в существующем change | `/opsx:extend <name> [--from-review …]` → user-extend (бриф) → hint `/opsx:verify` |
+| Новое требование / отчёт ревью / архитектурное замечание в существующем change | `/opsx:extend <name> [--from-review …]` → user-extend (бриф) → шаг по таблице глубины `.cursor/skills/openspec-verify-change/SKILL.md` §1c |
 | Legacy mode (`# Срез` нет) | Вставить в подходящую секцию. Перестройка в срезы — `/opsx:extend <name>` (architect) или ручная правка по этому файлу |
 
 `/opsx:new` — создание **или resume** (дозавершение артефактов). Добавление задач к существующему change — `.cursor/skills/openspec-extend-change/SKILL.md`.
@@ -74,8 +88,8 @@ review/explore → extend (user) → verify → apply
 - Атомарные задачи с критериями приёмки в tasks.md, ID по схеме `S<N>.<M>`
 - Каждый срез заканчивается приёмочной задачей `S<N>.accept` и `<!-- slice-gate: ... -->`
 - BSL — только через агентов (onec-code-writer → onec-code-reviewer)
-- Для точечных правок (2–10 строк, 1 файл) — Light Mode (см. `1c-halt-triggers.mdc` § LIGHT MODE); для slice mode оформить как минимальный срез S<N> с одной задачей и приёмочным тестом
-- Обзор маршрута повторяет следующий шаг из итога последней проверки (поле итога и открытая развилка в шапке отчёта, строка «Следующий шаг» в теле) и не обещает, что проверка до разработки никогда не останавливает старт. Пропуск post-apply verify закрывает archive (auto-verify) или явный `/opsx:verify` после apply.
+- Light Mode — работа без заявки (см. `1c-halt-triggers.mdc` § LIGHT MODE). Срез живёт в заявке и подчиняется правилу первой проверки: можно ли начинать задачи — раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`.
+- Обзор маршрута повторяет следующий шаг из итога последней проверки (поле итога и открытая развилка в шапке отчёта, строка «Следующий шаг» в теле) и не обещает, что проверка до разработки никогда не останавливает старт. Без отчёта закрытие спрашивает подтверждение и само проверку не запускает — навык архива `.cursor/skills/openspec-archive-change/SKILL.md`.
 - Фраза требует работу, только называя факт, которого в записи ещё нет. Обещание заявки, тождество сравниваемого текста и контракт задачи остаются тремя разными фактами: погашение одного не гасит два других. Соседняя фраза на уже записанном факте молчит или называет другой неоплаченный факт. Норма связывает эти три факта и уже названные исключения и не гасит всякую повторную фразу комплекта. Класс одной правки в текст правила не входит; отдельную ветку «процедура названа и удаляется фрагмент» не заводить. Карточка в чате и суждение о смысле пометки этой нормой не снимаются. Соседи ссылаются на эту норму и вторую копию процедуры не держат. Профиль чата предписанный проход не списывает.
 
 ## СПРАВОЧНИК ПАТТЕРНОВ
