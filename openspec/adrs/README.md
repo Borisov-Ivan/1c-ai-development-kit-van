@@ -47,3 +47,6 @@
 | [ADR-0043](ADR-0043-archive-without-check-asks-and-records-refusal.md) | Закрытие без единой проверки спрашивает подтверждение и записывает отказ | Load-Bearing | 2026-12-25 | kit / закрытие заявки |
 | [ADR-0044](ADR-0044-same-topic-clarification-stays-short.md) | Уточнение названной темы при прежнем правиле проверяется коротко | Load-Bearing | 2026-12-25 | kit / проверка постановки |
 | [ADR-0045](ADR-0045-auto-repair-rechecks-changed-nodes.md) | Автоматическая дописка смотрит изменённые узлы | Load-Bearing | 2026-12-25 | kit / проверка постановки |
+| [ADR-0046](ADR-0046-verify-closes-its-own-list.md) | Проверка сама закрывает список пунктов | Load-Bearing | 2026-12-26 | kit / проверка постановки |
+| [ADR-0047](ADR-0047-ask-only-when-the-result-changes.md) | Вопрос человеку только если меняется результат | Load-Bearing | 2026-12-26 | kit / проверка постановки |
+| [ADR-0048](ADR-0048-one-script-counts-plan-sums.md) | Суммы плана считает один скрипт | Load-Bearing | 2026-12-26 | kit / проверка постановки |

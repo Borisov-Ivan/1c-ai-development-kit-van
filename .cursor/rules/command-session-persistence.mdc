@@ -38,7 +38,7 @@ priority: 996
    | explore | «добавь X» | Воспринять как директиву, редактировать файл | Это тема для обсуждения. Предложить зафиксировать, дождаться подтверждения |
    | explore | «измени design» | Молча StrReplace в design.md | Проверить gates (Architect, Verified Cause, auto-capture). Предложить правку, не делать |
    | explore | «обследуй» / «проверь в коде» / «найди где вызывается» | Grep/Glob/Read по .bsl самостоятельно | Бриф → делегировать explorer. Контекст оркестратора — не для обследования |
-   | explore | «создай ЗНИ» / «заведи ЗНИ» | Создать артефакты вручную (Write proposal, design, tasks) | СТОП (Change Creation Gate). Блок `## Постановка ЗНИ` / `temp/explore-handoff-*.md` → `/opsx:new <name>`; при существующем change — вилка `/opsx:extend` |
+   | explore | «создай ЗНИ» / «заведи ЗНИ» | Создать артефакты вручную (Write proposal, design, tasks) | СТОП (Change Creation Gate). Блок `## Постановка ЗНИ` → следующий шаг по разделу «Handoff в ЗНИ» |
    | apply | «а может лучше по-другому?» | Начать explore-стиль обсуждение | Предложить вернуться в explore для перепроектирования |
    | new | Пропустить Design Gate после design.md | Продолжить без проверки | СТОП, выполнить Design Gate по протоколу скилла |
    | new | Есть свежий `temp/explore-handoff-*.md` (или legacy `temp/explore-summary-*.md` по явной ссылке) | Использовать только имя change | Прочитать как source context: постановка / Architect Gate, ключевые решения, knowledge findings; передать в Design Gate и шаблоны артефактов |

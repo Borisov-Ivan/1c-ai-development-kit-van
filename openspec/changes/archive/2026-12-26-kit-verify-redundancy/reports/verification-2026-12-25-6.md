@@ -11,6 +11,7 @@ layer_status:
   layer_4_independent_challenge: APPROVE
   layer_5_implementation_readiness: WARNING
 snapshot:
+  snapshot_recipe: 1
   acceptance_loop_max: 3
   repair_attempt: 0
   accepted_tasks: []
@@ -36,35 +37,38 @@ snapshot:
   artifact_hashes:
     proposal.md: 99f351a9442adcdcc77f4c6515469b6beea78a7fe7484bb4819fe1c58f8265d7
     design.md: a44906866c6a98c2652695069c05612b2bec45684eff4e845c49b28fe454b769
-    design.md#axis: ae38a026322ca400ff7226c04a0214be566729a43b76d418933163e4d50bdb08
     tasks.md: b416acdc868bf3c9abafa4c6aa7741f3e2c85ee3277866cb6e83abad6d09c586
-    tasks.md#normalized: b416acdc868bf3c9abafa4c6aa7741f3e2c85ee3277866cb6e83abad6d09c586
     specs/verify-stop-repeat/spec.md: 5e22ea626b7b6a58dfff5342d1432fec43618f7e3a171457f30635860540fa32
     specs/value-efficient-verify/spec.md: a157874215417ff6b7d758fc3986efd1ca3c25bc01894ef4a165ca1d7e9d7faf
     specs/kit-protocol-coherence/spec.md: 2ea15f751d28e9a684e91b74d03fbe67e9388c322c653be82804ee88ace3944b
     specs/contract-staleness/spec.md: 6ccdad139ca4f2b5b11db43f971e8254b5da30294405cc0c36fa935ec6f4f6df
     specs/pipeline-light-route/spec.md: 4d4222ced993a4878980105b86503d527052b43bca0d9fea4a3b710aa9d403ce
     debug.md: 87d2fcac74dc8c65361da9789f398ae70c616c12dccfe2904874e4144de21c37
+    tasks.md#normalized: b416acdc868bf3c9abafa4c6aa7741f3e2c85ee3277866cb6e83abad6d09c586
     debug.md#without-slice-gate: 87d2fcac74dc8c65361da9789f398ae70c616c12dccfe2904874e4144de21c37
-    proposal.md#why: 27737fafce19d875e9ba1f1864457c87ce01c2b3d45f51745c7dee6562562f3c
+    design.md#axis: 52b8399ffe13b90eebcc91498fa2c883e2b00ea941fc22a28cfb1c774484d48c
     design.md#chosen-variant: 03f13148c94b7ce22ac317b95409692f1b43eac512054accc268bb3340c8dde6
-    tasks.md#slice:S1: bc222bb359d6fb299ecb4a5b6ca225b195e9b0a1603d931f585d7e2e415cbaed
-    tasks.md#slice:S2: 82d39c8769adde057693ff83ff85cbc674ff9437ac49212edf24776ffe557145
+    proposal.md#why: 27737fafce19d875e9ba1f1864457c87ce01c2b3d45f51745c7dee6562562f3c
     specs/contract-staleness/spec.md#requirement:Неясная граница задаёт вопрос: e07050003c0a37fb665c5a352af9d5a84bbd75084db74e4b5e1f52b601732c28
     specs/contract-staleness/spec.md#requirement:Суммы узлов воспроизводимы: 9e710675303903eda350ed8a7db3494dbda9de8071170a4a70b6adba945f32c8
-    specs/kit-protocol-coherence/spec.md#requirement:Старт разработки читает итог проверки: b9c3106ded19d27b595a840f8a712561efb0cdc7febd433b0e1564e8dc9c8087
     specs/kit-protocol-coherence/spec.md#requirement:Первая проверка оставляет отчёт: e8aefa8df3ae7e67a0ee80b5018967ba283d09aa6f1c41a29c08facf41ea444a
+    specs/kit-protocol-coherence/spec.md#requirement:Старт разработки читает итог проверки: b9c3106ded19d27b595a840f8a712561efb0cdc7febd433b0e1564e8dc9c8087
     specs/pipeline-light-route/spec.md#requirement:Починка с прежним результатом идёт на реализацию: 51f309072225bd5ef32ce9cbc6c45744ca2ee5d813005e3faf843cd981547e4d
     specs/value-efficient-verify/spec.md#requirement:Каскад проверки: 10aaa29c7be034c6591e3b93bb99cb3291a97901ba9b8302b9f0dcfecda4ffe5
     specs/value-efficient-verify/spec.md#requirement:Точечная инвалидация: 59b1a8b99e2ce7c8b2fbeda12cf9b53d53a514e04057b95539b9ae93d1aede8d
-    specs/verify-stop-repeat/spec.md#requirement:Разбор сходится: b6a715572c112a1f2be3bfe22c4ff380cdd2809c345a3ecfaf5e11b82d81a099
-    specs/verify-stop-repeat/spec.md#requirement:Ответ не перезапускает всё: 4065467c03e0ddcc8e7cca5f4bf00aff67d28463a9df99ef47fed0e9283c4c4f
-    specs/verify-stop-repeat/spec.md#requirement:Стоп по теме: e1d647d1666cc8d5437e4d852646f2783147c369369c25afad864469d6a443d0
-    specs/verify-stop-repeat/spec.md#requirement:Прошлый контроль среза остаётся: 28ccadec506eb6f8a47b3d29ac394df6e09e6532e87f740f50ab3be9ccc388d6
-    specs/verify-stop-repeat/spec.md#requirement:Уточнение той же темы: 1d449cabfbfdcf311b5219f6e3ef30d50ccbadd8869bebb47072db4974258aa6
-    specs/verify-stop-repeat/spec.md#requirement:Стоп на третьей правке: 35e29efbc6c06906efbebcda1d8b442285014abfa20735afcbee94cf9045e692
     specs/verify-stop-repeat/spec.md#requirement:Закрытие списка пунктов: 7f217cf7a383bb2df55f7c599bdfd4ecb20d6977098e869281229308b1e06ccc
+    specs/verify-stop-repeat/spec.md#requirement:Ответ не перезапускает всё: 4065467c03e0ddcc8e7cca5f4bf00aff67d28463a9df99ef47fed0e9283c4c4f
+    specs/verify-stop-repeat/spec.md#requirement:Прошлый контроль среза остаётся: 28ccadec506eb6f8a47b3d29ac394df6e09e6532e87f740f50ab3be9ccc388d6
+    specs/verify-stop-repeat/spec.md#requirement:Разбор сходится: b6a715572c112a1f2be3bfe22c4ff380cdd2809c345a3ecfaf5e11b82d81a099
+    specs/verify-stop-repeat/spec.md#requirement:Стоп на третьей правке: 35e29efbc6c06906efbebcda1d8b442285014abfa20735afcbee94cf9045e692
+    specs/verify-stop-repeat/spec.md#requirement:Стоп по теме: e1d647d1666cc8d5437e4d852646f2783147c369369c25afad864469d6a443d0
+    specs/verify-stop-repeat/spec.md#requirement:Уточнение той же темы: 1d449cabfbfdcf311b5219f6e3ef30d50ccbadd8869bebb47072db4974258aa6
     specs/verify-stop-repeat/spec.md#requirement:Фильтр вопросов человеку: e5ca44323ba99670a31bfabb90d94b5dcb232bfae733c907de823ab89be373cc
+    tasks.md#normalized: b416acdc868bf3c9abafa4c6aa7741f3e2c85ee3277866cb6e83abad6d09c586
+    tasks.md#slice:S1: bc222bb359d6fb299ecb4a5b6ca225b195e9b0a1603d931f585d7e2e415cbaed
+    tasks.md#slice:S2: 82d39c8769adde057693ff83ff85cbc674ff9437ac49212edf24776ffe557145
+    design.md#chosen-level: absent
+    design.md#verify-decisions: absent
   extend_fingerprints:
     extend-1: 3792a825a4d65c96f59bc255e09f7886f22b02f0936d0ff3e489bfad0673b153
     extend-2: 48f894ed43ef06b9469ebda03891f20844763f010f744b4979031b74f7c80e88

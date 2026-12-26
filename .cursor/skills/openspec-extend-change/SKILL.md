@@ -65,7 +65,7 @@ Chat Surface Contract — §2.6 `opsx-output-style.md`.
    - иначе `openspec list --json` и `AskQuestion` с prompt из поля `<change-name>` выше. Повтор «точно эту?» не ставится.
 3. Выполнить `openspec instructions apply --change "<name>" --json`.
 4. Прочитать `openspec/project.md` и артефакты change из `contextFiles`: `proposal.md`, `design.md`, `tasks.md`, `specs/**` при наличии; для расширения scope также прочитать `debug.md` (если есть) — нужен для счётчика Scope Coherence Audit и записей `## Extend`.
-5. Прочитать только явно переданные source-файлы (`--from-*`, `@path`, пути в запросе). Трассы — через `/opsx:explore` (профиль bug). `--from-report` принимает (приоритет): `temp/reports/<тип>-YYYY-MM-DD-<slug>.md` (отчёт `Task` из Ultra-Lite explore **или** журнал `explain-*` из `/opsx:explain`), `openspec/changes/<name>/reports/` после переезда, `temp/explore-handoff-*.md` (handoff с блоком `## Постановка ЗНИ`); legacy-файлы — только через `--from-explore` по явной ссылке пользователя. **Если путь ещё в `temp/reports/…` или `temp/explore-handoff-*.md` — сначала перенести** в `openspec/changes/<name>/reports/` по `.cursor/rules/preserve-subagent-reports.mdc` § «Переезд в каталог ЗНИ», затем читать и ссылаться **только** на путь в каталоге ЗНИ; оригинал в `temp` не оставлять. Нет файла — тихий пропуск по правилу сохранения, не invent. Если указан `--code-sync`, source = артефакты change + `debug.md` + отчёты `reports/**` + результаты Code-Truth Gate; чтение BSL/XML до брифа всё равно запрещено.
+5. Прочитать только явно переданные source-файлы (`--from-*`, `@path`, пути в запросе). Трассы — через `/opsx:explore` (профиль bug). `--from-report` принимает (приоритет): `temp/reports/<тип>-YYYY-MM-DD-<slug>.md` (отчёт `Task` из исследования **или** журнал `explain-*` из `/opsx:explain`), `openspec/changes/<name>/reports/` после переезда, `temp/explore-handoff-*.md` (handoff с блоком `## Постановка ЗНИ`); legacy-файлы — только через `--from-explore` по явной ссылке пользователя. **Если путь ещё в `temp/reports/…` или `temp/explore-handoff-*.md` — сначала перенести** в `openspec/changes/<name>/reports/` по `.cursor/rules/preserve-subagent-reports.mdc` § «Переезд в каталог ЗНИ», затем читать и ссылаться **только** на путь в каталоге ЗНИ; оригинал в `temp` не оставлять. Нет файла — тихий пропуск по правилу сохранения, не invent. Если указан `--code-sync`, source = артефакты change + `debug.md` + отчёты `reports/**` + результаты Code-Truth Gate; чтение BSL/XML до брифа всё равно запрещено.
 5a. **KB Discovery (internal):** прочитать `openspec/knowledge/_index.yaml` и при необходимости `_taxonomy.yaml` и выбранные KB `.md` — по алгоритму Entry Protocol шаг 1.6 (KB Discovery) `.cursor/skills/openspec-explore/SKILL.md` (anchor-paths из путей в уже прочитанных артефактах и source-файлах; бюджет Top-10). Результат — **не в чат**, только для промптов architect/explorer после «да».
 5b. **Brief Depth Classifier** — `.cursor/docs/opsx-output-style.md` §5.1 (B1 по умолчанию; B2 при drift/`--code-sync`/`--from-review` >3 findings; **никогда B3**). После ответа на развилку проверки классификатор бриф не назначает.
 6. Сформировать и показать **бриф extend** (B1 или B2) по шаблону ниже. После ответа на развилку проверки бриф не показывается: ответ записывается, кит показывает, что записал.
@@ -174,7 +174,7 @@ Self-check перед выводом: уровень B1/B2 по классифи
 |--------|----------|---------------|
 | `review` | `review-*.md`, `code-review-*.md`, секции `Findings`, `Action`, `Type`, `Severity` | findings, disposition, `ARCHITECTURE`, `MUST_FIX`, противоречия design, пути/anchors |
 | `debug` | `debug.md`, `trace-analysis-*`, RCA, `Verified facts`, `Hypotheses`, `Root cause` | verified facts, hypotheses, root cause, target slice |
-| `verify` | `verification-*.md`, классы Repair Loop (`decision` / `artifact-hygiene`), `CRITICAL/WARNING/SUGGESTION` (legacy-маркер `Phase B`) | decision cards, scope/design/task issues, recommended remediation |
+| `verify` | `verification-*.md`, классы Repair Loop (`decision` / `artifact-hygiene`), `CRITICAL/WARNING/SUGGESTION` | decision cards, scope/design/task issues, recommended remediation |
 | `architecture` | `architecture-*.md`, `architecture-review-*` | рекомендуемые изменения design/spec/tasks/ADR, alternatives |
 | `explore` | legacy-источники только по явной ссылке пользователя (`explore-summary-*`, `Explore Summary`, `Decisions`, `Open questions`) | сформулированные требования, slice hints, unresolved questions |
 | `report` | `temp/reports/<тип>-*.md` (trace-analyst / explorer / architect / **explain**), после переезда `openspec/changes/<name>/reports/<basename>`, `temp/explore-handoff-*.md` (блок `## Постановка ЗНИ`; после переезда — тот же файл в `reports/` ЗНИ) | root cause, verified facts, рецепт, задачи для `debug.md` и `tasks.md`, slice placement; из `explain-*` — заметки, кандидаты класса `решение`, цитаты, опц. `## Постановка ЗНИ`. Ссылки в постановке — на путь в каталоге ЗНИ, не на `temp/reports/` для перенесённого файла |
@@ -191,7 +191,7 @@ Self-check перед выводом: уровень B1/B2 по классифи
 
 - Проверить, что `openspec/changes/<name>/` существует и не находится в `archive/`.
 - Если change не найден — спросить пользователя или предложить `/opsx:new <name>`.
-- Вывести `Using change: <name>` и способ переопределения.
+- Назвать заявку: «Заявка: `<name>`. Другое имя — в аргументе команды.»
 
 ### 2. Load context
 
@@ -436,7 +436,7 @@ Architect обязателен, если:
 
 ### 6e. Замена значения
 
-Перед выбором исхода §7 применить к дельте класс «замена значения». Условия класса не копировать: они в §1c `.cursor/skills/openspec-verify-change/SKILL.md`.
+Перед выбором исхода §7 применить к дельте класс «замена значения». Условия класса не копировать: они в §1c `.cursor/skills/openspec-verify-change/SKILL.md`. Сумма раздела решений с обратной подстановкой считается режимом `DecisionsHash` `.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1`. Своей копии рецепта нет.
 
 **Оценка воздействия.** Условия 1–5 оцениваются по артефактам ЗНИ. Если из постановки не видно, влияет ли значение на поведение (значением различаются ветки обработки или оно похоже на признак состояния), запросить короткое мнение архитектора об одной этой замене: дельта «было → стало», цитаты затронутых мест, один вопрос о воздействии. Без разбора всей ЗНИ, без альтернатив и без полного архитектурного отчёта. Модель вызова — обычная цепочка архитектора по `.cursor/rules/model-selection.mdc` (не независимый разбор постановки и не сверка готовности задач). Мнение не запрашивается, когда ответ очевиден в обе стороны. Вывод мнения попадает в запись § Extend. Осталось сомнение и после мнения — класс не присваивается, исход выбирает остальная таблица §1c (нужна проверка, если таблица даёт полный проход).
 
@@ -470,7 +470,7 @@ Architect обязателен, если:
 
 ### 8. Handoff
 
-Финальный вывод в **чат** — Chat Surface Contract §2.6 + §3a `chat-output-budget.mdc`:
+Финальный вывод в **чат** — Chat Surface Contract §2.6 + §3a `.cursor/rules/chat-output-budget-full.mdc`:
 
 - **repair-from-verify (internal):** **нет** сообщения в чат.
 - **user-extend, правок не было:** одна строка на языке эффекта: «Артефакты соответствуют запросу, правок не потребовалось.»
@@ -507,8 +507,8 @@ Architect обязателен, если:
 Команды семейства `/opsx:*` должны ссылаться на extend, когда вывод показывает необходимость изменить scope:
 
 - `/review`: `Architecture findings` или findings, противоречащие `design.md` → `/opsx:extend <name> --from-review <report-path>`.
-- `/opsx:explore` (Ultra-Lite): RCA и рецепт → `/opsx:extend <name> --from-report <path>` (файл в `temp/reports/…` переезжает в `reports/` этой ЗНИ по правилу сохранения; дальше ссылки на путь в каталоге ЗНИ) или `temp/explore-handoff-*.md` (если был handoff — тоже переезд).
+- `/opsx:explore`: следующий шаг после разбора — раздел «Handoff в ЗНИ» навыка исследования. Приём отчёта через `--from-report` остаётся: файл в `temp/reports/…` переезжает в `reports/` этой ЗНИ по правилу сохранения; дальше ссылки на путь в каталоге ЗНИ.
 - `/opsx:explain`: журнал прохода → `/opsx:extend <name> --from-report <path>` (`temp/reports/explain-*.md` переезжает; либо уже `openspec/changes/<name>/reports/explain-*.md`).
 - `/opsx:verify`: Repair Loop даёт класс `decision` по scope/design/tasks → `/opsx:extend <name> --from-verify <report-path>`.
 - `/opsx:apply`: реализация выявила scope mismatch → `/opsx:extend <name>`.
-- `/opsx:explore`: есть активный change и обсуждение даёт новое требование → `/opsx:extend <name>`.
+- `/opsx:explore`: есть активный change и обсуждение даёт новое требование — следующий шаг по разделу «Handoff в ЗНИ» навыка исследования.

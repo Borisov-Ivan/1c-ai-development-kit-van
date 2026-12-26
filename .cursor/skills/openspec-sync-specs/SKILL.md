@@ -13,7 +13,7 @@ Sync delta specs from a change to main specs.
 
 This is an **agent-driven** operation - you will read delta specs and directly edit main specs to apply the changes. This allows intelligent merging (e.g., adding a scenario without copying the entire requirement).
 
-**Output style:** **§3a** [`.cursor/rules/chat-output-budget.mdc`](../../rules/chat-output-budget.mdc) — в **чат** только материальный итог: одна строка «спеки уже совпадают с дельтой» **или** «спеки обновлены: `<paths>`» + одна команда «Дальше». Перечень requirements/scenarios и diff — **только** в `reports/spec-sync-<name>-YYYY-MM-DD.md`, не в чат. Шаблон **T-CONFIRM** §5.5 — укороченно. Перед выводом — self-check §7 + §3a.
+**Output style:** **§3a** [`.cursor/rules/chat-output-budget-full.mdc`](../../rules/chat-output-budget-full.mdc) — в **чат** только материальный итог: одна строка «спеки уже совпадают с дельтой» **или** «спеки обновлены: `<paths>`» + одна команда «Дальше». Перечень requirements/scenarios и diff — **только** в `reports/spec-sync-<name>-YYYY-MM-DD.md`, не в чат. Шаблон **T-CONFIRM** §5.5 — укороченно. Перед выводом — self-check §7 + §3a.
 
 **Input**: Optionally specify a change name. If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
 

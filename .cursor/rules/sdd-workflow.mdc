@@ -11,7 +11,8 @@ alwaysApply: false
 explore → new → verify → apply (по срезам) → verify → archive
                  ↘ extend (user-path) ↗
 verify: internal Repair Loop (repair-класс) — без user-facing extend
-review/explore → extend (user) → шаг по таблице глубины → apply
+review → extend (user) → шаг по таблице глубины → apply
+explore → следующий шаг по разделу «Handoff в ЗНИ»
 ```
 
 Порядок цикла, список ворот и исключений остаются в этом правиле. Нужна ли проверка и какой глубины — таблица глубины `.cursor/skills/openspec-verify-change/SKILL.md` §1c. Можно ли начинать задачи — раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`. Падение вызова агента — целостность цепочки в `.cursor/rules/model-selection.mdc`. Чем закрывается разбор решения — `.cursor/rules/architect-gate.mdc`.
@@ -27,6 +28,11 @@ review/explore → extend (user) → шаг по таблице глубины �
 | Можно ли начинать задачи | раздел старта `.cursor/skills/openspec-apply-change/SKILL.md` |
 | Падение вызова агента | целостность цепочки `.cursor/rules/model-selection.mdc` |
 | Чем закрывается разбор решения | `.cursor/rules/architect-gate.mdc` |
+| Следующий шаг после разбора | раздел «Handoff в ЗНИ» `.cursor/skills/openspec-explore/SKILL.md` |
+| Расчёт статуса узла серии | раздел «Расчёт статуса узла» `.cursor/skills/openspec-status/SKILL.md` |
+| Состав узла и брифа | раздел «Карта серии: узлы и брифы» `.cursor/skills/openspec-explore/SKILL.md` |
+| Привязка имени заявки к узлу | `.cursor/skills/openspec-new-change/SKILL.md` |
+| Запись состояния после закрытия | `.cursor/skills/openspec-archive-change/SKILL.md` |
 
 Своей копии исхода «можно ли начинать задачи» и своей таблицы глубин в этом файле нет.
 
@@ -69,7 +75,8 @@ review/explore → extend (user) → шаг по таблице глубины �
 | Slice mode, дефект задевает **два** среза с неподписанной приёмкой | Новый срез по правилу размещения дефекта в `.cursor/rules/vertical-slices.mdc`, не задача внутри одного из них |
 | Slice mode, дефект в **принятом** срезе S<K> | Создать **fix-срез** `S<N+1>: Исправление дефекта S<K>` (зависит от S<K>) |
 | Slice mode, новая функциональность | Новый срез `S<N+1>` или расширение существующего непринятого |
-| Новое требование / отчёт ревью / архитектурное замечание в существующем change | `/opsx:extend <name> [--from-review …]` → user-extend (бриф) → шаг по таблице глубины `.cursor/skills/openspec-verify-change/SKILL.md` §1c |
+| Новое требование после разбора | следующий шаг по разделу «Handoff в ЗНИ» `.cursor/skills/openspec-explore/SKILL.md` |
+| Отчёт ревью / архитектурное замечание в существующем change | `/opsx:extend <name> [--from-review …]` → user-extend (бриф) → шаг по таблице глубины `.cursor/skills/openspec-verify-change/SKILL.md` §1c |
 | Legacy mode (`# Срез` нет) | Вставить в подходящую секцию. Перестройка в срезы — `/opsx:extend <name>` (architect) или ручная правка по этому файлу |
 
 `/opsx:new` — создание **или resume** (дозавершение артефактов). Добавление задач к существующему change — `.cursor/skills/openspec-extend-change/SKILL.md`.

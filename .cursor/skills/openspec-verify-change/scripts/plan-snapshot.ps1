@@ -77,13 +77,6 @@ function Get-Sha256Section([string]$text) {
 	return (Get-Sha256Text ($text + "`n"))
 }
 
-function Remove-TrailingEmptyLines([string]$text) {
-	if ($null -eq $text) { return $null }
-	$norm = Get-NormalizedText $text
-	while ($norm.EndsWith("`n")) { $norm = $norm.Substring(0, $norm.Length - 1) }
-	return $norm
-}
-
 function Get-FileLines([string]$text) {
 	if ($null -eq $text) { return , ([string[]]@()) }
 	$norm = ($text -replace "`r`n", "`n" -replace "`r", "`n")
@@ -258,7 +251,8 @@ function Get-ExtendSections([string]$debugText) {
 			for ($j = $i + 1; $j -lt $lines.Count; $j++) {
 				if ((Get-HeadingLevel $lines[$j]) -eq 2) { $end = $j; break }
 			}
-			$body = Remove-TrailingEmptyLines ($lines[$i..($end - 1)] -join "`n")
+			$body = ($lines[$i..($end - 1)] -join "`n")
+			while ($body.EndsWith("`n")) { $body = $body.Substring(0, $body.Length - 1) }
 			$result.Add([pscustomobject]@{ Key = "extend-$n"; Text = $body; Heading = $lines[$i] })
 			$i = $end
 		}
@@ -920,17 +914,33 @@ function Encode-Json($value) {
 	}
 	if ($value -is [System.Array] -or $value -is [System.Collections.IList]) {
 		$parts = New-Object System.Collections.Generic.List[string]
-		foreach ($item in $value) { [void]$parts.Add((Encode-Json $item)) }
+		foreach ($item in @($value)) { [void]$parts.Add((Encode-Json $item)) }
 		return ("[" + ($parts -join ",") + "]")
 	}
 	if ($value -is [pscustomobject]) {
 		$parts = New-Object System.Collections.Generic.List[string]
 		foreach ($p in $value.PSObject.Properties) {
+			if ($p.MemberType -ne 'NoteProperty') { continue }
 			[void]$parts.Add((Encode-JsonString $p.Name) + ":" + (Encode-Json $p.Value))
 		}
 		return ("{" + ($parts -join ",") + "}")
 	}
 	return (Encode-JsonString ([string]$value))
+}
+
+function As-JsonList($items) {
+	$list = New-Object System.Collections.ArrayList
+	if ($null -ne $items) {
+		foreach ($x in @($items)) {
+			if ($null -ne $x -and -not ($x -is [System.Management.Automation.PSCustomObject] -and @($x.PSObject.Properties).Count -eq 0)) {
+				[void]$list.Add($x)
+			}
+			elseif ($x -is [System.Management.Automation.PSCustomObject]) {
+				[void]$list.Add($x)
+			}
+		}
+	}
+	return ,$list
 }
 
 function ConvertTo-JsonSafe($obj) {
@@ -977,12 +987,21 @@ $result = [ordered]@{
 	old_snapshot_without_nodes = ($null -ne $ReportPath -and -not $snapshot.HasNodeHashes)
 	nodes_match = $(if ($compare) { $compare.NodesMatch } else { $null })
 	boundary = $(if ($compare) { $compare.Boundary } else { $null })
-	changed_before_verify = $(if ($compare) { $compare.Changed } else { @() })
-	absent = @($current.Absent.Keys)
-	absent_says = $(if ($current.Absent.Count -gt 0) { "узла нет" } else { $null })
-	unclear = $(if ($compare) { $compare.Unclear } else { @($current.Unclear.Keys) })
-	raw_changed = $(if ($compare) { $compare.RawChanged } else { @() })
-	extend_changed = $(if ($compare) { $compare.ExtendChanged } else { @() })
+	changed_before_verify = (As-JsonList $(if ($compare) { $compare.Changed } else { @() }))
+	absent = (As-JsonList @($current.Absent.Keys))
+	absent_says = $(
+		$says = $null
+		foreach ($k in @($current.Absent.Keys)) {
+			$required = ($k -eq "proposal.md#why" -or $k -eq "design.md#axis" -or $k -eq "design.md#chosen-variant" -or $k -eq "tasks.md#normalized" -or $k -like "tasks.md#slice:*" -or $k -like "*#requirement:*")
+			$snapHash = $null
+			if ($null -ne $snapshot.Hashes -and $snapshot.Hashes.ContainsKey($k)) { $snapHash = $snapshot.Hashes[$k] }
+			if ($required -or ($snapHash -and $snapHash -ne "absent")) { $says = "узла нет"; break }
+		}
+		$says
+	)
+	unclear = (As-JsonList $(if ($compare) { $compare.Unclear } else { @() }))
+	raw_changed = (As-JsonList $(if ($compare) { $compare.RawChanged } else { @() }))
+	extend_changed = (As-JsonList $(if ($compare) { $compare.ExtendChanged } else { @() }))
 	old_recipe_rule = $(if ($compare) { [bool]$compare.OldRecipe } else { $false })
 	artifact_hashes = $current.Raw
 	node_hashes = $current.Nodes
@@ -990,7 +1009,7 @@ $result = [ordered]@{
 	decision_fingerprints = $current.Decisions
 	rules_versions = $current.Rules
 	external_contract_digest = $current.Digest
-	nodes = [object[]]@($(if ($compare -and $compare.NodeResults) { $compare.NodeResults } else { @() }))
+	nodes = (As-JsonList $(if ($compare) { $compare.NodeResults } else { @() }))
 }
 
 if ($Mode -eq "DecisionsHash") {

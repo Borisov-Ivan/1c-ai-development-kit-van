@@ -33,3 +33,21 @@
 - **S1.26** · сверка сохранённых веток · блок — круг без продвижения, сход разбора, стоп по теме, дешёвый блокер и старт без отчёта на месте.
 - **S1.27** · сверка починки · блок — починка с прежним результатом идёт на реализацию, смена формулы после автоматической дописки смотрит изменённое.
 - **S1.28** · сверка новых веток · блок — повтор взгляда, предел двух взглядов, явная ошибка, спор с прежним договором и сдвиг базы после закрытия читаются в поставке.
+
+# Срез S2 — Суммы считает один скрипт (2026-12-26)
+
+- **S2.1** · скрипт сумм · файл (создан) — один расчёт сравнивает узлы плана с последним отчётом и пишет блок сумм. [`.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1`](../../../../.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1):1-18
+- **S2.2** · навык проверки · вход и запись снимка (изменён) — суммы считает тот же скрипт на входе и при записи итогового отчёта. [`.cursor/skills/openspec-verify-change/SKILL.md`](../../../../.cursor/skills/openspec-verify-change/SKILL.md):212-226
+- **S2.2** · навык проверки · обратная подстановка (изменён) — сумма раздела решений с подстановкой считается тем же скриптом. [`.cursor/skills/openspec-verify-change/SKILL.md`](../../../../.cursor/skills/openspec-verify-change/SKILL.md):151-151
+- **S2.2** · навык проверки · запись снимка (изменён) — полный блок сумм пишет тот же скрипт. [`.cursor/skills/openspec-verify-change/SKILL.md`](../../../../.cursor/skills/openspec-verify-change/SKILL.md):607-607
+- **S2.3** · шаблон снимка · перечень узлов (изменён) — порядок подсчёта живёт в скрипте, в шаблоне остаются перечень узлов и отметка рецепта. [`.cursor/skills/openspec-verify-change/templates/report-header.md`](../../../../.cursor/skills/openspec-verify-change/templates/report-header.md):48-48
+- **S2.4** · навык разработки · старт (изменён) — сравнение узлов вызывает тот же скрипт. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md):107-115
+- **S2.5** · снимок состояния · сравнение (изменено) — совпадение узлов читается тем же скриптом. [`.cursor/skills/openspec-status/SKILL.md`](../../../../.cursor/skills/openspec-status/SKILL.md):95-97
+- **S2.6** · навык закрытия · свежесть отчёта (изменён) — закрытие выбирает последний отчёт и сравнивает суммы тем же скриптом. [`.cursor/skills/openspec-archive-change/SKILL.md`](../../../../.cursor/skills/openspec-archive-change/SKILL.md):50-58
+- **S2.6** · навык закрытия · сумма обзора (изменён) — после правки абзаца результата сумма обзора пишется тем же скриптом. [`.cursor/skills/openspec-archive-change/SKILL.md`](../../../../.cursor/skills/openspec-archive-change/SKILL.md):218-218
+- **S2.7** · навык проверки · кэш (изменён) — в кэше только разбор плана, контроль части и готовность задач. [`.cursor/skills/openspec-verify-change/SKILL.md`](../../../../.cursor/skills/openspec-verify-change/SKILL.md):157-157
+- **S2.8** · шаблон снимка · кэш (изменён) — перечень попаданий кэша сужен до тех же трёх шагов. [`.cursor/skills/openspec-verify-change/templates/report-header.md`](../../../../.cursor/skills/openspec-verify-change/templates/report-header.md):185-197
+- **S2.12** · навык дополнения · сумма раздела решений (изменён) — обратная подстановка идёт тем же скриптом. [`.cursor/skills/openspec-extend-change/SKILL.md`](../../../../.cursor/skills/openspec-extend-change/SKILL.md):439-439
+- **S2.9** · сверка требований · блок — сценарии сумм, кэша и старта по узлам читаются в дельтах и не спорят с поставкой.
+- **S2.10** · сверка скрипта · блок — отсутствующий узел назван отсутствующим, правка одного требования видна у него, ключи списка задач разделены.
+- **S2.11** · сверка сохранённых веток · блок — чужая правка, локальная дельта, запись дополнения, невыполненный разбор и вопрос до слоёв на месте.

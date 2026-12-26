@@ -1,0 +1,92 @@
+# Срез S1 — Следующий шаг и карта серии у одного хозяина (2026-12-26)
+
+- **S1.1** · навык исследования · раздел «Handoff в ЗНИ» (modified) — четыре исхода следующего шага читаются по состоянию заявки. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):365-371
+- **S1.2** · навык исследования · раздел «Handoff в ЗНИ» (modified) — дописывание берёт отчёт, команда новой заявки стоит только рядом с блоком. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):372-374
+- **S1.3** · навык исследования · раздел «Карта серии: узлы и брифы» (modified) — ссылка в паспорт живёт у записи узлов. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):341-357
+- **S1.4** · шаблон передачи · следующий шаг (modified) — шаблон остался хозяином рамки блока и ссылается на хозяина следующего шага. [`.cursor/skills/openspec-explore/templates/handoff-block.md`](.cursor/skills/openspec-explore/templates/handoff-block.md):43
+- **S1.5** · шаблон передачи · чтение блока (modified) — создание читает блок, дописывание берёт отчёт. [`.cursor/skills/openspec-explore/templates/handoff-block.md`](.cursor/skills/openspec-explore/templates/handoff-block.md):3
+- **S1.6** · навык исследования · копии исходов (modified) — полный перечень исходов стоит один раз у хозяина. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):365-374
+- **S1.7** · навык исследования · запись папки серии (modified) — шапка ссылается на раздел записи узлов. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):19
+- **S1.8** · навык исследования · признаки серии (modified) — уточнение «A, затем B, затем C» стоит в подсказке серии. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):90-92
+- **S1.9** · профиль бага · следующий шаг (modified) — профиль ссылается на хозяина следующего шага. [`.cursor/skills/openspec-explore/profiles/bug.md`](.cursor/skills/openspec-explore/profiles/bug.md):81-83
+- **S1.10** · профиль вопроса · починка и признаки серии (modified) — починка ссылается на хозяина следующего шага. [`.cursor/skills/openspec-explore/profiles/question.md`](.cursor/skills/openspec-explore/profiles/question.md):32
+- **S1.11** · стиль вывода · слот «Дальше» (modified) — слот ссылается на хозяина следующего шага. [`.cursor/docs/opsx-output-style.md`](.cursor/docs/opsx-output-style.md):336
+- **S1.12** · стиль вывода · чтение блока (modified) — создание читает блок, дописывание берёт отчёт. [`.cursor/docs/opsx-output-style.md`](.cursor/docs/opsx-output-style.md):375
+- **S1.13** · постоянный протокол · «создай ЗНИ» (modified) — строка ведёт на хозяина следующего шага. [`.cursor/rules/session-discipline.mdc`](.cursor/rules/session-discipline.mdc):66
+- **S1.14** · второе тело протокола · «создай ЗНИ» (modified) — та же ссылка, что в постоянном протоколе. [`.cursor/rules/command-session-persistence.mdc`](.cursor/rules/command-session-persistence.mdc):41
+- **S1.15** · навык проверки · расчёт статуса узла (modified) — проверка ссылается на расчёт просмотра. [`.cursor/skills/openspec-verify-change/SKILL.md`](.cursor/skills/openspec-verify-change/SKILL.md):82
+- **S1.16** · обзор маршрута · таблица хозяев (modified) — пять указателей ведут на уже названных хозяев. [`.cursor/rules/sdd-workflow.mdc`](.cursor/rules/sdd-workflow.mdc):30-35
+- **S1.21** · обзор сценариев · ошибка в открытой заявке (modified) — следующий шаг читается у хозяина. [`.cursor/docs/quick-start.md`](.cursor/docs/quick-start.md):49
+- **S1.22** · навык дописывания · рекомендации (modified) — обе строки про разбор ссылаются на хозяина, приём отчёта остался. [`.cursor/skills/openspec-extend-change/SKILL.md`](.cursor/skills/openspec-extend-change/SKILL.md):510-514
+- **S1.24** · обзор маршрута · схема и новое требование (modified) — разбор ведёт на хозяина, отчёт ревью остаётся своей строкой. [`.cursor/rules/sdd-workflow.mdc`](.cursor/rules/sdd-workflow.mdc):14-15
+- **S1.25** · навык создания · продолжение без списка задач (modified) — причина сверяется и вносится до задач. [`.cursor/skills/openspec-new-change/SKILL.md`](.cursor/skills/openspec-new-change/SKILL.md):168
+- **S1.26** · навык исследования · слот «Дальше» (modified) — продолжение без списка задач блока как условия команды не требует. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):248
+- **S1.29** · копии в обзоре, проверке, срезах и стиле (modified) — следующий шаг читается у хозяина, исключение «список задач уже есть» названо. [`.cursor/docs/faq-kit.md`](.cursor/docs/faq-kit.md):65
+- **S1.30** · стиль вывода · дисциплина правок (modified) — заявка без списка задач продолжает создание со следом. [`.cursor/docs/opsx-output-style.md`](.cursor/docs/opsx-output-style.md):725
+- **S1.17** · сверка хозяина · четыре исхода на месте. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):365-374
+- **S1.18** · сверка копий · своей пары «открытая заявка → только дописывание» нет.
+- **S1.19** · сверка проверки · второго алгоритма статусов нет, навык просмотра не изменён. [`.cursor/skills/openspec-verify-change/SKILL.md`](.cursor/skills/openspec-verify-change/SKILL.md):82
+- **S1.20** · сверка потолка · сумма постоянного контекста не выше 34 КБ.
+- **S1.27** · сверка поиска · совпадения `/opsx:extend` рядом с разбором ссылаются на хозяина или названы исключением.
+- **S1.28** · сверка сохранённых сценариев · пустой разбор, команда рядом с блоком, поле архитектора, порядок артефактов и исходы создания на месте.
+
+# Срез S2 — Сдача, глубина и старт у одного хозяина (2026-12-26)
+
+- **S2.1** · стиль вывода · набор ответов (modified) — правило «ход из одной формы сдачей не считается» стоит одним предложением у хозяина состава. [`.cursor/docs/opsx-output-style.md`](.cursor/docs/opsx-output-style.md):428
+- **S2.2** · сверка копий · уникальные оговорки глубины, старта и снимка уже у хозяев; раздел старта и закрытие без отчёта не переписаны.
+- **S2.3** · короткий бюджет · исключения сдачи (modified) — одна строка-указатель на полный состав хозяина, повтор приёмки до одной строки не сжимается. [`.cursor/rules/chat-output-budget.mdc`](.cursor/rules/chat-output-budget.mdc):14
+- **S2.4** · короткий бюджет · якорь закрытия (modified) — указатель ведёт на строку архива таблицы итогов стиля. [`.cursor/rules/chat-output-budget.mdc`](.cursor/rules/chat-output-budget.mdc):14
+- **S2.5** · полный бюджет · состав сдачи (modified) — лимиты и запретные подстроки остались, состав читается ссылкой. [`.cursor/rules/chat-output-budget-full.mdc`](.cursor/rules/chat-output-budget-full.mdc):36
+- **S2.6** · полный бюджет · якорь закрытия (modified) — фразы «строка закрытия» нет. [`.cursor/rules/chat-output-budget-full.mdc`](.cursor/rules/chat-output-budget-full.mdc):37
+- **S2.7** · навык разработки · копии состава (modified) — возобновление, приоритет и сторожа ссылаются на хозяина, порядок записи файлов остался. [`.cursor/skills/openspec-apply-change/SKILL.md`](.cursor/skills/openspec-apply-change/SKILL.md):182
+- **S2.8** · навык разработки · шаг 2 (modified) — дерево старта на шаге 2 не пересказано, сам раздел старта не переписан. [`.cursor/skills/openspec-apply-change/SKILL.md`](.cursor/skills/openspec-apply-change/SKILL.md):49
+- **S2.9** · навык разработки · финальный тест (modified) — определение читается у хозяина, подсчёт отметок остался в навыке. [`.cursor/skills/openspec-apply-change/SKILL.md`](.cursor/skills/openspec-apply-change/SKILL.md):172
+- **S2.10** · правило срезов · состав сдачи (modified) — состав ссылается на хозяина, условие сдачи и карточка пакета на месте. [`.cursor/rules/vertical-slices.mdc`](.cursor/rules/vertical-slices.mdc):178
+- **S2.11** · навык просмотра · снимок и граница (modified) — суммы в снимок не пишутся, вопрос о границе не задаётся, дерево старта не пересказано. [`.cursor/skills/openspec-status/SKILL.md`](.cursor/skills/openspec-status/SKILL.md):89-101
+- **S2.12** · навык проверки · глубина (modified) — повторы вокруг таблицы сжаты до ссылки, таблица хозяина на месте. [`.cursor/skills/openspec-verify-change/SKILL.md`](.cursor/skills/openspec-verify-change/SKILL.md):115
+- **S2.13** · маршрут задачи · замена значения (modified) — исход читается у хозяина глубины, своего пропуска проверки нет. [`.cursor/rules/task-triage.mdc`](.cursor/rules/task-triage.mdc):11
+- **S2.14** · навык дописывания · глубина (modified) — условия класса не выписаны, четыре исхода чата остались. [`.cursor/skills/openspec-extend-change/SKILL.md`](.cursor/skills/openspec-extend-change/SKILL.md):464-467
+- **S2.15** · навык разработки · указатели бюджета (modified) — ссылки ведут на полный бюджет. [`.cursor/skills/openspec-apply-change/SKILL.md`](.cursor/skills/openspec-apply-change/SKILL.md):496
+- **S2.16** · навык архива · указатели бюджета (modified) — ссылки ведут на полный бюджет, закрытие без отчёта не тронуто. [`.cursor/skills/openspec-archive-change/SKILL.md`](.cursor/skills/openspec-archive-change/SKILL.md):14
+- **S2.17** · навык дописывания · указатель бюджета (modified) — чат ссылается на полный бюджет. [`.cursor/skills/openspec-extend-change/SKILL.md`](.cursor/skills/openspec-extend-change/SKILL.md):473
+- **S2.18** · навык синхронизации · указатель бюджета (modified) — ссылка ведёт на полный бюджет. [`.cursor/skills/openspec-sync-specs/SKILL.md`](.cursor/skills/openspec-sync-specs/SKILL.md):16
+- **S2.19** · сверка хозяина · правило формы стоит один раз, копии ссылаются. [`.cursor/docs/opsx-output-style.md`](.cursor/docs/opsx-output-style.md):428
+- **S2.20** · сверка короткого бюджета · указатель есть, повтор сдачи до одной строки не сжимается. [`.cursor/rules/chat-output-budget.mdc`](.cursor/rules/chat-output-budget.mdc):14
+- **S2.21** · сверка просмотра · суммы не пишутся, вопроса о границе нет, навык только читает. [`.cursor/skills/openspec-status/SKILL.md`](.cursor/skills/openspec-status/SKILL.md):89-101
+- **S2.22** · сверка старта и архива · раздел старта на месте, закрытие без отчёта отдельно. [`.cursor/skills/openspec-apply-change/SKILL.md`](.cursor/skills/openspec-apply-change/SKILL.md):87
+- **S2.23** · сверка потолка · сумма постоянного контекста не выше 34 КБ.
+
+# Срез S3 — Правила действием, журнал убран (2026-12-26)
+
+- **S3.1** · профиль бага · правило трассы (modified) — разбор называет ветку наблюдаемого симптома и не спрашивает число адресов. [`.cursor/skills/openspec-explore/profiles/bug.md`](.cursor/skills/openspec-explore/profiles/bug.md):32-33
+- **S3.2** · профиль бага · вердикт и слот «Дальше» (modified) — запреты заменены действием, якорь симптома сохранён. [`.cursor/skills/openspec-explore/profiles/bug.md`](.cursor/skills/openspec-explore/profiles/bug.md):57-63
+- **S3.3** · учебный файл подписи (modified) — сюжет остаётся примером, имя архива одно. [`.cursor/skills/openspec-explore/test-cases/signature-verify-double-binary.md`](.cursor/skills/openspec-explore/test-cases/signature-verify-double-binary.md):3-10
+- **S3.4** · навык исследования · запреты разбора (modified) — связь с архивом сначала проверяют на симптом, вердикт называет другую причину или следующий шаг. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):236-244
+- **S3.5** · навык ревью · первая строка (modified) — после чтения навыка и определения охвата строка называет охват и число файлов. [`.cursor/skills/review/SKILL.md`](.cursor/skills/review/SKILL.md):64
+- **S3.6** · навык проверки · принципы слоёв и глубины (modified) — порядок слоёв назван, таблица глубины остаётся хозяином. [`.cursor/skills/openspec-verify-change/SKILL.md`](.cursor/skills/openspec-verify-change/SKILL.md):16-18
+- **S3.7** · навык исследования · каталог сессий (modified) — каталог не создаётся, старый файл читается только по явной ссылке. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):17
+- **S3.8** · навык проверки · режимы (modified) — в отчёте только два действующих имени режима. [`.cursor/skills/openspec-verify-change/SKILL.md`](.cursor/skills/openspec-verify-change/SKILL.md):60
+- **S3.9** · шаблон шапки отчёта (modified) — норма двух режимов без перечня снятых. [`.cursor/skills/openspec-verify-change/templates/report-header.md`](.cursor/skills/openspec-verify-change/templates/report-header.md):83
+- **S3.10** · карточка вердикта (modified) — починка постановки внутри проверки идёт без сообщения в чат. [`.cursor/skills/openspec-verify-change/templates/verdict-card.md`](.cursor/skills/openspec-verify-change/templates/verdict-card.md):67
+- **S3.11** · шаблон сводки отчёта (modified) — отсылки к прежнему имени секции нет. [`.cursor/skills/openspec-verify-change/templates/executive-summary.md`](.cursor/skills/openspec-verify-change/templates/executive-summary.md):1
+- **S3.12** · шаблон старого примера чата (deleted) — файла на диске нет, живой навык на него не ссылается.
+- **S3.13** · навык создания · остановка (modified) — путь без имени показывает текст остановки, путь с именем запускает разбор. [`.cursor/skills/openspec-new-change/SKILL.md`](.cursor/skills/openspec-new-change/SKILL.md):370
+- **S3.14** · навык архива · повторный запуск (modified) — уже архивная заявка второй раз не переносится. [`.cursor/skills/openspec-archive-change/SKILL.md`](.cursor/skills/openspec-archive-change/SKILL.md):389
+- **S3.15** · навык разработки · журнал прошлого (modified) — промах кэша остался, пример приёмки использует текущий идентификатор, строка завершения русская. [`.cursor/skills/openspec-apply-change/SKILL.md`](.cursor/skills/openspec-apply-change/SKILL.md):109
+- **S3.16** · навык дописывания (modified) — ярлыка режима нет, чтение старого формата по явной ссылке осталось. [`.cursor/skills/openspec-extend-change/SKILL.md`](.cursor/skills/openspec-extend-change/SKILL.md):45
+- **S3.17** · навык просмотра (modified) — закреплённой версии средства нет, расчёт статуса и запрет записи сумм на месте. [`.cursor/skills/openspec-status/SKILL.md`](.cursor/skills/openspec-status/SKILL.md):32
+- **S3.18** · навык ревью · журнал прошлого (modified) — ярлык прежней версии и указатель на архивную заявку сняты, ссылка на хозяина списка свидетельств осталась. [`.cursor/skills/review/SKILL.md`](.cursor/skills/review/SKILL.md):24
+- **S3.19** · индекс комплекта (modified) — указателя на журнал агентов нет. [`AGENTS.md`](AGENTS.md):18
+- **S3.20** · постоянный протокол (modified) — ярлыка режима нет, якорь вопроса и пол безопасности на месте. [`.cursor/rules/session-discipline.mdc`](.cursor/rules/session-discipline.mdc):43
+- **S3.21** · правило срезов (modified) — формат срезов и два режима проверки на месте, пометок об удалении как текущей инструкции нет. [`.cursor/rules/vertical-slices.mdc`](.cursor/rules/vertical-slices.mdc):76
+- **S3.22** · стиль вывода (modified) — ярлыка режима и рассказа про каталог сессий нет, состав сдачи на месте. [`.cursor/docs/opsx-output-style.md`](.cursor/docs/opsx-output-style.md):285
+- **S3.23** · полный бюджет (modified) — фразы про каталог сессий нет, указатели сдачи на месте. [`.cursor/rules/chat-output-budget-full.mdc`](.cursor/rules/chat-output-budget-full.mdc):29
+- **S3.24** · команда исследования (modified) — журнальной фразы нет, пример дефекта нейтральный. [`.cursor/commands/opsx-explore.md`](.cursor/commands/opsx-explore.md):16-20
+- **S3.25** · навигатор шаблонов (modified) — ярлыка режима нет, указатель на навык исследования остался. [`.cursor/skills/1c-agent-patterns/SKILL.md`](.cursor/skills/1c-agent-patterns/SKILL.md):43
+- **S3.26** · агент трассы (modified) — пример отчёта нейтральный, указатель на навык исследования остался. [`.cursor/agents/onec-trace-analyst.md`](.cursor/agents/onec-trace-analyst.md):127
+- **S3.27** · агент обследования (modified) — ярлыка режима нет, шапка вводных и итог шага на месте. [`.cursor/agents/onec-code-explorer.md`](.cursor/agents/onec-code-explorer.md):422
+- **S3.28** · сверка поиска · в рабочих текстах среза дат прошлых закрытий, пометок об удалении и ярлыка режима нет.
+- **S3.29** · сверка трёх навыков · старый файл читается только по явной ссылке. [`.cursor/skills/openspec-explore/SKILL.md`](.cursor/skills/openspec-explore/SKILL.md):17
+- **S3.30** · сверка индекса · указателя на журнал нет, файл журнала на диске есть. [`AGENTS.md`](AGENTS.md):18
+- **S3.31** · сверка сюжета подписи · общее правило разбора ветку симптома называет, учебный файл и образец брифа остаются примерами. [`.cursor/skills/openspec-explore/profiles/bug.md`](.cursor/skills/openspec-explore/profiles/bug.md):32
+- **S3.32** · сверка потолка · сумма постоянного контекста не выше 34 КБ, пол безопасности и несущие решения на месте.

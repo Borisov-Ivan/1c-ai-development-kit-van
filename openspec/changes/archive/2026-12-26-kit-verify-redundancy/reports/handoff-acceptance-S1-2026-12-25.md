@@ -111,3 +111,22 @@
 ### 7. Short-cut
 
 Приёмку можно подтвердить обычной фразой: «принято», «срез принят», «проверил, работает».
+
+### Что переносить
+
+#### .cursor
+
+- Скрипт сумм плана — новый. [`.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1`](../../../../.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1#L1)
+- Навык проверки — изменён: проверка сама доводит план, суммы считает скрипт, кэш держит три дорогих шага. [`.cursor/skills/openspec-verify-change/SKILL.md`](../../../../.cursor/skills/openspec-verify-change/SKILL.md#L157)
+- Шаблон снимка — изменён: перечень узлов, отметка рецепта и кэш трёх шагов. [`.cursor/skills/openspec-verify-change/templates/report-header.md`](../../../../.cursor/skills/openspec-verify-change/templates/report-header.md#L48)
+- Шаблоны итога проверки — изменены: одно сообщение, что работу можно начинать. [`.cursor/skills/openspec-verify-change/templates/chat-summary.md`](../../../../.cursor/skills/openspec-verify-change/templates/chat-summary.md#L122)
+- Навык разработки — изменён: старт читает итог и вызывает тот же скрипт. [`.cursor/skills/openspec-apply-change/SKILL.md`](../../../../.cursor/skills/openspec-apply-change/SKILL.md#L107)
+- Снимок состояния — изменён: тот же скрипт и тот же итог. [`.cursor/skills/openspec-status/SKILL.md`](../../../../.cursor/skills/openspec-status/SKILL.md#L95)
+- Навык закрытия — изменён: свежесть и сумма обзора идут тем же скриптом. [`.cursor/skills/openspec-archive-change/SKILL.md`](../../../../.cursor/skills/openspec-archive-change/SKILL.md#L50)
+- Навык дополнения — изменён: сумма раздела решений идёт тем же скриптом. [`.cursor/skills/openspec-extend-change/SKILL.md`](../../../../.cursor/skills/openspec-extend-change/SKILL.md#L439)
+- Фильтр вопроса, правило срезов, общение проверки, рабочий процесс, бюджет чата, стиль сообщений, словари, стенд чата и команда проверки — изменены вместе с циклом закрытия.
+
+#### openspec
+
+- Запись решения о взгляде на изменённые узлы — новая. [`openspec/adrs/ADR-0045-auto-repair-rechecks-changed-nodes.md`](../../../../openspec/adrs/ADR-0045-auto-repair-rechecks-changed-nodes.md#L21)
+- Указатель решений и словарь поставки — изменены.

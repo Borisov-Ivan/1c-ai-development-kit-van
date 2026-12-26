@@ -21,7 +21,7 @@ metadata:
 
 **Review Focus Level:** `full` — ревью всего указанного кода в файлах; `diff-focused` — замечания только в изменённых процедурах/функциях и `[module-level]` участках (см. шаг 1.5 и `onec-code-reviewer.md`, Review Boundaries).
 
-**Ключевая архитектурная идея v2.0:** оркестратор собирает **evidence** (scope, границы, линтер, история, whitelist проекта, architectural context). Ревьювер — владелец вердиктов **severity/kind/action/risk** (и эмит `QualityFlag` / `Disposition=needs-confirm|open`). Финальные `as-designed` / `queue-fix` / `deferred` пишет **оркестратор** после шага 4.5. AP-каталог — единственный источник истины для AP-правил (см. `.cursor/rules/bsl-antipatterns.mdc`).
+**Ключевая идея:** оркестратор собирает **evidence** (scope, границы, линтер, история, whitelist проекта, architectural context). Ревьювер — владелец вердиктов **severity/kind/action/risk** (и эмит `QualityFlag` / `Disposition=needs-confirm|open`). Финальные `as-designed` / `queue-fix` / `deferred` пишет **оркестратор** после шага 4.5. AP-каталог — единственный источник истины для AP-правил (см. `.cursor/rules/bsl-antipatterns.mdc`).
 
 ---
 
@@ -59,9 +59,9 @@ metadata:
 
 После резолва — шаг **1.3c** (`extension_all_bsl` для Tier 2). Light-review (1.4) **не применять**.
 
-### 1.1 Smart defaults (S12)
+### 1.1 Smart defaults
 
-**Scope first:** При получении запроса на ревью (любой вариант из таблицы 1.2) **первой строкой** ответа, до вызова любых инструментов (Glob, Shell, Read), вывести:
+После чтения этого навыка и определения охвата первая строка ответа называет охват и число файлов:
 > «Ревью: <scope: дифф .bsl / файл / расширение> в <change / ветке>, файлов: N. Если scope другой — скажите.» (подставить актуальный scope). Без «Понял» / acknowledgement (см. `chat-output-budget.mdc` § No Acknowledgement).
 
 Вместо AskQuestion при неоднозначности — применить следующие правила:
@@ -69,7 +69,7 @@ metadata:
 1. **Активный change + непустой git diff `.bsl`:**
    - Если в контексте сессии виден активный change (`openspec/changes/<name>/` существует, пользователь ведёт ЗНИ) И `git diff --name-only HEAD` ∪ `--cached` содержит `.bsl`-файлы — **default scope = модули заявки** (`change-scoped diff-focused`), не все незакоммиченные модули.
    - НЕ задавать AskQuestion; вывести явное уведомление пользователю:
-     > `Detected: change "<name>", diff-focused review over <N> .bsl file(s). Continue (Enter) / specify other scope (file/ext/full).`
+     > «Ревью по заявке «<name>»: изменённые модули, файлов: N. Другой охват — напишите.»
    - Если пользователь следующим сообщением не переопределил scope — продолжать с defaults.
 2. **Неоднозначность без change и без diff:** AskQuestion (fallback, как в таблице ниже).
 
@@ -114,7 +114,7 @@ Glob `src/*/cfe/<extension>/**/*.bsl`. При `full-extension` — Tier 1 и Tie
 
 ---
 
-## Шаг 1.4. Light-review триаж (S15)
+## Шаг 1.4. Light-review триаж
 
 Выполнять ПОСЛЕ шага 1 и ДО шага 1.5 для `diff-focused` сценариев. Цель — не гонять Phase 0 / Phase 2.5 / Phase 2.6 Identity / Hardcode Audit / AP-пасс на тривиальных правках.
 
@@ -338,7 +338,7 @@ Focus: full (new file)
 - **Resolved Contracts** — при повторном прогоне после Investigation Loop (шаг 3.5).
 - **Base-файл для &ИзменениеИКонтроль:** если в scope есть файлы с этой аннотацией, прочитать `openspec/project.md` (секция «Структура репозитория»), подставить cf-путь в пару к cfe-пути. Передать в промпт: «Base-файл: <путь>» для каждого такого файла (EXTENSION GATE из `1c-writer-pipeline.mdc`).
 
-### 2.1 Prior Findings History (S8)
+### 2.1 Prior Findings History
 
 Цель — дать ревьюверу видеть повторяющиеся замечания.
 
@@ -454,7 +454,7 @@ Focus: full (new file)
 
 Разделить на два артефакта.
 
-### 4.2 Дедупликация findings (S14)
+### 4.2 Дедупликация findings
 
 Ключ: `(file, anchor_hash, ap_id)`, где:
 - `file` — нормализованный относительный путь от корня репо.
@@ -547,7 +547,7 @@ Focus: full (new file)
 - Unknown Evidence-type вне whitelist **и** вне «Не в whitelist» → **fail-closed в B**.
 - Смесь whitelist + non-whitelist в одном finding → B (non-whitelist побеждает).
 
-**SSOT whitelist silent Evidence** — runtime: `.cursor/agents/onec-code-reviewer.md` § DESIGN AUTHORITY; исторический D9 — `openspec/changes/archive/2026-08-10-independent-review-disposition/design.md` § D9. Каталог здесь не дублировать.
+**SSOT whitelist silent Evidence** — runtime: `.cursor/agents/onec-code-reviewer.md` § DESIGN AUTHORITY. Каталог здесь не дублировать.
 
 ### AskQuestion корзины B
 
@@ -657,7 +657,7 @@ Focus: full (new file)
 4. Список печатает и обычное ревью заявки, и предрелизный контроль, когда в карте есть блоки «После финального теста», даже если этот прогон ничего не устранял. Правка основной конфигурации видна в чате того ревью, которое её сделало.
 5. Граничный случай «замечаний нет» не заменяет список путём к отчёту, если в карте уже есть блоки «После финального теста».
 
-### 7.2 Architect trigger (S10) — при Architecture findings > 0
+### 7.2 Architect trigger — при Architecture findings > 0
 
 Если в финальном отчёте есть findings с `Type: ARCHITECTURE` (после всех итераций):
 
@@ -692,7 +692,7 @@ Focus: full (new file)
 
 Цель extend: показать обязательный бриф, классифицировать findings (accepted/rejected/deferred), при необходимости вызвать architect, обновить `proposal.md` / `design.md` / `specs/` / `tasks.md`, затем вернуть в `/opsx:verify`.
 
-### 7.3 Remaining Unresolved Contracts (S11)
+### 7.3 Remaining Unresolved Contracts
 
 Если есть секция `## Remaining Unresolved Contracts` — вывести её в сводку пользователю с пометкой: «Требуют ручной верификации контракта; writer получил их как точки с пониженным confidence».
 

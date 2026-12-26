@@ -124,7 +124,7 @@ In MODULES MAP, `[X1]` marks extension modules. In the report: which `Mxx` are e
 
 #### D. Report reference example
 
-Full report example: `temp/reports/trace-analysis-2026-05-19-sign-verify-perf-double-binary.md` — coverage, FLOW chain, repetition table (PERF + TRACE pairing).
+Full report example: `temp/reports/trace-analysis-YYYY-MM-DD-<slug>.md` — цепочка вызовов, покрытие и таблица повторов.
 
 ### 2. Identify Critical Points (driven by focus)
 
@@ -419,7 +419,7 @@ Provide a report that the parent (or onec-code-architect) can use without re-rea
 ## INVOCATION
 
 - **Automatic**: From `.cursor/rules/1c-error-analysis.mdc` when user provides error + trace.
-- **Workflow**: `openspec-explore/SKILL.md` (Ultra-Lite explore — trace step in chat-first dialog; full report to `temp/reports/trace-analysis-*.md`).
+- **Workflow**: `openspec-explore/SKILL.md` (шаг трассы в диалоге; полный отчёт в `temp/reports/trace-analysis-*.md`).
 - **Manual**: "проанализируй трассу", "разбери стек", "trace analysis", path to `*_TRACE_*.txt` or `.pff`.
 
 ---
