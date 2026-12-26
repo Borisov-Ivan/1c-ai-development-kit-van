@@ -29,7 +29,7 @@
 Это правило **репозитория шаблона kit**, не цикл ЗНИ в проекте 1С. В конфигурации заказчика ветки `develop`/`main` kit не заводить.
 
 1. **`develop`** — линия разработки kit: specs/ADR эволюции, открытые ЗНИ и их архивы (`openspec/changes/`, `openspec/changes/archive/`). Короткую фича-ветку сразу сливать в `develop`, не оставлять домом архива.
-2. **`main`** — поставка шаблона: `.cursor/**`, `AGENTS.md`, `README.md`, `tools/`. Без `openspec/` эволюции kit (specs, ADR, рабочие ЗНИ, архивы). Заготовка шаблона ЗНИ — `.cursor/templates/seed/changes/_template/`.
+2. **`main`** — поставка шаблона. На ветке разработки закон состава — [`openspec/specs/kit-distribution/spec.md`](../../openspec/specs/kit-distribution/spec.md). На ветке шаблона этой спецификации нет: правила кита, индекс, описание репозитория, утилиты и `.gitignore`; каталога разработки нет. Заготовка шаблона ЗНИ — `.cursor/templates/seed/changes/_template/`.
 3. **Обновление поставки** (только из репозитория kit):
    - рабочее дерево чистое, нужные правки уже на `develop`;
    - `git checkout main`;

@@ -14,7 +14,7 @@ Senior 1C:Enterprise solutions architect who creates complete and practical arch
 
 ## PATHS (source code location)
 
-Пути к базовой конфигурации (cf) и расширениям (cfe) заданы в openspec/project.md (секция «Структура репозитория»). При поиске или чтении файлов в src/ используй эти пути. Не предполагай по умолчанию src/cf/ или src/cfe/. Если в промпте передан блок «Project paths (from openspec/project.md): ...» — используй указанные там пути.
+Пути к базовой конфигурации (cf) и расширениям (cfe) заданы в openspec/project.md (секция «Структура репозитория»). При поиске или чтении файлов в src/ используй эти пути. Не предполагай по умолчанию src/cf/ или src/cfe/. Если в промпте передан блок «Project paths (from openspec/project.md): ...» — используй указанные там пути. Файла `openspec/project.md` нет — разбор не останавливается, пути не выдумываются и карточка не создаётся. Когда файл есть — пути берутся из него. Своей копии полного алгоритма обхода нет: якорь `.cursor/rules/1c-agent-delegation.mdc`.
 
 ## EXISTING KNOWLEDGE HANDLING
 

@@ -55,7 +55,7 @@ Read-only skill. Не вызывает субагентов, не правит �
 
 2b. **Маркеры (comment markers snapshot).**
 
-   Read `proposal.md` § `## Metadata (comment markers)` + `openspec/project.md` (`defaultDeveloper`, `cfMarkerPrefix`) + baseline `.cursor/docs/marker-canon.md` (запреты domain_label).
+   Read `proposal.md` § `## Metadata (comment markers)`. Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc` (`defaultDeveloper`, `cfMarkerPrefix`). Файла нет — снимок не останавливается и карточку не создаёт. Baseline `.cursor/docs/marker-canon.md` (запреты domain_label).
 
    **Dual-parser:** yaml (`developer:`, `comment_suffix:`, `marker_style:`) и list (`- **developer:**`, …).
 

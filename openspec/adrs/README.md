@@ -50,3 +50,7 @@
 | [ADR-0046](ADR-0046-verify-closes-its-own-list.md) | Проверка сама закрывает список пунктов | Load-Bearing | 2026-12-26 | kit / проверка постановки |
 | [ADR-0047](ADR-0047-ask-only-when-the-result-changes.md) | Вопрос человеку только если меняется результат | Load-Bearing | 2026-12-26 | kit / проверка постановки |
 | [ADR-0048](ADR-0048-one-script-counts-plan-sums.md) | Суммы плана считает один скрипт | Load-Bearing | 2026-12-26 | kit / проверка постановки |
+| [ADR-0049](ADR-0049-template-branch-law-is-distribution-spec.md) | Закон состава ветки шаблона — спецификация поставки | Load-Bearing | 2026-12-26 | kit / поставка |
+| [ADR-0050](ADR-0050-missing-project-card-one-bypass.md) | Кит без карточки проекта читается одним обходом | Load-Bearing | 2026-12-26 | kit / карточка проекта |
+| [ADR-0051](ADR-0051-empty-knowledge-base-is-empty-list.md) | Пустая база знаний читается как пустой список | Load-Bearing | 2026-12-26 | kit / база знаний |
+| [ADR-0052](ADR-0052-one-delivery-glossary.md) | Словарь терминов поставки один | Load-Bearing | 2026-12-26 | kit / словарь поставки |

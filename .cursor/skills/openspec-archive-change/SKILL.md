@@ -88,7 +88,7 @@ Archive a completed change in the experimental workflow.
 
    3.2. **Check developer comment markers balance (HARD BLOCKER)**
 
-   Read `proposal.md` and `openspec/project.md` (`cfMarkerPrefix`) and check for the `## Metadata (comment markers)` block.
+   Read `proposal.md`. Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc` (`cfMarkerPrefix`). Файла нет — закрытие не останавливается и карточку не создаёт. Check for the `## Metadata (comment markers)` block.
    - If the block exists, extract `developer` (ФИО) via dual-parser (yaml or list `- **developer:**`).
    - Build a diff of all `*.bsl` files in the change relative to the baseline (merge-base with main/master).
    - In the diff, count **added** open markers:
@@ -173,7 +173,7 @@ Archive a completed change in the experimental workflow.
 
    Выполнить `.cursor/rules/code-truth-gate.mdc` для `design.md`, `tasks.md`, `debug.md`, `specs/**`:
    - извлечь технические символы (`pav_*`, имена процедур/функций в backticks, аннотации расширения, стабильные имена элементов формы);
-   - проверить их `Grep`/`rg` по путям из `openspec/project.md` и явно затронутым файлам;
+   - проверить их `Grep`/`rg` по путям карточки проекта (обход `.cursor/rules/1c-agent-delegation.mdc`; файла нет — пути не выдумываются, закрытие не останавливается) и явно затронутым файлам;
    - игнорировать строки-флаги, ADR/KB/Scenario/Requirement, команды `/opsx:*`.
 
    Если найден `phantom-symbol`, относящийся к `[x]` задаче, принятому срезу или завершённому legacy-scope:

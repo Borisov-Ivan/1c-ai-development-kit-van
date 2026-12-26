@@ -75,7 +75,7 @@ Implement tasks from an OpenSpec change.
 
 4. **Read tasks + minimal context (lazy loading) + verify pre-flight**
 
-   **Mandatory read:** tasks.md (navigation, progress, dependencies) + `openspec/project.md` (project-level constraints: allowed directories, editing rules). Реализация одной заявки читает артефакты этой заявки и паспорт проекта. Каталог серий `openspec/roadmaps/` не открывает и не меняет. Ссылка на карту в паспорте не означает чтение `openspec/roadmaps/`. Обязательное чтение паспорта на этом шаге сохранить.
+   **Mandatory read:** tasks.md (navigation, progress, dependencies) + карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc` (ограничения проекта: allowed directories, editing rules). Файла нет — реализация не останавливается и карточку не создаёт. Реализация одной заявки читает артефакты этой заявки и паспорт проекта, если он есть. Каталог серий `openspec/roadmaps/` не открывает и не меняет. Ссылка на карту в паспорте не означает чтение `openspec/roadmaps/`.
    
    **Lazy reads (по необходимости):**
    - proposal.md — only on first run (for overview), skip on resume
@@ -123,7 +123,7 @@ Implement tasks from an OpenSpec change.
      Если отчёт уже есть, последний итог запрещает старт из-за невыполненного разбора и метки `last_challenge_at` нет ни в одном отчёте проверки заявки, следующая проверка полная и при совпавших узлах. Если после такого запрета действует отсрочка разбора через `.gate-override.yaml` с `gate: design-challenge`, повтор при совпавших узлах тоже проводится, без одного независимого разбора. Отсутствие файла отчёта этим исключением не считается: тогда действует напоминание выше. Это исключение действует для старта и снимка; закрытие его не применяет.
 
    **Metadata (comment markers) check:**
-   Прочитать `proposal.md` и `openspec/project.md` (секция «Разработчик по умолчанию»: `defaultDeveloper`, `cfMarkerPrefix`). Baseline запреты domain_label — `.cursor/docs/marker-canon.md` ⊕ project overlay.
+   Прочитать `proposal.md`. Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc` (секция «Разработчик по умолчанию»: `defaultDeveloper`, `cfMarkerPrefix`). Файла нет — реализация не останавливается и карточку не создаёт. Baseline запреты domain_label — `.cursor/docs/marker-canon.md` ⊕ project overlay.
 
    **Извлечение Metadata (dual-parser):** из секции `## Metadata (comment markers)`:
    - yaml-like: строки `developer:`, `comment_suffix:`, `marker_style:`

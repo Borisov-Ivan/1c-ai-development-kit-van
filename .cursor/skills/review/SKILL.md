@@ -79,7 +79,7 @@ metadata:
 |-------------------|----------|----------------|
 | **Явные пути** к `.bsl` или каталогу | Нормализовать относительно корня репо; для каталога — все `*.bsl` под ним (Glob). | `full` |
 | **Текущий/открытый файл** («ревью этого модуля», `review current file`) | Путь из IDE; файл должен быть `.bsl`. | `full` |
-| **Расширение** (имя папки cfe или «ревью расширения X») | `openspec/project.md` → пути cfe; Glob `*.bsl` в каталоге расширения. | `full` |
+| **Расширение** (имя папки cfe или «ревью расширения X») | карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc` → пути cfe; файла нет — ревью не останавливается, пути не выдумываются; Glob `*.bsl` в каталоге расширения. | `full` |
 | **Имя ЗНИ / каталог change** (`openspec/changes/<name>`, `.../archive/<name>`, или явное имя в тексте) | Валидировать `tasks.md`. Список файлов: задачи `[x]`, пути из `` `src/...bsl` `` + наследование «тот же файл» в секции `##`. При пустом списке — git-fallback по slug. | `diff-focused` |
 | **Без аргументов, активный change и непустой git diff** | Smart default (1.1 п.1). | `diff-focused` |
 | **Без аргументов, нет active change, есть git diff** | `git diff --name-only HEAD` ∪ `git diff --name-only --cached`, оставить `.bsl`. | `diff-focused` |
@@ -198,11 +198,11 @@ Focus: full (new file)
 
 ## Шаг 1.6. Project constraints (evidence)
 
-**Чтение:** baseline `.cursor/docs/marker-canon.md` (CRC, zero-config) + `openspec/project.md` (whitelist overlay). Механические grep-проходы перенесены в агент (AP-040..AP-054, Phase 2 «Release-hygiene pass»). Whitelist exempt **removal** only; AP-053 content — в Phase 2 reviewer.
+**Чтение:** baseline `.cursor/docs/marker-canon.md` (CRC, zero-config) + карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc` (whitelist overlay). Файла нет — ревью не останавливается, overlay пуст. Механические grep-проходы перенесены в агент (AP-040..AP-054, Phase 2 «Release-hygiene pass»). Whitelist exempt **removal** only; AP-053 content — в Phase 2 reviewer.
 
 ### 1.6.1 Whitelist и обязательный контроль
 
-Прочитать `.cursor/docs/marker-canon.md` (baseline). Прочитать [openspec/project.md](../../../openspec/project.md), секция **«Форматы и соглашения по комментариям BSL»** — извлечь таблицы **Whitelist предрелиза** и **Обязательный контроль** (project overlay). Whitelist exempt AP-040 **removal**; содержимое domain_label — AP-053 (baseline marker-canon). Если секции project нет — overlay-таблицы пусты, строгая гигиена.
+Прочитать `.cursor/docs/marker-canon.md` (baseline). Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc`. Файл есть — секция **«Форматы и соглашения по комментариям BSL»**, таблицы **Whitelist предрелиза** и **Обязательный контроль** (project overlay). Файла нет — ревью не останавливается, overlay-таблицы пусты, строгая гигиена. Whitelist exempt AP-040 **removal**; содержимое domain_label — AP-053 (baseline marker-canon). Если секции project нет — overlay-таблицы пусты, строгая гигиена.
 
 **Памятка по колонкам и слоям:** [.cursor/docs/bsl-comment-formats-project.md](../../docs/bsl-comment-formats-project.md), [.cursor/docs/marker-layers-guide.md](../../docs/marker-layers-guide.md), [.cursor/docs/marker-canon.md](../../docs/marker-canon.md).
 
@@ -336,7 +336,7 @@ Focus: full (new file)
 - **Architectural Context** — см. блок ниже.
 - **Review Boundaries** — при `diff-focused` (шаг 1.5), только для файлов батча.
 - **Resolved Contracts** — при повторном прогоне после Investigation Loop (шаг 3.5).
-- **Base-файл для &ИзменениеИКонтроль:** если в scope есть файлы с этой аннотацией, прочитать `openspec/project.md` (секция «Структура репозитория»), подставить cf-путь в пару к cfe-пути. Передать в промпт: «Base-файл: <путь>» для каждого такого файла (EXTENSION GATE из `1c-writer-pipeline.mdc`).
+- **Base-файл для &ИзменениеИКонтроль:** если в scope есть файлы с этой аннотацией, карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc` (секция «Структура репозитория»), подставить cf-путь в пару к cfe-пути. Файла нет — ревью не останавливается, пути не выдумываются. Передать в промпт: «Base-файл: <путь>» для каждого такого файла (EXTENSION GATE из `1c-writer-pipeline.mdc`).
 
 ### 2.1 Prior Findings History
 

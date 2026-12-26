@@ -184,7 +184,7 @@ Verify не правит scope артефактов. Если в запросе 
 - `openspec/changes/<name>/specs/**/*.md`
 - `openspec/changes/<name>/debug.md` (если есть) — секция `## Verify decision ledger` (runtime SSOT closed decisions); секция `## External Contract Ledger` — **если есть** (не создавать при отсутствии)
 - `openspec/changes/<name>/reports/_manifest.yaml` (если есть)
-- `openspec/project.md`
+- карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc` (файла нет — проверка не останавливается и карточку не создаёт)
 
 **Decision ledger (agent-only):** если в `debug.md` есть `## Verify decision ledger`, прочитать YAML-блок (`closed_decisions`, `decision_round`, `open_decision_id`, `assumptions_accepted`). Если секции нет — инициализировать пустой ledger в памяти оркестратора; при Save report синхронизировать в snapshot. Также прочитать design § «Решения verify (зафиксировано)» — UX-mirror для промпта L4 и блока «Уже зафиксировано» в чате.
 
@@ -315,7 +315,7 @@ Layer 1 **никогда** не блокирует — только правит
 
 QC оценивает критерии 1–6, 8, **8b**, 9–11 из `vertical-slices.mdc` (Scenario Coverage, Slice Independence, Slice Completeness, Slice Dependency Graph, Slice Gate Integrity, Acceptance Checklist Coverage 5b amended, Rework Risk, Slice Verticality, **Self-Achievable Acceptance**, Foundation slice with gate, Acceptance Simplicity, User Task Contract) **только для invalidated scope**; совпавшие матрицы не перестраивать.
 
-**2.2. Code-Truth (механический)** — для каждого технического имени в backticks из `design.md`/`tasks.md`/`debug.md`/`specs/**` запустить `Grep` по путям из `openspec/project.md`. См. `.cursor/rules/code-truth-gate.mdc`.
+**2.2. Code-Truth (механический)** — для каждого технического имени в backticks из `design.md`/`tasks.md`/`debug.md`/`specs/**` запустить `Grep` по путям карточки проекта (обход `.cursor/rules/1c-agent-delegation.mdc`; файла нет — пути не выдумываются, проверка не останавливается). См. `.cursor/rules/code-truth-gate.mdc`.
 
 Тяжесть — раздел SEVERITY в `.cursor/rules/code-truth-gate.mdc`. Проверка до разработки не понижает имя на закрытой задаче до предупреждения. Своей шкалы здесь нет.
 

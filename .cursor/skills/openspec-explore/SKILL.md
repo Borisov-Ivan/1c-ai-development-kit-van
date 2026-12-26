@@ -51,7 +51,7 @@ metadata:
 
 До утверждения брифа **запрещено:** `Task`, `TodoWrite`, Read `.bsl`/трассы/модулей, Grep по `src/`.
 
-**Допустимо до брифа:** Read этого SKILL, `openspec/project.md`, KB Discovery (`openspec/knowledge/_index.yaml`), `Glob` по **именам** из постановки (1–3 вызова), `openspec list --json`, `AskQuestion` **только** для §2 (неоднозначная именная сверка) — **не** для утверждения плана. Если человек ссылается на серию и номер узла — Read `openspec/roadmaps/<серия>/briefs/<номер>.md` и `openspec/roadmaps/<серия>/decisions.md`.
+**Допустимо до брифа:** Read этого SKILL, карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc` (файла нет — исследование не останавливается и карточку не создаёт), KB Discovery по `.cursor/rules/knowledge-format.mdc` § DISCOVERY (на буквальном отсутствии списка не останавливаться, список не создавать), `Glob` по **именам** из постановки (1–3 вызова), `openspec list --json`, `AskQuestion` **только** для §2 (неоднозначная именная сверка) — **не** для утверждения плана. Если человек ссылается на серию и номер узла — Read `openspec/roadmaps/<серия>/briefs/<номер>.md` и `openspec/roadmaps/<серия>/decisions.md`.
 
 **Triage hint (микрофикс):** если очевидно 1 файл `.bsl`, правка 2–10 строк, без архитектуры — **Read** `.cursor/rules/task-triage.mdc`. При явном согласии пользователя на quick-fix / Light Mode — **не** раздувать в полную `## Постановка ЗНИ` без нужды (иначе — обычный bug/feature профиль).
 
@@ -111,7 +111,7 @@ metadata:
 
 ### 1.6. Knowledge Discovery (internal)
 
-По `architect-gate.mdc` / `knowledge-format.mdc` (якорь `1c-agent-delegation.mdc`). KB **не в чат-бриф**; полный список — в промпты агентов после «да».
+Вызов хозяина `.cursor/rules/knowledge-format.mdc` § DISCOVERY (якорь `1c-agent-delegation.mdc`). Своей копии алгоритма нет. Нет списка и нет фактов — пустой список; на буквальном чтении отсутствующего списка исследование не останавливается; `_index.yaml` не создаётся. KB **не в чат-бриф**; полный список — в промпты агентов после «да».
 
 ### 2. Именная сверка (лёгкая)
 
@@ -202,7 +202,7 @@ SSOT формы: `.cursor/docs/templates/brief-card.md` (классификат�
 
 - `user-goal` и «Решено, когда» из брифа в чате.
 - Слоты вводных для шапки отчёта (агент формулирует из постановки, не из находок): вопрос исследования; исходный запрос (понятная формулировка смысла, **не** копипаст чата); симптом; объекты/пути из слота Контекст или маркер «не указаны».
-- Пути cf/cfe из `openspec/project.md`.
+- Пути cf/cfe: карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc`; файла нет — блок путей опускается, пути не выдумываются.
 - `open_hypotheses_from_archive[]`, если § «Архивный контекст» сработал.
 - Блок `## Existing Knowledge` (если KB Discovery дал совпадения).
 - Требование сохранить полный отчёт в `temp/reports/<тип>-YYYY-MM-DD-<slug>.md`.

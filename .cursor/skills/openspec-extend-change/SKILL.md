@@ -64,14 +64,14 @@ Chat Surface Contract — §2.6 `opsx-output-style.md`.
    - если имя не указано и открыта ровно одна заявка — дописывается она;
    - иначе `openspec list --json` и `AskQuestion` с prompt из поля `<change-name>` выше. Повтор «точно эту?» не ставится.
 3. Выполнить `openspec instructions apply --change "<name>" --json`.
-4. Прочитать `openspec/project.md` и артефакты change из `contextFiles`: `proposal.md`, `design.md`, `tasks.md`, `specs/**` при наличии; для расширения scope также прочитать `debug.md` (если есть) — нужен для счётчика Scope Coherence Audit и записей `## Extend`.
+4. Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc` (файла нет — дописывание не останавливается и карточку не создаёт). Прочитать артефакты change из `contextFiles`: `proposal.md`, `design.md`, `tasks.md`, `specs/**` при наличии; для расширения scope также прочитать `debug.md` (если есть) — нужен для счётчика Scope Coherence Audit и записей `## Extend`.
 5. Прочитать только явно переданные source-файлы (`--from-*`, `@path`, пути в запросе). Трассы — через `/opsx:explore` (профиль bug). `--from-report` принимает (приоритет): `temp/reports/<тип>-YYYY-MM-DD-<slug>.md` (отчёт `Task` из исследования **или** журнал `explain-*` из `/opsx:explain`), `openspec/changes/<name>/reports/` после переезда, `temp/explore-handoff-*.md` (handoff с блоком `## Постановка ЗНИ`); legacy-файлы — только через `--from-explore` по явной ссылке пользователя. **Если путь ещё в `temp/reports/…` или `temp/explore-handoff-*.md` — сначала перенести** в `openspec/changes/<name>/reports/` по `.cursor/rules/preserve-subagent-reports.mdc` § «Переезд в каталог ЗНИ», затем читать и ссылаться **только** на путь в каталоге ЗНИ; оригинал в `temp` не оставлять. Нет файла — тихий пропуск по правилу сохранения, не invent. Если указан `--code-sync`, source = артефакты change + `debug.md` + отчёты `reports/**` + результаты Code-Truth Gate; чтение BSL/XML до брифа всё равно запрещено.
-5a. **KB Discovery (internal):** прочитать `openspec/knowledge/_index.yaml` и при необходимости `_taxonomy.yaml` и выбранные KB `.md` — по алгоритму Entry Protocol шаг 1.6 (KB Discovery) `.cursor/skills/openspec-explore/SKILL.md` (anchor-paths из путей в уже прочитанных артефактах и source-файлах; бюджет Top-10). Результат — **не в чат**, только для промптов architect/explorer после «да».
+5a. **KB Discovery (internal):** вызов хозяина `.cursor/rules/knowledge-format.mdc` § DISCOVERY через Entry Protocol шаг 1.6 (KB Discovery) `.cursor/skills/openspec-explore/SKILL.md` (anchor-paths из путей в уже прочитанных артефактах и source-файлах; бюджет Top-10). На буквальном чтении отсутствующего списка дописывание не останавливается; своей копии алгоритма нет; список не создаётся. Результат — **не в чат**, только для промптов architect/explorer после «да».
 5b. **Brief Depth Classifier** — `.cursor/docs/opsx-output-style.md` §5.1 (B1 по умолчанию; B2 при drift/`--code-sync`/`--from-review` >3 findings; **никогда B3**). После ответа на развилку проверки классификатор бриф не назначает.
 6. Сформировать и показать **бриф extend** (B1 или B2) по шаблону ниже. После ответа на развилку проверки бриф не показывается: ответ записывается, кит показывает, что записал.
 7. **END TURN.** До подтверждения пользователя запрещены: запись артефактов, вызовы writer/reviewer, вызовы architect/explorer, чтение BSL/XML для анализа логики. После ответа на развилку проверки этот шаг не ждёт второго подтверждения.
 
-Разрешённые действия до брифа: чтение этого скилла, `openspec list --json`, `openspec instructions apply --json`, чтение `project.md`, чтение артефактов change, чтение явно переданных markdown/text/source-report файлов, чтение `openspec/knowledge/_index.yaml` / `_taxonomy.yaml` и выбранных KB `.md` (шаг 5a, internal).
+Разрешённые действия до брифа: чтение этого скилла, `openspec list --json`, `openspec instructions apply --json`, карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc`, чтение артефактов change, чтение явно переданных markdown/text/source-report файлов, KB Discovery по `.cursor/rules/knowledge-format.mdc` § DISCOVERY (шаг 5a, internal).
 
 ### Шаблон брифа (T-BRIEF)
 
@@ -196,7 +196,7 @@ Self-check перед выводом: уровень B1/B2 по классифи
 ### 2. Load context
 
 - Прочитать `proposal.md`, `design.md`, `tasks.md`, `specs/**`, `debug.md` (если существует).
-- Прочитать `openspec/project.md` и извлечь пути cf/cfe (для возможного architect/explorer).
+- Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc`; файла нет — пути не выдумываются, дописывание не останавливается. Файл есть — извлечь пути cf/cfe (для возможного architect/explorer).
 - Прочитать явно переданные source-файлы.
 - Не читать BSL/XML для анализа логики на этом шаге.
 
@@ -314,7 +314,7 @@ Architect обязателен, если:
 Перед вызовом architect:
 
 - выполнить ADR Discovery по `openspec/adrs/`;
-- выполнить KB Discovery по `openspec/knowledge/_index.yaml` / `_taxonomy.yaml`, если файлы есть;
+- выполнить KB Discovery по `.cursor/rules/knowledge-format.mdc` § DISCOVERY;
 - передать `## Existing Knowledge` по правилам проекта.
 
 Если архитектор вызывался **только** по п. 5a (Scope Coherence Audit), полный отчёт уже сохранён в `reports/architecture-extend-coherence-YYYY-MM-DD.md`. Иначе сохранить полный отчёт расширения в `openspec/changes/<name>/reports/architecture-extend-YYYY-MM-DD.md`.

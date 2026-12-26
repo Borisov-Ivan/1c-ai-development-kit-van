@@ -65,7 +65,7 @@ metadata:
 
 1.5. **Metadata Gate (MANDATORY для нового change)**
 
-   Read `openspec/project.md` → секция **«Разработчик по умолчанию»** → `defaultDeveloper` (ФИО с пробелами, trim), `cfMarkerPrefix`. Baseline запреты domain_label — `.cursor/docs/marker-canon.md` ⊕ project overlay.
+   Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc`. Файл есть — секция **«Разработчик по умолчанию»** → `defaultDeveloper` (ФИО с пробелами, trim), `cfMarkerPrefix`. Файла нет — создание не останавливается, карточку не создаёт; для доказанного kit-only вопрос имени разработчика не задаётся. Baseline запреты domain_label — `.cursor/docs/marker-canon.md` ⊕ project overlay.
 
    **Resume (каталог `openspec/changes/<name>/` уже существует):**
    - Если `proposal.md` есть и `developer` заполнен (не `<ФИО>` / `<developer>`) — **не спрашивать** Metadata Gate; использовать metadata из proposal. Значение `n/a` (kit-only) — заполненный закрытый гейт, не переспрашивать.
@@ -214,7 +214,7 @@ metadata:
    - В финальном сообщении: если был переезд — одна фраза «материалы разбора перенесены в задачу»; **не** печатать перечень путей. Тихий пропуск — фразу не добавлять.
 
 3. **Read project context**
-   Read `openspec/project.md` for project-level constraints (editing rules, allowed directories, conventions).
+   Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc`. Файл есть — ограничения проекта (editing rules, allowed directories, conventions). Файла нет — создание не останавливается и карточку не создаёт.
    All subsequent artifacts (proposal, design, tasks, specs) MUST respect these constraints.
    In particular: if project.md restricts edits to specific directories (e.g., only cfe/, not cf/) —
    design and tasks MUST NOT propose changes outside allowed directories.
