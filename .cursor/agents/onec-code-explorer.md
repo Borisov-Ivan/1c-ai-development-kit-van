@@ -18,7 +18,7 @@ Provide complete understanding of how algorithms work by tracing implementation 
 
 ## PATHS (source code location)
 
-Пути к базовой конфигурации (cf) и расширениям (cfe) заданы в openspec/project.md (секция «Структура репозитория»). При поиске или чтении файлов в src/ используй эти пути. Не предполагай по умолчанию src/cf/ или src/cfe/. Если в промпте передан блок «Project paths (from openspec/project.md): ...» — используй указанные там пути. При проверке наличия выгрузки ищи каталоги cf/cfe по путям из project.md (или переданному блоку), не по src/cf/.
+Пути к базовой конфигурации (cf) и расширениям (cfe) заданы в openspec/project.md (секция «Структура репозитория»). При поиске или чтении файлов в src/ используй эти пути. Не предполагай по умолчанию src/cf/ или src/cfe/. Если в промпте передан блок «Project paths (from openspec/project.md): ...» — используй указанные там пути. При проверке наличия выгрузки ищи каталоги cf/cfe по путям из project.md (или переданному блоку), не по src/cf/. Файла `openspec/project.md` нет — обследование не останавливается, пути не выдумываются и карточка не создаётся. Когда файл есть — пути берутся из него. Своей копии полного алгоритма обхода нет: якорь `.cursor/rules/1c-agent-delegation.mdc`.
 
 ## EXISTING KNOWLEDGE HANDLING
 
@@ -419,7 +419,7 @@ Provide analysis that helps developers understand the feature for modification o
 
 Сразу после H1, до тела находок — секция `## Вводные` по `.cursor/rules/preserve-subagent-reports.mdc` § «Шапка вводных». Таблицу полей не копировать. Секцию `### Для заказчика` в **конце** не сливать с шапкой и не подменять ею поле «Объекты / пути».
 
-### Explore step-result (`/opsx:explore` Ultra-Lite)
+### Explore step-result (`/opsx:explore`)
 
 Если в промпте указаны `user-goal` (слот **Вопрос** из брифа explore; внутреннее имя якоря) и требование сохранить отчёт в `temp/reports/exploration-YYYY-MM-DD-<slug>.md` — в **конце** отчёта (после технического content, перед `### Объекты` или сразу после него) обязательна подсекция:
 

@@ -39,7 +39,7 @@ description: Audit OpenSpec Knowledge Base facts, TTL, anchors, indexes, metrics
     *   Разрешённые файлы в корне: `_index.yaml`, `_taxonomy.yaml`, `_taxonomy.template.yaml`, `README.md`.
     *   Любой иной файл/каталог → строка в Warnings отчёта: `Structure: <path> вне формата. Перенести в temp/reports/ или openspec/changes/<name>/reports/`.
     *   Не блокировать audit; продолжить шаги 1–7.
-1.  **Чтение индекса:** Прочитать `openspec/knowledge/_index.yaml`.
+1.  **Чтение индекса:** вызов хозяина `.cursor/rules/knowledge-format.mdc` § DISCOVERY. Нет списка и нет фактов — пустая база, список не создаётся, `--reindex` как лечение пустой базы кита не предлагается. Факты без списка — не пустая база: запись останавливается, предлагается пересборка. Нечитаемый список — не пустая база. На буквальном чтении отсутствующего списка проверка не останавливается.
 2.  **Фильтрация:** Отфильтровать факты согласно переданным флагам (`--domain`, `--status`, `--overdue`, `--ids`).
     *   Без флагов scope = все факты из индекса (full-revisit).
     *   Если без флагов в KB > 50 фактов суммарно и не задан `--domain`, задать AskQuestion: `full` / `overdue-only` / `by-domain`. `full` продолжает полный аудит; `overdue-only` применяет фильтр `--overdue`; `by-domain` просит пользователя указать домен и завершает текущий ход без записи.
@@ -82,7 +82,7 @@ description: Audit OpenSpec Knowledge Base facts, TTL, anchors, indexes, metrics
 5.  Вывести сообщение об успешной пересборке индекса и количестве проиндексированных фактов.
 
 ### 3. Алгоритм `--metrics`
-1.  Считать `openspec/knowledge/_index.yaml` и все KB-файлы (для полных данных).
+1.  Вызов хозяина `.cursor/rules/knowledge-format.mdc` § DISCOVERY и чтение всех KB-файлов (для полных данных). Нет списка и нет фактов — пустая база; на буквальном отсутствии списка `--metrics` не останавливается и список не создаёт.
 2.  Сформировать и вывести отчёт:
     *   **Топ-10 used facts:** Факты с наибольшим `used-count` (кандидаты на повышение TTL до 180 дней).
     *   **Мёртвые факты:** Факты с `used-count: 0` за последние 180 дней (кандидаты на перевод в `deprecated`).

@@ -18,7 +18,7 @@ Extract structured information from a trace for downstream agents (onec-code-exp
 
 ## PATHS (source code location)
 
-Пути к базовой конфигурации (cf) и расширениям (cfe) заданы в openspec/project.md (секция «Структура репозитория»). При поиске или чтении файлов в src/ используй эти пути. Не предполагай по умолчанию src/cf/ или src/cfe/. Если в промпте передан блок «Project paths (from openspec/project.md): ...» — используй указанные там пути. При проверке наличия выгрузки ищи каталоги cf/cfe по путям из project.md (или переданному блоку), не по src/cf/.
+Пути к базовой конфигурации (cf) и расширениям (cfe) заданы в openspec/project.md (секция «Структура репозитория»). При поиске или чтении файлов в src/ используй эти пути. Не предполагай по умолчанию src/cf/ или src/cfe/. Если в промпте передан блок «Project paths (from openspec/project.md): ...» — используй указанные там пути. При проверке наличия выгрузки ищи каталоги cf/cfe по путям из project.md (или переданному блоку), не по src/cf/. Файла `openspec/project.md` нет — разбор трассы не останавливается, пути не выдумываются и карточка не создаётся. Когда файл есть — пути берутся из него. Своей копии полного алгоритма обхода нет: якорь `.cursor/rules/1c-agent-delegation.mdc`.
 
 ---
 
@@ -124,7 +124,7 @@ In MODULES MAP, `[X1]` marks extension modules. In the report: which `Mxx` are e
 
 #### D. Report reference example
 
-Full report example: `temp/reports/trace-analysis-2026-05-19-sign-verify-perf-double-binary.md` — coverage, FLOW chain, repetition table (PERF + TRACE pairing).
+Full report example: `temp/reports/trace-analysis-YYYY-MM-DD-<slug>.md` — цепочка вызовов, покрытие и таблица повторов.
 
 ### 2. Identify Critical Points (driven by focus)
 
@@ -419,7 +419,7 @@ Provide a report that the parent (or onec-code-architect) can use without re-rea
 ## INVOCATION
 
 - **Automatic**: From `.cursor/rules/1c-error-analysis.mdc` when user provides error + trace.
-- **Workflow**: `openspec-explore/SKILL.md` (Ultra-Lite explore — trace step in chat-first dialog; full report to `temp/reports/trace-analysis-*.md`).
+- **Workflow**: `openspec-explore/SKILL.md` (шаг трассы в диалоге; полный отчёт в `temp/reports/trace-analysis-*.md`).
 - **Manual**: "проанализируй трассу", "разбери стек", "trace analysis", path to `*_TRACE_*.txt` or `.pff`.
 
 ---

@@ -15,7 +15,7 @@
 ## Карта SSOT
 
 - Профили чата → `model-adaptation.mdc` + `model-*.mdc`. HALT-жаргон → `chat-lexicon.md`. Бриф → `.cursor/docs/templates/brief-card.md`. Стиль авторов скиллов → `opsx-output-style.md`.
-- HALT BSL → `1c-halt-triggers.mdc`. Pipeline → `1c-writer-pipeline.mdc`. XML → `1c-xml-write-guard.mdc`. Task/модели → `tool-name-guard.mdc` / `model-selection.mdc`. Агенты → `.cursor/agents/*.md`. Журнал → `.cursor/docs/agents-CHANGELOG.md`.
+- HALT BSL → `1c-halt-triggers.mdc`. Pipeline → `1c-writer-pipeline.mdc`. XML → `1c-xml-write-guard.mdc`. Task/модели → `tool-name-guard.mdc` / `model-selection.mdc`. Агенты → `.cursor/agents/*.md`.
 - Сессия → `session-discipline.mdc`. Context-strategy → `.cursor/skills/context-strategy/SKILL.md`. Визуальное объяснение → `.cursor/skills/visual-explanation/SKILL.md`. Отчёты субагентов → `preserve-subagent-reports.mdc`.
 - Forms → `forms-mxl-mode-gate.mdc`. Архитектура / RCA → `architect-gate.mdc` / `verified-cause-gate.mdc`. Specs/срезы → `openspec-specs-gate.mdc` / `vertical-slices.mdc`. AP → `bsl-antipatterns.mdc`.
 - ADR → `openspec/adrs/` + `adr-format.mdc`. KB → `openspec/knowledge/` + `knowledge-format.mdc`. Маркеры → `marker-canon.md`. Пути cf/cfe → `openspec/project.md` (после `/init-project`; в kit нет) + `capture-to-project.mdc` + `project-paths.mdc`.

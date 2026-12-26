@@ -1,6 +1,6 @@
-# Test-case: explore-bug — Symptom Relevance (signature verify) — Ultra-Lite
+# Test-case: explore-bug — Symptom Relevance (signature verify)
 
-Регрессионный сценарий для `/opsx:explore` Ultra-Lite. Основан на инциденте `2026-05-20-signature-verify-double-binary` (исторически — сессия в `openspec/sessions/`, читать только как legacy-контекст).
+Учебный пример для `/opsx:explore`. Сюжет подписи остаётся примером и общим правилом разбора не является. Старый файл сессии читается только по явной ссылке.
 
 ## Вход
 
@@ -69,7 +69,7 @@
 
 **Файлы:** `cfe/ДемоРасширение/` + типовой модуль построения вариантов проверки
 **Приёмка:** для тестового документа из инцидента проверка возвращает «действительна» обоими вариантами; регресс по «организация пустая» не воспроизводится.
-**Связь с архивом:** extends `kontur-signing-contract-regression` (закрывает `H-sign-task`)
+**Связь с архивом:** extends `sample-signing-contract-regression` (закрывает `H-sign-task`)
 **Architect / verify:** required (UX-значимый фикс отображения статуса подписи)
 ```
 

@@ -16,12 +16,13 @@ metadata:
 
 | Режим | Триггер | Бриф | Сообщение в чат |
 |-------|---------|------|-----------------|
-| **user-extend** | `/opsx:extend` от пользователя; `--from-verify` **после** decision 3a | T-BRIEF + «Подтвердить?» | Handoff на языке эффекта + hint `/opsx:verify <name>` |
+| **user-extend** | `/opsx:extend` от пользователя | T-BRIEF + «Подтвердить?» | Handoff на языке эффекта + следующий шаг по исходу таблицы §1c `.cursor/skills/openspec-verify-change/SKILL.md` |
+| **user-extend после ответа на развилку проверки** | `--from-verify` **после** decision 3a | **SKIP** — ответ уже дан | Ответ записывается, кит показывает, что записал + следующий шаг по исходу таблицы §1c |
 | **repair-from-verify** | internal из verify Repair Loop (`apply_repairs_from_report`) | **SKIP** | **нет** — вызывающий verify продолжает loop |
 
 **repair-from-verify:** без Entry Protocol, без lite-брифа, без «Подтвердить?»; сразу §6 Artifact update rules по remediation из отчёта verify; запись в `debug.md`; **0** строк в чат.
 
-**user-extend с `--from-verify` после decision:** бриф **B2** (delta extend) + «Подтвердить?» → после правок handoff на языке эффекта.
+**user-extend с `--from-verify` после decision:** бриф и «Подтвердить?» не требуются. Ответ записывается, кит показывает, что записал. Запись ответа человека автоматической допиской не считается. Глубина берётся из прежней строки таблицы для ответа заказчика. Обычный user-extend без ответа на развилку проверки свой бриф сохраняет.
 
 Chat Surface Contract — §2.6 `opsx-output-style.md`.
 
@@ -63,14 +64,14 @@ Chat Surface Contract — §2.6 `opsx-output-style.md`.
    - если имя не указано и открыта ровно одна заявка — дописывается она;
    - иначе `openspec list --json` и `AskQuestion` с prompt из поля `<change-name>` выше. Повтор «точно эту?» не ставится.
 3. Выполнить `openspec instructions apply --change "<name>" --json`.
-4. Прочитать `openspec/project.md` и артефакты change из `contextFiles`: `proposal.md`, `design.md`, `tasks.md`, `specs/**` при наличии; для расширения scope также прочитать `debug.md` (если есть) — нужен для счётчика Scope Coherence Audit и записей `## Extend`.
-5. Прочитать только явно переданные source-файлы (`--from-*`, `@path`, пути в запросе). Трассы — через `/opsx:explore` (профиль bug). `--from-report` принимает (приоритет): `temp/reports/<тип>-YYYY-MM-DD-<slug>.md` (отчёт `Task` из Ultra-Lite explore **или** журнал `explain-*` из `/opsx:explain`), `openspec/changes/<name>/reports/` после переезда, `temp/explore-handoff-*.md` (handoff с блоком `## Постановка ЗНИ`); legacy-файлы — только через `--from-explore` по явной ссылке пользователя. **Если путь ещё в `temp/reports/…` или `temp/explore-handoff-*.md` — сначала перенести** в `openspec/changes/<name>/reports/` по `.cursor/rules/preserve-subagent-reports.mdc` § «Переезд в каталог ЗНИ», затем читать и ссылаться **только** на путь в каталоге ЗНИ; оригинал в `temp` не оставлять. Нет файла — тихий пропуск по правилу сохранения, не invent. Если указан `--code-sync`, source = артефакты change + `debug.md` + отчёты `reports/**` + результаты Code-Truth Gate; чтение BSL/XML до брифа всё равно запрещено.
-5a. **KB Discovery (internal):** прочитать `openspec/knowledge/_index.yaml` и при необходимости `_taxonomy.yaml` и выбранные KB `.md` — по алгоритму Entry Protocol шаг 1.6 (KB Discovery) `.cursor/skills/openspec-explore/SKILL.md` (anchor-paths из путей в уже прочитанных артефактах и source-файлах; бюджет Top-10). Результат — **не в чат**, только для промптов architect/explorer после «да».
-5b. **Brief Depth Classifier** — `.cursor/docs/opsx-output-style.md` §5.1 (B1 по умолчанию; B2 при drift/decision/`--code-sync`/`--from-review` >3 findings/`--from-verify` после decision; **никогда B3**).
-6. Сформировать и показать **бриф extend** (B1 или B2) по шаблону ниже.
-7. **END TURN.** До подтверждения пользователя запрещены: запись артефактов, вызовы writer/reviewer, вызовы architect/explorer, чтение BSL/XML для анализа логики.
+4. Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc` (файла нет — дописывание не останавливается и карточку не создаёт). Прочитать артефакты change из `contextFiles`: `proposal.md`, `design.md`, `tasks.md`, `specs/**` при наличии; для расширения scope также прочитать `debug.md` (если есть) — нужен для счётчика Scope Coherence Audit и записей `## Extend`.
+5. Прочитать только явно переданные source-файлы (`--from-*`, `@path`, пути в запросе). Трассы — через `/opsx:explore` (профиль bug). `--from-report` принимает (приоритет): `temp/reports/<тип>-YYYY-MM-DD-<slug>.md` (отчёт `Task` из исследования **или** журнал `explain-*` из `/opsx:explain`), `openspec/changes/<name>/reports/` после переезда, `temp/explore-handoff-*.md` (handoff с блоком `## Постановка ЗНИ`); legacy-файлы — только через `--from-explore` по явной ссылке пользователя. **Если путь ещё в `temp/reports/…` или `temp/explore-handoff-*.md` — сначала перенести** в `openspec/changes/<name>/reports/` по `.cursor/rules/preserve-subagent-reports.mdc` § «Переезд в каталог ЗНИ», затем читать и ссылаться **только** на путь в каталоге ЗНИ; оригинал в `temp` не оставлять. Нет файла — тихий пропуск по правилу сохранения, не invent. Если указан `--code-sync`, source = артефакты change + `debug.md` + отчёты `reports/**` + результаты Code-Truth Gate; чтение BSL/XML до брифа всё равно запрещено.
+5a. **KB Discovery (internal):** вызов хозяина `.cursor/rules/knowledge-format.mdc` § DISCOVERY через Entry Protocol шаг 1.6 (KB Discovery) `.cursor/skills/openspec-explore/SKILL.md` (anchor-paths из путей в уже прочитанных артефактах и source-файлах; бюджет Top-10). На буквальном чтении отсутствующего списка дописывание не останавливается; своей копии алгоритма нет; список не создаётся. Результат — **не в чат**, только для промптов architect/explorer после «да».
+5b. **Brief Depth Classifier** — `.cursor/docs/opsx-output-style.md` §5.1 (B1 по умолчанию; B2 при drift/`--code-sync`/`--from-review` >3 findings; **никогда B3**). После ответа на развилку проверки классификатор бриф не назначает.
+6. Сформировать и показать **бриф extend** (B1 или B2) по шаблону ниже. После ответа на развилку проверки бриф не показывается: ответ записывается, кит показывает, что записал.
+7. **END TURN.** До подтверждения пользователя запрещены: запись артефактов, вызовы writer/reviewer, вызовы architect/explorer, чтение BSL/XML для анализа логики. После ответа на развилку проверки этот шаг не ждёт второго подтверждения.
 
-Разрешённые действия до брифа: чтение этого скилла, `openspec list --json`, `openspec instructions apply --json`, чтение `project.md`, чтение артефактов change, чтение явно переданных markdown/text/source-report файлов, чтение `openspec/knowledge/_index.yaml` / `_taxonomy.yaml` и выбранных KB `.md` (шаг 5a, internal).
+Разрешённые действия до брифа: чтение этого скилла, `openspec list --json`, `openspec instructions apply --json`, карточка проекта по обходу `.cursor/rules/1c-agent-delegation.mdc`, чтение артефактов change, чтение явно переданных markdown/text/source-report файлов, KB Discovery по `.cursor/rules/knowledge-format.mdc` § DISCOVERY (шаг 5a, internal).
 
 ### Шаблон брифа (T-BRIEF)
 
@@ -106,12 +107,12 @@ SSOT: `.cursor/docs/templates/brief-card.md` (классификатор — `op
 2. Проверить гейты архитектуры и факты в коде
 3. При --code-sync — делегировать исследователя кода → reports/exploration-code-sync-YYYY-MM-DD.md
 4. Обновить артефакты change
-5. Hint /opsx:verify <name>
+5. Следующий шаг по исходу таблицы §1c навыка проверки
 ```
 
 Если extend вызван **internal repair-from-verify** — **B0**, бриф не показывается, правки сразу по §6.
 
-Если extend вызван **user-extend с `--from-verify` после decision** — **B2**: только delta extend («что допишем в постановку по вашему ответу»), **не** повтор verify-карточки. Если при этом живая ветвь одна и заявка с правилом уже названы, слот с номерами не показывается: пара «дописать или не делать» не ставится, подтверждение без номера принимает «да».
+Если extend вызван **user-extend с `--from-verify` после decision** — бриф и «Подтвердить?» не показываются. Ответ записывается, кит показывает, что записал. Это не повтор verify-карточки. Запись ответа человека автоматической допиской не считается. Глубина берётся из прежней строки таблицы для ответа заказчика.
 
 **Матрица входов → уровень брифа:**
 
@@ -119,7 +120,7 @@ SSOT: `.cursor/docs/templates/brief-card.md` (классификатор — `op
 |-------------|---------|
 | `--code-sync` | B2 (всегда) |
 | `--from-review` с >3 findings | B2 (сводка + приоритет в развилке A/B) |
-| `--from-verify` после decision | B2 |
+| `--from-verify` после decision | без брифа и без «Подтвердить?»; ответ записывается |
 | Конкретное уточнение, drift pass | B1 |
 | `drift-warning` / `scope-violation` | B2 |
 
@@ -173,7 +174,7 @@ Self-check перед выводом: уровень B1/B2 по классифи
 |--------|----------|---------------|
 | `review` | `review-*.md`, `code-review-*.md`, секции `Findings`, `Action`, `Type`, `Severity` | findings, disposition, `ARCHITECTURE`, `MUST_FIX`, противоречия design, пути/anchors |
 | `debug` | `debug.md`, `trace-analysis-*`, RCA, `Verified facts`, `Hypotheses`, `Root cause` | verified facts, hypotheses, root cause, target slice |
-| `verify` | `verification-*.md`, классы Repair Loop (`decision` / `artifact-hygiene`), `CRITICAL/WARNING/SUGGESTION` (legacy-маркер `Phase B`) | decision cards, scope/design/task issues, recommended remediation |
+| `verify` | `verification-*.md`, классы Repair Loop (`decision` / `artifact-hygiene`), `CRITICAL/WARNING/SUGGESTION` | decision cards, scope/design/task issues, recommended remediation |
 | `architecture` | `architecture-*.md`, `architecture-review-*` | рекомендуемые изменения design/spec/tasks/ADR, alternatives |
 | `explore` | legacy-источники только по явной ссылке пользователя (`explore-summary-*`, `Explore Summary`, `Decisions`, `Open questions`) | сформулированные требования, slice hints, unresolved questions |
 | `report` | `temp/reports/<тип>-*.md` (trace-analyst / explorer / architect / **explain**), после переезда `openspec/changes/<name>/reports/<basename>`, `temp/explore-handoff-*.md` (блок `## Постановка ЗНИ`; после переезда — тот же файл в `reports/` ЗНИ) | root cause, verified facts, рецепт, задачи для `debug.md` и `tasks.md`, slice placement; из `explain-*` — заметки, кандидаты класса `решение`, цитаты, опц. `## Постановка ЗНИ`. Ссылки в постановке — на путь в каталоге ЗНИ, не на `temp/reports/` для перенесённого файла |
@@ -190,12 +191,12 @@ Self-check перед выводом: уровень B1/B2 по классифи
 
 - Проверить, что `openspec/changes/<name>/` существует и не находится в `archive/`.
 - Если change не найден — спросить пользователя или предложить `/opsx:new <name>`.
-- Вывести `Using change: <name>` и способ переопределения.
+- Назвать заявку: «Заявка: `<name>`. Другое имя — в аргументе команды.»
 
 ### 2. Load context
 
 - Прочитать `proposal.md`, `design.md`, `tasks.md`, `specs/**`, `debug.md` (если существует).
-- Прочитать `openspec/project.md` и извлечь пути cf/cfe (для возможного architect/explorer).
+- Карточка проекта — по обходу `.cursor/rules/1c-agent-delegation.mdc`; файла нет — пути не выдумываются, дописывание не останавливается. Файл есть — извлечь пути cf/cfe (для возможного architect/explorer).
 - Прочитать явно переданные source-файлы.
 - Не читать BSL/XML для анализа логики на этом шаге.
 
@@ -313,7 +314,7 @@ Architect обязателен, если:
 Перед вызовом architect:
 
 - выполнить ADR Discovery по `openspec/adrs/`;
-- выполнить KB Discovery по `openspec/knowledge/_index.yaml` / `_taxonomy.yaml`, если файлы есть;
+- выполнить KB Discovery по `.cursor/rules/knowledge-format.mdc` § DISCOVERY;
 - передать `## Existing Knowledge` по правилам проекта.
 
 Если архитектор вызывался **только** по п. 5a (Scope Coherence Audit), полный отчёт уже сохранён в `reports/architecture-extend-coherence-YYYY-MM-DD.md`. Иначе сохранить полный отчёт расширения в `openspec/changes/<name>/reports/architecture-extend-YYYY-MM-DD.md`.
@@ -351,7 +352,7 @@ Architect обязателен, если:
 
 **Пакет ответов.** Если карточка проверки содержала несколько вопросов, все ответы записываются **одной** секцией `## Extend —` и одним проходом этого шага: каждый ответ закрывает свою тему, второй заход дополнения ради остальных ответов той же карточки не требуется. После такой записи следующий прогон эти темы повторно не задаёт.
 
-**Действия (до hint `/opsx:verify`, без ожидания следующего verification YAML):**
+**Действия (до следующего шага по исходу таблицы §1c, без ожидания следующего verification YAML):**
 
 1. Добавить/обновить `debug.md` § **`## Verify decision ledger`** (YAML-блок, agent-only):
    ```yaml
@@ -435,7 +436,7 @@ Architect обязателен, если:
 
 ### 6e. Замена значения
 
-Перед выбором исхода §7 применить к дельте класс «замена значения». Условия класса не копировать: они в §1c `.cursor/skills/openspec-verify-change/SKILL.md`.
+Перед выбором исхода §7 применить к дельте класс «замена значения». Условия класса не копировать: они в §1c `.cursor/skills/openspec-verify-change/SKILL.md`. Сумма раздела решений с обратной подстановкой считается режимом `DecisionsHash` `.cursor/skills/openspec-verify-change/scripts/plan-snapshot.ps1`. Своей копии рецепта нет.
 
 **Оценка воздействия.** Условия 1–5 оцениваются по артефактам ЗНИ. Если из постановки не видно, влияет ли значение на поведение (значением различаются ветки обработки или оно похоже на признак состояния), запросить короткое мнение архитектора об одной этой замене: дельта «было → стало», цитаты затронутых мест, один вопрос о воздействии. Без разбора всей ЗНИ, без альтернатив и без полного архитектурного отчёта. Модель вызова — обычная цепочка архитектора по `.cursor/rules/model-selection.mdc` (не независимый разбор постановки и не сверка готовности задач). Мнение не запрашивается, когда ответ очевиден в обе стороны. Вывод мнения попадает в запись § Extend. Осталось сомнение и после мнения — класс не присваивается, исход выбирает остальная таблица §1c (нужна проверка, если таблица даёт полный проход).
 
@@ -460,7 +461,7 @@ Architect обязателен, если:
 - если добавлены задачи фикса — проверить defect placement invariant из `vertical-slices.mdc`;
 - если запуск был `--code-sync` — выполнить Code-Truth Gate из `.cursor/rules/code-truth-gate.mdc`; `phantom-symbol` после синхронизации = BLOCKER до повторной правки артефактов;
 - **User Task Contract (user-extend):** mechanical grep DENY/ALLOW (`vertical-slices.mdc` § User Task Contract) на добавленные/изменённые `S<N>.<M>`; CRITICAL `user-task-contract-violation` → не завершать extend без правки;
-- исход проверки постановки — применением таблицы §1c `openspec-verify-change` к дельте этого дополнения; второго классификатора нет:
+- исход проверки постановки — применением таблицы §1c `openspec-verify-change` к дельте этого дополнения; второго классификатора нет. Запись автоматической дописки сама по себе полную проверку не назначает: следующий шаг берётся из §1c. Условия класса и глубины в этот навык не копировать:
   1. **Проверка не требуется** — одна таблица §1c, две причины: класс «замена значения» и строка починки с прежним результатом. Пять условий строки в этот пункт не копировать: они остаются в таблице §1c. Третьего исхода нет. Ответ заказчика внутри выбранного подхода без задач починки в эти две причины не входит: для него остаётся короткая сверка изменённого. Разбор этот исход сам не выбирает. Следующий шаг: `/opsx:apply <name>`. Строка «узлы совпали» остаётся тишиной полного совпадения входов и третьей причиной не становится. Строка «границу не провести» — вопрос без отчёта, не полный разбор и не третья причина. Запись объясняет дельту узлов, только если в ней назван каждый изменившийся узел: файл и сам узел (сценарий, задача или раздел). Предикат тот же, что у входа разработки.
   2. **Достаточно короткой сверки** — таблица относит дельту к точечному, `incremental` или `lite` проходу. Следующий шаг: `/opsx:verify <name>`.
   3. **Нужна проверка** — таблица относит дельту к полному проходу. Следующий шаг: `/opsx:verify <name>`.
@@ -469,7 +470,7 @@ Architect обязателен, если:
 
 ### 8. Handoff
 
-Финальный вывод в **чат** — Chat Surface Contract §2.6 + §3a `chat-output-budget.mdc`:
+Финальный вывод в **чат** — Chat Surface Contract §2.6 + §3a `.cursor/rules/chat-output-budget-full.mdc`:
 
 - **repair-from-verify (internal):** **нет** сообщения в чат.
 - **user-extend, правок не было:** одна строка на языке эффекта: «Артефакты соответствуют запросу, правок не потребовалось.»
@@ -506,8 +507,8 @@ Architect обязателен, если:
 Команды семейства `/opsx:*` должны ссылаться на extend, когда вывод показывает необходимость изменить scope:
 
 - `/review`: `Architecture findings` или findings, противоречащие `design.md` → `/opsx:extend <name> --from-review <report-path>`.
-- `/opsx:explore` (Ultra-Lite): RCA и рецепт → `/opsx:extend <name> --from-report <path>` (файл в `temp/reports/…` переезжает в `reports/` этой ЗНИ по правилу сохранения; дальше ссылки на путь в каталоге ЗНИ) или `temp/explore-handoff-*.md` (если был handoff — тоже переезд).
+- `/opsx:explore`: следующий шаг после разбора — раздел «Handoff в ЗНИ» навыка исследования. Приём отчёта через `--from-report` остаётся: файл в `temp/reports/…` переезжает в `reports/` этой ЗНИ по правилу сохранения; дальше ссылки на путь в каталоге ЗНИ.
 - `/opsx:explain`: журнал прохода → `/opsx:extend <name> --from-report <path>` (`temp/reports/explain-*.md` переезжает; либо уже `openspec/changes/<name>/reports/explain-*.md`).
 - `/opsx:verify`: Repair Loop даёт класс `decision` по scope/design/tasks → `/opsx:extend <name> --from-verify <report-path>`.
 - `/opsx:apply`: реализация выявила scope mismatch → `/opsx:extend <name>`.
-- `/opsx:explore`: есть активный change и обсуждение даёт новое требование → `/opsx:extend <name>`.
+- `/opsx:explore`: есть активный change и обсуждение даёт новое требование — следующий шаг по разделу «Handoff в ЗНИ» навыка исследования.

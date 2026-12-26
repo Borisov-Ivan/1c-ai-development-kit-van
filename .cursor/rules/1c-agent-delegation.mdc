@@ -10,7 +10,7 @@ priority: 999
 
 **BSL:** оркестратор не Write/StrReplace `.bsl`. Нетривиальная правка — `onec-code-writer` → `ReadLints` → `onec-code-reviewer`. Исключения — halt-triggers § LIGHT / MECHANICAL / ИСКЛЮЧЕНИЯ. Даже в исключениях reviewer обязателен (кроме явного отказа). Равенство, уже записанное сверкой, второй раз не судится (норма — раздел «Принципы» в `.cursor/rules/sdd-workflow.mdc`). Суждение о смысле пометки остаётся.
 
-**Apply-gate:** writer/reviewer и прямая правка `.bsl` — только `/opsx:apply` (плюс Light/Mechanical и `/review` по halt-triggers). Иначе СТОП: «Артефакты готовы. Дальше: `/opsx:apply <name>`».
+**Apply-gate:** writer/reviewer и прямая правка `.bsl` — только `/opsx:apply` (плюс Light/Mechanical и `/review` по halt-triggers). Иначе СТОП: «Артефакты готовы.» Можно ли начинать задачи — раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`. Если отчёта проверки нет, исход читается там же; своей копии напоминания этот диспетчер не держит.
 
 **XML:** сырой Write/StrReplace/Delete `src/**/*.xml` запрещён. Чтение — да. `openspec/` / `.cursor/` — да. Нет объекта → pause-wait (`1c-no-metadata-creation.mdc`).
 
@@ -32,6 +32,6 @@ priority: 999
 
 **Якорь поверхности:** при полном ревью нового/переписанного модуля с REFACTOR по поверхности — **не закрывать** задачу apply/`/review` без `onec-code-simplifier` или **явного waive** пользователя. `1c-utility-agents.mdc` и sidecar-шаблоны (`1c-agent-patterns/sidecar.md`) этот MUST **не** содержат и якорь не заменяют.
 
-Кодовые замечания — через writer, не прямой StrReplace. Промпт writer: **ЧТО**, не **КАК** (`1c-writer-pipeline.mdc` § ПРОМПТ WRITER). При делегировании explorer / architect / trace — блок `## Existing Knowledge` (`knowledge-format.mdc`). Отчёты architect/explorer/trace — целиком в `reports/` (`preserve-subagent-reports.mdc`). Пути `openspec/project.md` — в промпт агента; в kit файла нет, блок опускается. Профиль MAY параллелить независимые треки; не запускает субагента «проверить оркестратора»; запрет built-in Explore не снимает.
+Кодовые замечания — через writer, не прямой StrReplace. Промпт writer: **ЧТО**, не **КАК** (`1c-writer-pipeline.mdc` § ПРОМПТ WRITER). При делегировании explorer / architect / trace — блок `## Existing Knowledge` (`knowledge-format.mdc`). Отчёты architect/explorer/trace — целиком в `reports/` (`preserve-subagent-reports.mdc`). **Карточка проекта.** `openspec/project.md` читают только если файл есть. Файла нет — штатное состояние кита: команда не останавливается и карточку не создаёт; пути в промпт не выдумываются, блок опускается. Когда файл есть — его читают, пути выгрузки берутся из него. Для работы только по киту вопрос имени разработчика не задаётся. Профиль MAY параллелить независимые треки; не запускает субагента «проверить оркестратора»; запрет built-in Explore не снимает.
 
 Лимиты циклов: writer↔reviewer = **2** (`review/SKILL.md` 4.5); investigation = **3** (шаг 3.5); self-review writer = **2** (`onec-code-writer.md` Phase 7 — не путать с циклом reviewer).

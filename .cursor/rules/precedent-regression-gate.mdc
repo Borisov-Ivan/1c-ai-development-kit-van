@@ -49,7 +49,7 @@ priority: 240
 | **new (Design Gate)** | Blocking: без заполненной секции `## Blast Radius` при активном триггере Design Gate не считается пройденным для области precedent (override только через явную документацию Blast Radius + пользователь). |
 | **extend** | Если бриф содержит «Отменяет архивный инвариант: yes» без Blast Radius в предлагаемых правках — `Drift-check: scope-violation` (`openspec-extend-change/SKILL.md`). |
 | **verify** | Layer 2, шаг 2.4 Cross-Archive Regression Audit; CRITICAL/INFO по матрице severity в скилле verify. |
-| **apply** | Pre-flight: если активный change имеет CRITICAL `precedent-regression` или `invariant-drift` не устранённые в артефактах — STOP до решения пользователя или `/opsx:extend`. |
+| **apply** | Pre-flight: вход разработки читает итог последней проверки (раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`). Своего стопа в обход хозяина старта нет. Если итог проверки назвал CRITICAL `precedent-regression` или `invariant-drift`, не устранённые в артефактах, шаг берётся из этого итога. |
 
 ## ЗАКРЫТИЕ GATE
 
@@ -68,7 +68,7 @@ Gate считается удовлетворённым для затронуто
 1. Собрать множество `<capability>` из дельт `specs/**` текущего change, имеющих статус `MODIFIED`/`REMOVED`.
 2. Для каждого — `Glob openspec/changes/archive/**/specs/<capability>/spec.md`; извлечь требования/сценарии со статусом `ADDED`.
 3. Сопоставить с текущими `MODIFIED`/`REMOVED` по нормализованному заголовку **и** тексту `WHEN`/`THEN`.
-4. **Invariant KB:** `Read openspec/knowledge/_index.yaml`; для фактов с `invariant: true`, чьи anchor-paths пересекаются с путями текущего change, проверить противоречие тексту факта.
+4. **Invariant KB:** вызов хозяина `.cursor/rules/knowledge-format.mdc` § DISCOVERY; своей копии алгоритма пустой базы нет. На буквальном чтении отсутствующего списка проверка не останавливается. Для фактов с `invariant: true`, чьи anchor-paths пересекаются с путями текущего change, проверить противоречие тексту факта.
 5. **Load-Bearing ADR:** `Glob openspec/adrs/ADR-*.md`; если текущий change/design упоминает `Supersedes` ADR со статусом Load-Bearing — проверить наличие `## Blast Radius`.
 
 ### Матрица severity

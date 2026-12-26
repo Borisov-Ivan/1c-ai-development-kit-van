@@ -15,4 +15,5 @@ Archive a completed change in the experimental workflow.
 
 Input:
 - Optionally specify a change name (e.g., `/opsx:archive add-auth`). If omitted, the skill will prompt for selection (step 1).
+- Если открытой заявки с этим именем нет, имя может указать на живую законченную серию. Дальше шаги навыка закрытия для серии, без шагов закрытия заявки. Новой команды закрытия серии нет.
 - **`--force-legacy`:** пропуск slice-gate на шаге 3.5 при непринятых **`S<N>.accept`** (legacy `S<N>.T<M>`) — архив без отметки в `tasks.md`, warnings. Иначе при `[ ]` на приёмочных задачах — карточка и **AskQuestion** (подтверждение как на slice gate в apply: отметка и продолжение / стоп / force-legacy).
