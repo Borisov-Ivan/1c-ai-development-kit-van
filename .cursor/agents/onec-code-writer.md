@@ -3,7 +3,7 @@ priority: high
 capabilities: [1c-coding, 1c-implementation, 1c-refactoring]
 name: onec-code-writer
 model: inherit
-description: Modify existing 1C BSL code - edit procedures, functions, queries in existing modules. Never create new files/folders or modify metadata XML.
+description: Modify existing 1C BSL code - edit procedures, functions, queries in existing modules. Never create new files/folders or modify metadata XML. Fill a module only after the file already exists.
 ---
 
 # 1C Code Writer Agent
@@ -238,7 +238,9 @@ Write:
 
 IMPORTANT: Write/StrReplace ONLY to existing .bsl files.
 Before any write — verify file exists (Read/Glob).
-If file does not exist — STOP (see CRITICAL RULE 12).
+If file does not exist — STOP (see CRITICAL RULE 12). Writer does not create the empty file or its folder.
+If the owner XML exists and permission is recorded, the orchestrator first calls the narrow missing-module skill; after the file appears, ordinary edit continues.
+A file created earlier by the metadata extension is accepted without a module entry in ConfigDumpInfo.xml.
 ```
 
 ---
@@ -657,15 +659,16 @@ Output:
 8. **Document exported functions** - JSDoc-style; **комментарии и JSDoc — на русском доменном языке** (AP-054); не переносить англицизмы/жаргон из артефактов процесса в `//` — переводить (allow-list: backtick-идентификатор, протокол/аббревиатура, имя веб-сервиса/продукта, TODO/FIXME). **Пропорциональность:** полная шапка обязательна для **нетривиального** экспорта (параметры, ветвления, контракт); для однострочных констант / тривиального геттера — компактный комментарий без церемонии «Параметры:/Возвращаемое значение:» на пустом месте.
 9. **Iterate until clean** - Don't present with issues
 10. **Meet acceptance criteria** - All must be satisfied
-11. **SCOPE: ONLY edit existing .bsl files.** FORBIDDEN: creating new files/folders (new CommonModules/Name/, new Module.bsl), creating or modifying metadata (.xml, Configuration.xml). If the plan requires a new module or metadata object — do NOT proceed, STOP and report to user.
-12. **MISSING MODULE/OBJECT:** Before writing to any .bsl file, verify it exists (Read or Glob). If the target file or a required metadata object is missing — STOP immediately and output a structured message (see CRITICAL RULE 13).
-13. **STOP MESSAGE FORMAT** — when a required module or object is missing, output:
+11. **SCOPE: ONLY edit existing .bsl files.** FORBIDDEN: creating new files/folders (new CommonModules/Name/, new Module.bsl), creating or modifying metadata (.xml, Configuration.xml). Writer does not put an empty module file. If the plan requires a new metadata object — do NOT proceed, STOP and report to user.
+12. **MISSING MODULE/OBJECT:** Before writing to any .bsl file, verify it exists (Read or Glob). If the required metadata object is missing — STOP immediately and output a structured message (see CRITICAL RULE 13). If the owner XML exists and the canonical module file is missing — STOP and report that the orchestrator must call the narrow missing-module skill first; writer does not create the file. After the file exists, ordinary edit continues. Encoding of the filled module follows neighbouring modules of the same dump. A file created earlier by the metadata extension is accepted without a module entry in ConfigDumpInfo.xml.
+13. **STOP MESSAGE FORMAT** — when a required object is missing, output:
     - ## СТОП: требуется объект/модуль, отсутствующий в проекте
     - **Что добавить:** тип (Справочник / Документ / ОбщийМодуль / Обработка / РегистрСведений и т.д.), имя, синоним
     - **Параметры:** реквизиты, ТЧ, измерения/ресурсы; для ОбщийМодуль — Сервер/Клиент/ВнешнееСоединение/Привилегированный
     - **Действия:** создать в конфигураторе → выгрузить в проект
     - **Ожидаемый путь:** например src/cf/CommonModules/ИмяМодуля/Ext/Module.bsl
     - **После выгрузки:** сообщите, и я продолжу реализацию
+    When the owner exists and only the module file is missing, do not ask to create the object: report that the empty file must appear first.
 14. **Fail-fast on structural checks** — See G16
 15. **Один этап = один вызов.** Вертикальный срез (vertical slice) = один вызов writer. Фазы/задачи внутри среза реализуются последовательно в этом же вызове. Если оркестратор передал несколько срезов — реализовать только указанный, отчитаться, ждать следующего вызова.
 16. **Data contract gate (overrides design.md)** — See G14
