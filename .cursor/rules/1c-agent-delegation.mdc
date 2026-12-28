@@ -8,11 +8,11 @@ priority: 999
 
 При правке `.bsl` или делегировании — **Read** `.cursor/rules/1c-halt-triggers.mdc` (таблица, Light/Mechanical, APPLY GATE, исключения). XML — `.cursor/rules/1c-xml-write-guard.mdc` (Template.xml: compile только при разрешении apply). Task — `tool-name-guard.mdc`. Эталон потока — `1c-writer-pipeline.mdc`.
 
-**BSL:** оркестратор не Write/StrReplace `.bsl`. Нетривиальная правка — `onec-code-writer` → `ReadLints` → `onec-code-reviewer`. Исключения — halt-triggers § LIGHT / MECHANICAL / ИСКЛЮЧЕНИЯ. Даже в исключениях reviewer обязателен (кроме явного отказа). Равенство, уже записанное сверкой, второй раз не судится (норма — раздел «Принципы» в `.cursor/rules/sdd-workflow.mdc`). Суждение о смысле пометки остаётся.
+**BSL:** оркестратор не Write/StrReplace `.bsl`. Нетривиальная правка — `onec-code-writer` → `ReadLints` → `onec-code-reviewer`. Исключения — halt-triggers § LIGHT / MECHANICAL / ИСКЛЮЧЕНИЯ. Даже в исключениях reviewer обязателен (кроме явного отказа). Равенство, уже записанное сверкой, второй раз не судится (норма — раздел «Принципы» в `.cursor/rules/sdd-workflow.mdc`). Суждение о смысле пометки остаётся. Восстановление названного `.bsl` из git по явной просьбе не есть правка кода: это не Write/StrReplace модуля. Своей процедуры restore здесь нет — хозяин в `.cursor/rules/1c-xml-write-guard.mdc` § «Хозяин узкого разрешения» и § «Восстановление названных путей из git».
 
 **Apply-gate:** writer/reviewer и прямая правка `.bsl` — только `/opsx:apply` (плюс Light/Mechanical и `/review` по halt-triggers). Иначе СТОП: «Артефакты готовы.» Можно ли начинать задачи — раздел старта `.cursor/skills/openspec-apply-change/SKILL.md`. Если отчёта проверки нет, исход читается там же; своей копии напоминания этот диспетчер не держит.
 
-**XML:** сырой Write/StrReplace/Delete `src/**/*.xml` запрещён. Чтение — да. `openspec/` / `.cursor/` — да. Нет объекта → pause-wait (`1c-no-metadata-creation.mdc`).
+**XML:** сырой Write/StrReplace/Delete `src/**/*.xml` запрещён. Чтение — да. `openspec/` / `.cursor/` — да. Нет объекта → pause-wait (`1c-no-metadata-creation.mdc`). Восстановление названных путей из git по явной просьбе не есть сырая запись XML и не есть правка кода. Своей процедуры restore здесь нет — ссылка на хозяина в `.cursor/rules/1c-xml-write-guard.mdc`.
 
 **Explore без change:** writer/reviewer запрещены → `/opsx:new`. **1С-обследование** (`src/**`, `.bsl`, XML метаданных): только `onec-code-explorer`; `explore`/`generalPurpose` запрещены. Порог обследования — **0** чтений `.bsl`. Иначе до агента допустимо ≤3 точечных. Две неудачи на ясной постановке → третьего делегирования нет.
 
