@@ -36,8 +36,8 @@ Quick-fix снижает накладные расходы, не глубину 
 |---------|----------|--------|
 | Реализация ЗНИ без /opsx:apply | **СТОП.** writer/reviewer запрещены. Исключение: Light/Mechanical; `/review`/`/release-review` — reviewer всегда, writer только после queue-fix | APPLY GATE ниже |
 | explore без active change | **СТОП.** writer/reviewer → `/opsx:new` | `openspec-explore/SKILL.md` |
-| Новый объект метаданных | **СТОП.** Никогда не создавать | `1c-no-metadata-creation.mdc` |
-| Form.xml / Template.xml / «заимствовать» / form-add / template-add / ChildObjects | Mode Gate + XML guard; заимствование и form-add — **всегда** блокер человеку | `forms-mxl-mode-gate.mdc`, `1c-xml-write-guard.mdc` |
+| Новый объект метаданных | **СТОП.** Никогда не создавать. Исключений нет | `1c-no-metadata-creation.mdc` |
+| Form.xml / Template.xml / «заимствовать» / form-add / template-add / ChildObjects | Mode Gate + XML guard; заимствование и form-add — **всегда** блокер человеку. Восстановление названных путей из git по явной просьбе в эту строку как сырая запись не входит — хозяин `.cursor/rules/1c-xml-write-guard.mdc` | `forms-mxl-mode-gate.mdc`, `1c-xml-write-guard.mdc` |
 | `assisted` + Form.xml без skill compile/edit | **HALT → manual** (не сырой Write) | `forms-mxl-mode-gate.mdc` |
 | `-FromObject` / borrow / регистрация формы в ChildObjects объекта | **СТОП** (запрещено в kit-van v1) | `1c-forms/compile`, `1c-forms/edit` |
 | Выбор маршрута docs-fix / quick-fix / full-cycle | Read `task-triage.mdc`; promotion-триггеры; запрет «ок → meta/form-add» | `.cursor/rules/task-triage.mdc` |
