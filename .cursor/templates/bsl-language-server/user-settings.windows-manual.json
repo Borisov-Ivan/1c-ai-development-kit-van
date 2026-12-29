@@ -1,0 +1,7 @@
+{
+  "language-1c-bsl.downloadLanguageServer": false,
+  "language-1c-bsl.languageServerExternalJar": false,
+  "language-1c-bsl.languageServerBaseInstallDir": "C:\\Tools",
+  "language-1c-bsl.languageServerEnabled": true,
+  "language-1c-bsl.languageAutocomplete": "ru"
+}

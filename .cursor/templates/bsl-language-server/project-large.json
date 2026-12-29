@@ -1,0 +1,17 @@
+{
+  "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
+  "language": "ru",
+  "configurationRoot": "src/ТРС33/cf",
+  "excludePaths": [
+    ".git",
+    "temp",
+    "src/ЕРПУХ",
+    "src/ЕРПУХ33",
+    "src/ТРС"
+  ],
+  "diagnostics": {
+    "computeTrigger": "onSave",
+    "analyzeOnStart": false,
+    "skipSupport": "withSupportLocked"
+  }
+}

@@ -49,6 +49,7 @@
 
 - Устройство репозитория и веток: `README.md` (в корне репо kit; в рабочий проект 1С не копируется)
 - Сценарии и команды: `.cursor/docs/quick-start.md` (едет в поставку)
+- BSL Language Server: `.cursor/docs/bsl-language-server.md` (едет в поставку)
 - Индекс команд и SSOT: `AGENTS.md`
 - Mode Gate: `.cursor/rules/forms-mxl-mode-gate.mdc`
 - Целостность поставки (перед version-cut): `.cursor/docs/delivery-integrity.md`
