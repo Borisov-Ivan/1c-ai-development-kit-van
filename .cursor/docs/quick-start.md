@@ -13,6 +13,8 @@
 
 Reload Window в Cursor. Папку `openspec/` из репозитория kit **не** копируйте: в проекте 1С её создаёт `/init-project`.
 
+Подсветка и анализ `.bsl` в редакторе: [bsl-language-server.md](./bsl-language-server.md).
+
 ## 2. Как идём
 
 Не каждая правка требует полной ЗНИ. Сначала выбирают маршрут:

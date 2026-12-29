@@ -1,191 +1,385 @@
-# Настройка BSL Language Server в Cursor / VS Code
+# BSL Language Server в Cursor
 
-Инструкция для ручной установки **BSL Language Server** и подключения к расширению **Language 1C (BSL)** (`1c-syntax.language-1c-bsl`), когда автозагрузка с GitHub не работает (ошибка TLS, прокси, блокировка сети).
+Мануал: установка, настройка, включение и выключение по проектам, диагностика.
 
-## Что понадобится
+Расширение **Language 1C (BSL)** (`1c-syntax.language-1c-bsl`) даёт подсветку само. Анализ кода, подсказки и замечания делает отдельная программа **BSL Language Server**. Если сервер не стартовал, файлы `.bsl` открываются, но счётчик наполнения контекста не появляется и в панели «Проблемы» нет замечаний сервера.
 
-| Компонент | Описание |
-|-----------|----------|
-| Cursor или VS Code | Редактор с поддержкой расширений |
-| Расширение **Language 1C (BSL)** | Издатель: `1c-syntax` |
-| BSL Language Server | Скачивается с GitHub (см. ниже) |
-| Java | **Не нужна**, если используете Windows-сборку с `bsl-language-server.exe` (в комплекте есть встроенная JRE) |
+Проверено на расширении **2.1.4** и ручной Windows-сборке сервера **0.29.0**.
 
-## 1. Установить расширение
+Шаблоны для копирования: [`.cursor/templates/bsl-language-server/`](../.cursor/templates/bsl-language-server/).
 
-1. Откройте панель расширений (`Ctrl+Shift+X`).
-2. Найдите **Language 1C (BSL)** (издатель **1c-syntax**).
-3. Установите и перезагрузите окно редактора при запросе.
+Каталог `doc/` в проект 1С не копируется. Та же инструкция для поставки лежит в [`.cursor/docs/bsl-language-server.md`](../.cursor/docs/bsl-language-server.md).
 
-## 2. Скачать BSL Language Server
+## 1. Что ставить
 
-1. Откройте в браузере: https://github.com/1c-syntax/bsl-language-server/releases/latest
-2. Скачайте архив для Windows, например **`bsl-language-server_win.zip`**.
-3. Распакуйте в постоянный каталог, например:
+| Компонент | Зачем |
+|-----------|--------|
+| Cursor | Редактор |
+| Расширение Language 1C (BSL), издатель `1c-syntax` | Подсветка и запуск сервера |
+| BSL Language Server | Анализ `.bsl` |
 
-   ```text
-   C:\Tools\bsl-language-server\
-   ```
+Для Windows-сборки с `bsl-language-server.exe` отдельная Java **не нужна**: внутри архива уже есть среда выполнения.
 
-### Ожидаемая структура каталога (Windows-сборка jpackage)
+Сервер стартует только когда в окне открыт файл языка BSL. В проекте без `.bsl` он не поднимается.
+
+## 2. Установить расширение
+
+1. `Ctrl+Shift+X`.
+2. Найти **Language 1C (BSL)**.
+3. Установить. Если Cursor просит — Reload Window.
+
+## 3. Поставить сервер
+
+Есть два рабочих способа. Для своей папки установки используйте ручной способ: автозагрузка кладёт сервер в служебный каталог Cursor и иногда скачивает неполную сборку.
+
+### 3.1. Автозагрузка
+
+Подходит, если GitHub доступен и скачанная сборка запускается.
+
+В User settings:
+
+```json
+{
+  "language-1c-bsl.downloadLanguageServer": true,
+  "language-1c-bsl.languageServerExternalJar": false,
+  "language-1c-bsl.languageServerEnabled": true
+}
+```
+
+Сервер окажется здесь:
 
 ```text
-C:\Tools\bsl-language-server\
-├── bsl-language-server.exe          ← основной исполняемый файл (указывать в настройках)
-├── app\
-│   └── bsl-language-server-0.29.0-exec.jar
-└── runtime\                           ← встроенная JRE, отдельно настраивать не нужно
+%APPDATA%\Cursor\User\globalStorage\1c-syntax.language-1c-bsl\bsl-language-server\
 ```
 
-### Проверка установки
+Если после открытия `.bsl` сервер сразу падает, смотрите раздел диагностики. Частый случай: в автосборке нет файлов часовых поясов (`tzdb.dat`), процесс завершается, расширение перезапускает его несколько раз и останавливается.
 
-В PowerShell:
+### 3.2. Ручная установка Windows-сборки в свою папку
+
+Это рекомендуемый способ, если автозагрузка ломается или нужен свой каталог.
+
+1. Откройте https://github.com/1c-syntax/bsl-language-server/releases
+2. Скачайте архив Windows, обычно `bsl-language-server_win.zip`.
+3. Выберите базовый каталог **без кириллицы**, например `C:\Tools`. Расширение на Windows отказывается работать, если в `languageServerBaseInstallDir` есть русские буквы.
+4. Разложите файлы так, как их ищет расширение 2.1.4:
+
+```text
+C:\Tools\                                  ← languageServerBaseInstallDir
+└── bsl-language-server\
+    ├── SERVER-INFO                        ← версия, которую возьмёт расширение
+    └── 0.29.0\                            ← имя папки = версия из SERVER-INFO
+        └── bsl-language-server\
+            ├── bsl-language-server.exe
+            ├── app\
+            │   ├── bsl-language-server-0.29.0-exec.jar
+            │   └── bsl-language-server.cfg
+            └── runtime\                   ← встроенная JRE
+```
+
+`SERVER-INFO` — текстовый файл в одну строку:
+
+```json
+{"version":"0.29.0","lastUpdate":0}
+```
+
+Имя папки версии должно совпасть с полем `version`. Если архив распаковался сразу в `C:\Tools\bsl-language-server\bsl-language-server.exe`, этой схемы нет: расширение будет искать `...\0.29.0\bsl-language-server\bsl-language-server.exe` и не найдёт файл.
+
+5. Проверьте запуск в PowerShell:
 
 ```powershell
-& "C:\Tools\bsl-language-server\bsl-language-server.exe" --version
+& "C:\Tools\bsl-language-server\0.29.0\bsl-language-server\bsl-language-server.exe" --version
 ```
 
-Ожидаемый вывод содержит строку вида `version: 0.29.0`. Предупреждения `sun.misc.Unsafe` — нормальны, на работу не влияют.
+Ожидается строка вида `version: 0.29.0`. Предупреждения `sun.misc.Unsafe` нормальны.
 
-## 3. Настроить расширение
+### 3.3. Прописать ручную установку в Cursor
 
-Есть два способа: через UI или через `settings.json`.
+`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**.
 
-### Способ A — через интерфейс настроек
-
-1. `Ctrl+,` → в поиске введите `@ext:1c-syntax.language-1c-bsl`.
-2. Найдите и измените параметры:
-
-| Параметр | Значение |
-|----------|----------|
-| **Download Language Server** | **выключить** (снять галочку) |
-| **Language Server External Jar** | **включить** |
-| **Language Server External Jar Path** | `C:\Tools\bsl-language-server\bsl-language-server.exe` |
-| **Language Server Enabled** | включить |
-
-> Параметр называется «External Jar», но на Windows указывается путь к **`bsl-language-server.exe`**.
-
-### Способ B — через settings.json (рекомендуется)
-
-`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)** и добавьте:
+Для своей папки `C:\Tools` и Windows-сборки `.exe`:
 
 ```json
 {
   "language-1c-bsl.downloadLanguageServer": false,
-  "language-1c-bsl.languageServerExternalJar": true,
-  "language-1c-bsl.languageServerExternalJarPath": "C:\\Tools\\bsl-language-server\\bsl-language-server.exe",
+  "language-1c-bsl.languageServerExternalJar": false,
+  "language-1c-bsl.languageServerBaseInstallDir": "C:\\Tools",
   "language-1c-bsl.languageServerEnabled": true,
   "language-1c-bsl.languageAutocomplete": "ru"
 }
 ```
 
-Замените путь, если распаковали сервер в другой каталог. В JSON обратные слэши удваиваются: `\\`.
+Готовый фрагмент: [`user-settings.windows-manual.json`](../.cursor/templates/bsl-language-server/user-settings.windows-manual.json).
 
-### Альтернатива: только JAR + системная Java
+Смысл ключей:
 
-Если используете **`bsl-language-server.jar`** (не Windows exe-сборку):
+| Ключ | Для Windows `.exe` |
+|------|---------------------|
+| `downloadLanguageServer` | `false`, иначе расширение снова полезет на GitHub |
+| `languageServerExternalJar` | `false`. Этот режим запускает `java -jar` и ждёт файл `.jar` |
+| `languageServerBaseInstallDir` | Базовый каталог, **внутри которого** лежит папка `bsl-language-server` |
+| `languageServerEnabled` | `true` — сервер включён во всех проектах, пока проект сам его не выключит |
+| `languageAutocomplete` | `ru` — русские подсказки |
+
+В JSON обратные слэши удваиваются: `C:\\Tools`.
+
+После правки User settings сделайте **Reload Window** в каждом открытом окне проекта, где нужен сервер.
+
+### 3.4. Свой путь установки
+
+Меняется только базовый каталог. Пример: сервер лежит в `D:\1C\bsl-language-server\...`, тогда:
+
+```json
+"language-1c-bsl.languageServerBaseInstallDir": "D:\\1C"
+```
+
+Проверка глазами:
+
+- есть файл `D:\1C\bsl-language-server\SERVER-INFO`;
+- версия в этом файле совпадает с именем следующей папки;
+- существует `D:\1C\bsl-language-server\<версия>\bsl-language-server\bsl-language-server.exe`.
+
+Не указывайте в `BaseInstallDir` путь к самому `.exe` и не ставьте каталог с русскими буквами.
+
+### 3.5. Режим External Jar — только для `.jar`
+
+Этот режим нужен, если у вас файл `bsl-language-server.jar` и установленная Java. Путь к `.exe` сюда писать нельзя: расширение 2.1.4 всё равно вызовет `java -jar <путь>`. Если Java нет в PATH, будет ошибка `Can't find "java" executable at: java`.
 
 ```json
 {
   "language-1c-bsl.downloadLanguageServer": false,
   "language-1c-bsl.languageServerExternalJar": true,
-  "language-1c-bsl.languageServerExternalJarPath": "C:\\Tools\\bsl-language-server\\bsl-language-server.jar",
-  "language-1c-bsl.languageServerExternalJarJavaPath": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe"
+  "language-1c-bsl.languageServerExternalJarPath": "C:\\Tools\\bsl-language-server.jar",
+  "language-1c-bsl.languageServerExternalJarJavaPath": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+  "language-1c-bsl.languageServerEnabled": true
 }
 ```
 
-## 4. Перезапустить language server
+Шаблон: [`user-settings.external-jar.json`](../.cursor/templates/bsl-language-server/user-settings.external-jar.json).
 
-1. `Ctrl+Shift+P`
-2. Команда: **Language 1C (BSL): Restart the BSL Language Server**
-3. Откройте любой файл `.bsl` в проекте — должны появиться подсказки и диагностика.
+## 4. Включить и выключить сервер
 
-## 5. Проверка, что всё работает
+Включение и выключение задаёт ключ `language-1c-bsl.languageServerEnabled`.
 
-- В статусной строке нет ошибки «Could not update/download BSL Language Server».
-- В `.bsl`-файле работает автодополнение (`Ctrl+Space`).
-- Проблемы кода подсвечиваются (если в проекте есть `.bsl-language-server.json`).
+Порядок такой:
 
-### Конфигурация анализа в проекте (опционально)
+1. User settings — значение для всех проектов.
+2. Файл проекта `.vscode/settings.json` — перекрывает User settings только в этом окне.
 
-В корне workspace можно положить файл **`.bsl-language-server.json`** — правила диагностики, язык, пути к исходникам. Расширение подхватывает его автоматически (параметр **Language Server Configuration**, по умолчанию `.bsl-language-server.json`).
+Файл `.bsl-language-server.json` сервер **не включает и не выключает**. Он задаёт язык замечаний, корень конфигурации, исключения и момент анализа.
 
-## 6. Обновление сервера
+`.cursorignore` прячет файлы от индекса Cursor. Обход каталогов сервером BSL он не останавливает.
 
-1. Скачайте новый релиз с https://github.com/1c-syntax/bsl-language-server/releases
-2. Распакуйте поверх старого каталога или в новый и обновите **Language Server External Jar Path** при смене пути.
-3. Перезапустите language server (шаг 4).
+### 4.1. Маленький проект — сервер включён
 
-Автообновление через расширение можно включить обратно (`downloadLanguageServer: true`), если сеть до GitHub стабильна.
+Можно ничего не писать в проект: сработает User settings с `"languageServerEnabled": true`.
 
-## Устранение неполадок
+Явно включить в проекте:
 
-### Ошибка: «Could not fetch from GitHub releases API» / TLS
-
-**Причина:** Cursor не может скачать сервер с GitHub (прокси, VPN, антivirus, нестабильная сеть).
-
-**Решение:** ручная установка по этой инструкции + `downloadLanguageServer: false`.
-
-### Ошибка: «API rate limit exceeded»
-
-Создайте токен GitHub (без дополнительных scope): https://github.com/settings/tokens
-
-В настройках:
-
-```json
-"language-1c-bsl.githubToken": "ghp_xxxxxxxx"
-```
-
-Или переменная окружения `LANGUAGE_1C_BSL_GITHUB_TOKEN`.
-
-### Корпоративный прокси
-
-В `settings.json`:
+[`.vscode/settings.json`](../.cursor/templates/bsl-language-server/workspace-enable.json)
 
 ```json
 {
-  "http.proxy": "http://user:password@proxy.company:8080",
-  "http.proxyStrictSSL": false
+  "language-1c-bsl.languageServerEnabled": true
 }
 ```
 
-`proxyStrictSSL: false` — только если прокси подменяет SSL-сертификаты.
+### 4.2. Тяжёлый проект — сервер выключен
 
-### Нужна только подсветка синтаксиса, без анализа
+Положите в корень проекта [`.vscode/settings.json`](../.cursor/templates/bsl-language-server/workspace-disable.json):
 
 ```json
-"language-1c-bsl.languageServerEnabled": false
+{
+  "language-1c-bsl.languageServerEnabled": false
+}
 ```
 
-### Логи language server
+После этого Reload Window. Подсветка BSL останется, анализ сервера в этом проекте не запустится. Другие окна с включённым сервером не затрагиваются.
+
+### 4.3. Оставить сервер, но сузить обход
+
+Если сервер нужен, а выгрузка большая, ограничьте анализ файлом `.bsl-language-server.json` в корне workspace.
+
+Корень конфигурации — папка, где лежит `Configuration.xml`. Для выгрузки вида `src/cf/Configuration.xml` это `src/cf`, не `src` и не родитель контура.
+
+Пример для небольшой конфигурации с расширениями рядом:
+
+[`project-small.json`](../.cursor/templates/bsl-language-server/project-small.json)
+
+```json
+{
+  "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
+  "language": "ru",
+  "configurationRoot": "src/cf",
+  "excludePaths": [
+    ".git",
+    "temp"
+  ],
+  "diagnostics": {
+    "computeTrigger": "onSave",
+    "analyzeOnStart": false,
+    "skipSupport": "withSupportLocked"
+  }
+}
+```
+
+Пример для большого репозитория с несколькими контурами: корень — рабочая конфигурация, эталоны и второй контур исключены.
+
+[`project-large.json`](../.cursor/templates/bsl-language-server/project-large.json)
+
+```json
+{
+  "$schema": "https://1c-syntax.github.io/bsl-language-server/configuration/schema.json",
+  "language": "ru",
+  "configurationRoot": "src/ТРС33/cf",
+  "excludePaths": [
+    ".git",
+    "temp",
+    "src/ЕРПУХ",
+    "src/ЕРПУХ33",
+    "src/ТРС"
+  ],
+  "diagnostics": {
+    "computeTrigger": "onSave",
+    "analyzeOnStart": false,
+    "skipSupport": "withSupportLocked"
+  }
+}
+```
+
+Подставьте свои пути. Если `configurationRoot` указывает на папку без `Configuration.xml`, сервер хуже понимает состав конфигурации и может дольше наполнять контекст.
+
+`analyzeOnStart: false` не гоняет полную диагностику всех модулей при старте. `computeTrigger: onSave` пересчитывает замечания при сохранении.
+
+Путь к платформе 1С нужен только если пользуетесь возможностями сервера, которым требуется каталог `bin` платформы:
+
+```json
+"v8platform": {
+  "binPath": "C:/Program Files/1cv8/8.3.27.2214/bin"
+}
+```
+
+## 5. Проверить, что сервер работает
+
+1. Reload Window.
+2. Откройте любой `.bsl`.
+3. Дождитесь окончания наполнения контекста. Пока идёт обход, в строке состояния виден прогресс; когда обход закончен, счётчик останавливается.
+4. Откройте панель **Проблемы**. У замечаний источник `bsl-language-server`.
+5. В модуле должны появиться подсказки (`Ctrl+Space`) и, если включены, оценки сложности над процедурами.
+
+Дополнительно:
+
+- `Ctrl+Shift+P` → **Language 1C (BSL): Restart the BSL Language Server**
+- **View → Output** → канал **BSL Language Server**
+- В диспетчере задач есть процесс `bsl-language-server.exe`
+
+Если открыто несколько окон с включённым сервером, процессов будет несколько: у каждого окна свой экземпляр.
+
+## 6. Диагностика
+
+Сначала ответьте на три вопроса: открыт ли `.bsl`, включён ли сервер в этом проекте, какой процесс реально запущен.
+
+Журнал окна Cursor:
+
+```text
+%APPDATA%\Cursor\logs\<сессия>\windowN\exthost\1c-syntax.language-1c-bsl\BSL Language Server.log
+```
+
+и файл `exthost.log` того же окна. Текст ошибки часто дублируется в `renderer.log`.
+
+Подробный обмен с сервером:
 
 ```json
 "bsl.trace.server": "verbose"
 ```
 
-Лог: **View → Output** → в выпадающем списке выберите **BSL Language Server**.
+После разбора верните `"off"`.
 
-## Справочник параметров расширения
+### Сервер не стартует, в журнале `Can't find "java" executable`
+
+Включён `languageServerExternalJar: true`, а Java нет в PATH. Для Windows `.exe` этот режим не подходит. Поставьте `languageServerExternalJar: false` и задайте `languageServerBaseInstallDir`. Затем Reload Window.
+
+### Сервер сразу падает, в журнале нет `tzdb.dat` / `tzmappings`
+
+Автосборка в `globalStorage` неполная. Перейдите на ручную установку из раздела 3.2 и выключите автозагрузку.
+
+### Ошибка `Could not update/download BSL Language Server` / TLS / rate limit
+
+Сеть не даёт скачать релиз. Ручная установка + `downloadLanguageServer: false`.
+
+При лимите GitHub API можно задать токен без дополнительных прав: https://github.com/settings/tokens
+
+```json
+"language-1c-bsl.githubToken": "ghp_xxxxxxxx"
+```
+
+или переменную окружения `LANGUAGE_1C_BSL_GITHUB_TOKEN`.
+
+Корпоративный прокси задаётся обычными ключами Cursor `http.proxy` / `http.proxyStrictSSL`.
+
+### В одном проекте работает, в другом нет
+
+Сверьте три файла:
+
+1. User settings — общий запуск сервера.
+2. `.vscode/settings.json` проекта — включён или выключен сервер.
+3. `.bsl-language-server.json` — корень конфигурации и исключения.
+
+Типичная путаница: в тяжёлом проекте лежит json анализа, поэтому кажется, что сервер «настроен». Если `languageServerEnabled` нигде не выключен, сервер всё равно стартует и обходит выгрузку.
+
+### Счётчик наполнения контекста долго не останавливается
+
+Сервер уже стартовал и читает модули. Для большой выгрузки это ожидаемо. Что проверить:
+
+- не смотрит ли `configurationRoot` мимо `Configuration.xml`;
+- не попадают ли в обход эталонные выгрузки и второй контур;
+- не исключены ли тяжёлые каталоги только в `.cursorignore`;
+- хватает ли памяти: по умолчанию сервер получает `-Xmx4g` через `languageServerJavaOpts`.
+
+Если обход в этом проекте не нужен — выключите сервер настройкой workspace, не json-файлом анализа.
+
+### Есть подсветка, нет замечаний и подсказок сервера
+
+Подсветка живёт в расширении и без сервера. Проверьте Output **BSL Language Server**, процесс `bsl-language-server.exe` и что в этом окне сервер не выключен.
+
+### Нужна только подсветка
+
+```json
+"language-1c-bsl.languageServerEnabled": false
+```
+
+В User settings это выключит сервер везде. Для одного проекта пишите тот же ключ в `.vscode/settings.json`.
+
+## 7. Обновить ручную сборку
+
+1. Скачайте новый `bsl-language-server_win.zip`.
+2. Положите его в новую папку версии рядом со старой, например `...\bsl-language-server\0.30.0\bsl-language-server\`.
+3. В `SERVER-INFO` смените `version` на новую.
+4. Reload Window или команда перезапуска сервера.
+5. Проверьте `--version` у нового `.exe`.
+
+Старую папку версии можно удалить после успешного старта.
+
+## 8. Справочник ключей расширения
 
 | Ключ | Назначение |
 |------|------------|
-| `language-1c-bsl.downloadLanguageServer` | Автоскачивание с GitHub (`false` при ручной установке) |
-| `language-1c-bsl.languageServerExternalJar` | Использовать локальный сервер |
-| `language-1c-bsl.languageServerExternalJarPath` | Путь к `bsl-language-server.exe` или `.jar` |
-| `language-1c-bsl.languageServerExternalJarJavaPath` | Путь к `java.exe` (только для `.jar`) |
-| `language-1c-bsl.languageServerBaseInstallDir` | Каталог автоустановки (не для ручного exe) |
-| `language-1c-bsl.languageServerEnabled` | Включить/выключить language server |
-| `language-1c-bsl.languageServerConfiguration` | Путь к `.bsl-language-server.json` |
-| `language-1c-bsl.githubToken` | Токен GitHub при лимите API |
+| `language-1c-bsl.languageServerEnabled` | Включить или выключить сервер |
+| `language-1c-bsl.downloadLanguageServer` | Автоскачивание с GitHub |
+| `language-1c-bsl.languageServerBaseInstallDir` | Свой базовый каталог ручной Windows/Unix-сборки |
+| `language-1c-bsl.languageServerExternalJar` | Запуск через `java -jar` |
+| `language-1c-bsl.languageServerExternalJarPath` | Путь к `.jar`, не к `.exe` |
+| `language-1c-bsl.languageServerExternalJarJavaPath` | Путь к `java.exe` для режима jar |
+| `language-1c-bsl.languageServerJavaOpts` | Параметры JVM, по умолчанию `-Xmx4g` |
+| `language-1c-bsl.languageServerConfiguration` | Имя json анализа, по умолчанию `.bsl-language-server.json` |
+| `language-1c-bsl.languageAutocomplete` | Язык подсказок |
+| `language-1c-bsl.githubToken` | Токен GitHub для автозагрузки |
+| `bsl.trace.server` | Трассировка: `off` / `messages` / `verbose` |
 
-## Текущая конфигурация в этом проекте
+## 9. Короткий маршрут
 
-На машине разработчика сервер установлен в:
-
-```text
-C:\Tools\bsl-language-server\bsl-language-server.exe
-```
-
-Версия: **0.29.0** (проверено командой `--version`).
-
-Настройки Cursor (User settings) уже содержат блок для локального сервера; при переносе на другой ПК повторите шаги 2–4 с актуальным путём.
+1. Поставить расширение Language 1C (BSL).
+2. Положить Windows-сборку в схему с `SERVER-INFO` и папкой версии.
+3. В User settings выключить автозагрузку и External Jar, указать свой `BaseInstallDir`.
+4. Reload Window, открыть `.bsl`, дождаться остановки счётчика.
+5. В тяжёлом проекте выключить сервер через `.vscode/settings.json`.
+6. Если сервер в проекте нужен — задать `.bsl-language-server.json` с корнем на папку `Configuration.xml`.

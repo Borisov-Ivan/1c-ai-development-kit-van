@@ -59,6 +59,12 @@
 
 Копируются `.cursor` + `AGENTS.md`. Specs, ADR и ЗНИ эволюции kit живут на `develop`; на `main` — только шаблон. См. [kit-template-workflow.md](./kit-template-workflow.md).
 
+## BSL Language Server
+
+Установка, свой путь, включение по проектам и диагностика: [bsl-language-server.md](./bsl-language-server.md). Шаблоны: `.cursor/templates/bsl-language-server/`.
+
+Сервер выключается ключом `language-1c-bsl.languageServerEnabled` в `.vscode/settings.json` проекта. Файл `.bsl-language-server.json` задаёт обход и диагностику и сам сервер не выключает.
+
 ## session-save / restore / retro
 
 - **`/session-save`** — заметки в `temp/session-notes.md` для продолжения в другом чате.

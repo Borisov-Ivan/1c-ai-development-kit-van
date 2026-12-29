@@ -1,0 +1,8 @@
+{
+  "language-1c-bsl.downloadLanguageServer": false,
+  "language-1c-bsl.languageServerExternalJar": true,
+  "language-1c-bsl.languageServerExternalJarPath": "C:\\Tools\\bsl-language-server.jar",
+  "language-1c-bsl.languageServerExternalJarJavaPath": "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+  "language-1c-bsl.languageServerEnabled": true,
+  "language-1c-bsl.languageAutocomplete": "ru"
+}
