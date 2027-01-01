@@ -514,7 +514,7 @@ Focus: full (new file)
 Все кодовые замечания (critical/high/medium/low) **кроме carve-out weak / design-prescribed / agreement-override** → автоматически writer с замечаниями → повторный reviewer. Макс. 2 итерации — согласовано с Phase 7 агента writer.
 Архитектурные замечания (новый объект, API, структура хранения, RLS) → СТОП, к пользователю.
 
-**Carve-out QualityFlag weak / design-prescribed (apply-reviewer):** без AskQuestion disposition (скорость apply). Авто-fix — **только** functional MUST_FIX **без** `QualityFlag=weak`, tag `design-prescribed` и agreement-override. Weak / design-prescribed / agreement-override → **только** оставить open и дописать строку в `reports/quality-traces.md` по формату из `openspec-apply-change/SKILL.md` (carve-out weak); **не** авто-waive как as-designed и **не** авто-fix. Финальный выбор as-designed / queue-fix — только в `/review` / `/release-review` (шаг 4.5).
+**Carve-out QualityFlag weak / design-prescribed (apply-reviewer):** без AskQuestion disposition (скорость apply). Авто-fix — **только** functional MUST_FIX **без** `QualityFlag=weak`, tag `design-prescribed` и agreement-override. Weak / design-prescribed / agreement-override → **только** оставить open и дописать строку в `reports/quality-traces.md` по формату из `openspec-apply-change/SKILL.md` (carve-out weak); **не** авто-waive как as-designed и **не** авто-fix. На задаче реализации выбор по-прежнему не спрашивается, спорный пункт автоматом не чинится и цитатой постановки не закрывается. Финальный выбор as-designed / queue-fix — шаг 4.5: отдельные `/review` / `/release-review` и ворота качества перед карточкой финального теста реализации.
 
 **Поверхность (DISPROPORTIONATE_SURFACE / REFACTOR по шуму):** при полном ревью нового/переписанного модуля с REFACTOR по поверхности — **не закрывать** задачу apply/`/review` без `onec-code-simplifier` или **явного waive** пользователя. Sidecar-шаблоны (`1c-agent-patterns/sidecar.md`) и `1c-utility-agents.mdc` этот MUST **не** содержат и якорь в delegation не заменяют.
 
@@ -528,7 +528,7 @@ Focus: full (new file)
 
 ## Шаг 4.5. Disposition (корзины A/B/C) — общий слой для `release_mode` true/false
 
-После сохранения main report и **до** шага 5 классифицировать findings. Один протокол для `/review` и `/release-review` (команды только выставляют `release_mode`).
+После сохранения main report и **до** шага 5 классифицировать findings. Один протокол для `/review` и `/release-review` (команды только выставляют `release_mode`). Тот же протокол вызывается из ворот качества реализации перед карточкой финального теста, без отдельной команды заказчика. Отдельные `/review` и `/release-review` остаются.
 
 ### Корзины (предикат D2)
 
@@ -551,16 +551,16 @@ Focus: full (new file)
 
 ### AskQuestion корзины B
 
-В чат (без имён агентов): «Совпадает с постановкой, но спорно по качеству. Оставить как задумано / поставить в очередь на исправление / отложить?»
+В чат (без имён агентов): «Совпадает с постановкой, но спорно по качеству. Оставить как задумано / исправить / отложить?»
 
 Записать ответ в main report — секция `## Disposition` (см. ниже). Опционально очередь: `openspec/changes/<id>/reports/review-queue-<slug>-YYYY-MM-DD.md` или `temp/reports/review-queue-*.md` без change.
 
-Если замечание есть в `reports/quality-traces.md`, в его строку дописать результат (as-designed / queue-fix / deferred), дату и кто решил. После пометки строка больше не открыта (`status` не `открыто`). `/release-review` идёт через тот же шаг 4.5.
+Если замечание есть в `reports/quality-traces.md`, в его строку дописать результат (as-designed / queue-fix / deferred), дату и кто решил. След один — тот же `reports/quality-traces.md`. «Как задумано» закрывает след сразу и модуль не меняет: строка больше не открыта. «Исправить» оставляет след открытым (`status: открыто`), пока модуль не изменился и повторная проверка это не подтвердила. Ответ «отложить» на воротах и на отдельном `/review` / `/release-review` оставляет статус `открыто`: пометка решения сама пункт не закрывает. Закрывает след только «как задумано» либо уже сделанная правка после «исправить». `/release-review` идёт через тот же шаг 4.5. Ворота реализации вызывают тот же шаг.
 
 ### Нормализация при as-designed
 
 - **Disposition приоритетнее Action** для gate шага 5/6 и writer: `Action (effective)=waived` (в секции Disposition или annotate у finding). Исходный Action можно сохранить для аудита.
-- Finding с as-designed: **не** в writer, **не** блокирует итог шага 5 / PASS отчёта.
+- Finding с as-designed: **не** в writer, **не** блокирует итог шага 5 / PASS отчёта. Модуль не меняется, след закрыт.
 - **Prerelease:** as-designed на quality weak **не** снимает Category 12 / release-hygiene без отдельного waive (D4).
 
 ### Формат `## Disposition` в main report
@@ -588,7 +588,7 @@ Focus: full (new file)
 
 Действия:
 - **Нет** (A/C) — к шагу 7.
-- **Да** (A/C) или **queue-fix** (B) — к шагу 6.
+- **Да** (A/C) или **queue-fix** (B) — к шагу 6 в том же ходе. Согласие исправить и согласие поправить комментарий передаются в этот существующий цикл правки.
 - Только silent VERIFIED_OK (whitelist D9) / OPTIONAL / ARCHITECTURE без B — к шагу 7 (ARCH — шаг 7.2).
 
 ---
@@ -615,7 +615,7 @@ Focus: full (new file)
 
 ### 6.4 Для каждого затронутого файла
 
-1. **MUST_FIX:** Task `onec-code-writer` по шаблону «Writer — review fix». В промпте findings отсортированы по `risk_score` desc.
+1. **MUST_FIX:** Task `onec-code-writer` по шаблону «Writer — review fix». В промпте findings отсортированы по `risk_score` desc. Вызов исполнителя кода — один, без отдельной модели. Если вызов не стартовал из-за схемы вызова, в том же ходе повторить правильно: это не сбой цепочки. Сбой уже ушедшего вызова второй такой же вызов не запускает. Старого исполнителя другой задачи вместо нового вызова не возобновляют.
 2. **REFACTOR:** Task `onec-code-simplifier` (шаблон: `.cursor/skills/1c-agent-patterns/simplifier.md`).
 3. **LINT GATE** — см. [`.cursor/rules/1c-writer-pipeline.mdc`](../../rules/1c-writer-pipeline.mdc) § LINT GATE.
 4. **IDENTIFIER HYGIENE CHECK** (шаг 1.9) — evidence `## Naming Signals` обязателен; алгоритм — `1c-writer-pipeline.mdc` § IDENTIFIER HYGIENE CHECK.
@@ -627,7 +627,7 @@ Focus: full (new file)
 7. При `&ИзменениеИКонтроль` — EXTENSION VERIFICATION (base vs код вне #Вставка/#Удаление). Сверка уже записала совпадение этого сравниваемого текста, и текст не изменился: то же равенство второй раз не судится (норма — раздел «Принципы» в `.cursor/rules/sdd-workflow.mdc`). Суждение о смысле пометки, строки обязательного контроля и ревьюер остаются. Согласие с решением спорное качество не закрывает. Сравниваемый текст изменился: это новый факт, сверка снова обязательна. Запрет стоит здесь, в проверке до приёмки, а не в необязательном пункте приёмки.
 8. Task `onec-code-reviewer` по изменённым файлам. Пересобрать `## Review Boundaries` (новый diff). Передать Linter / Naming / Comment Hygiene evidence.
 
-**Максимум 2 итерации writer → review.** После — к шагу 7 даже при оставшихся findings.
+**Максимум 2 итерации writer → review.** После — к шагу 7 даже при оставшихся findings. Если после согласия «исправить» модуль не изменился, след остаётся открытым, и следующий шаг продолжает ту же правку. Пустое «напишите любое сообщение» следующим шагом не считается.
 
 ### 6.5 Запись в карту заявки
 
