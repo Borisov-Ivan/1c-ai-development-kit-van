@@ -56,3 +56,5 @@
 | [ADR-0052](ADR-0052-one-delivery-glossary.md) | Словарь терминов поставки один | Load-Bearing | 2026-12-26 | kit / словарь поставки |
 | [ADR-0053](ADR-0053-series-finished-only-when-every-step-is-terminal.md) | Серия закончена только когда каждый шаг в конечном состоянии | Accepted | 2026-12-26 | kit / карта серии заявок |
 | [ADR-0054](ADR-0054-explicit-request-opens-only-named-narrow-gates.md) | Явная просьба открывает только названные узкие калитки | Accepted | 2026-12-28 | kit / запись выгрузки |
+| [ADR-0055](ADR-0055-quality-gate-before-final-slice.md) | Ворота качества перед карточкой финального теста | Load-Bearing | 2027-01-01 | kit / реализация · ревью · сдача среза |
+| [ADR-0056](ADR-0056-shrink-protocol-in-place.md) | Протокол команды ужимается на месте | Load-Bearing | 2027-01-01 | kit / чтение протокола команды |
